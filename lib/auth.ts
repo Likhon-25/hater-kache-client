@@ -9,6 +9,35 @@ export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
   emailAndPassword: {
     enabled: true,
+    // The project requirement is a minimum of 6 characters.
+    minPasswordLength: 6,
+  },
+  user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: false,
+        defaultValue: "customer",
+        input: true,
+        // Server-side safety: anything other than "technician" becomes "customer".
+        transform: {
+          input: (value) =>
+            value === "technician" ? "technician" : "customer",
+        },
+      },
+      phone: {
+        type: "string",
+        required: false,
+      },
+      area: {
+        type: "string",
+        required: false,
+      },
+      bio: {
+        type: "string",
+        required: false,
+      },
+    },
   },
   socialProviders: {
     google: {
