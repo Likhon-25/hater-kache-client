@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Loader2, LogIn } from "lucide-react";
 import { toast } from "sonner";
 
-import { authClient, useSession } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
 import { getDashboardPath } from "@/lib/roles";
 import { Button } from "@/components/ui/button";
 import {
@@ -43,20 +43,6 @@ function validateSignIn(values: SignInValues): SignInErrors {
   }
 
   return errors;
-}
-
-function getSafeRedirect() {
-  if (typeof window === "undefined") return null;
-
-  const params = new URLSearchParams(window.location.search);
-  const target = params.get("redirect") ?? params.get("callbackUrl");
-
-  // Only allow internal paths such as "/services".
-  if (!target || !target.startsWith("/") || target.startsWith("//")) {
-    return null;
-  }
-
-  return target;
 }
 
 export function SignInForm() {
@@ -98,31 +84,14 @@ export function SignInForm() {
 
     setIsSubmitting(true);
 
-    try {
-      const { data, error } = await authClient.signIn.email({
-        email: values.email.trim(),
-        password: values.password,
-      });
+    // Temporary console log while backend/MongoDB auth is not connected yet.
+    const signInData = {
+      email: values.email.trim(),
+    };
 
-      if (error) {
-        toast.error(error.message || "Invalid email or password.");
-        setIsSubmitting(false);
-        return;
-      }
-
-      toast.success("Welcome back!");
-
-      const role = (data?.user as { role?: string | null } | undefined)?.role;
-      const destination = getSafeRedirect() ?? getDashboardPath(role);
-
-      // Short delay so the success toast is visible before navigating.
-      window.setTimeout(() => {
-        router.push(destination);
-      }, 600);
-    } catch {
-      toast.error("Something went wrong. Please try again.");
-      setIsSubmitting(false);
-    }
+    console.log("Sign In Data:", signInData);
+    toast.success("Sign in data logged in console!");
+    setIsSubmitting(false);
   }
 
   return (

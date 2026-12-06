@@ -14,6 +14,7 @@ import {
   Eye,
   EyeOff,
   Loader2,
+  ShieldCheck,
   Sparkles,
   UserRound,
   Wrench,
@@ -21,7 +22,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { authClient, useSession } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
 import { getDashboardPath } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
-type Role = "customer" | "technician";
+type Role = "customer" | "technician" | "admin";
 
 type SignUpValues = {
   name: string;
@@ -67,6 +68,13 @@ const roleOptions: {
     title: "Technician",
     description: "I offer repair services",
     icon: Wrench,
+  },
+  // Temporary option for development; remove once Admin dashboard is ready.
+  {
+    value: "admin",
+    title: "Admin",
+    description: "Temporary for dashboard setup & testing",
+    icon: ShieldCheck,
   },
 ];
 
@@ -148,36 +156,16 @@ export function SignUpForm() {
 
     setIsSubmitting(true);
 
-    try {
-      const { data, error } = await authClient.signUp.email({
-        name: values.name.trim(),
-        email: values.email.trim(),
-        password: values.password,
-        role: values.role,
-      });
+    // Temporary console log while backend/MongoDB auth is not connected yet.
+    const signUpData = {
+      name: values.name.trim(),
+      email: values.email.trim(),
+      role: values.role,
+    };
 
-      if (error) {
-        toast.error(
-          error.message || "Could not create your account. Please try again."
-        );
-        setIsSubmitting(false);
-        return;
-      }
-
-      toast.success("Account created! Welcome to FixMate.");
-
-      const role =
-        (data?.user as { role?: string | null } | undefined)?.role ??
-        values.role;
-
-      // Short delay so the success toast is visible before navigating.
-      window.setTimeout(() => {
-        router.push(getDashboardPath(role));
-      }, 700);
-    } catch {
-      toast.error("Something went wrong. Please try again.");
-      setIsSubmitting(false);
-    }
+    console.log("Sign Up Data:", signUpData);
+    toast.success("Sign up data logged in console!");
+    setIsSubmitting(false);
   }
 
   return (
@@ -318,6 +306,7 @@ export function SignUpForm() {
                     onClick={() => updateRole(option.value)}
                     className={cn(
                       "flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors",
+                      option.value === "admin" && "sm:col-span-2",
                       selected
                         ? "border-primary bg-accent/60 shadow-sm"
                         : "border-border bg-background hover:bg-accent/30"

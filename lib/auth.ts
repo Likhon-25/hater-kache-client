@@ -2,8 +2,8 @@ import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
-const client = new MongoClient("mongodb://localhost:27017/database");
-const db = client.db();
+const client = new MongoClient(process.env.BETTER_AUTH_DB_URL as string);
+const db = client.db("haterKache");
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
@@ -11,33 +11,6 @@ export const auth = betterAuth({
     enabled: true,
     // The project requirement is a minimum of 6 characters.
     minPasswordLength: 6,
-  },
-  user: {
-    additionalFields: {
-      role: {
-        type: "string",
-        required: false,
-        defaultValue: "customer",
-        input: true,
-        // Server-side safety: anything other than "technician" becomes "customer".
-        transform: {
-          input: (value) =>
-            value === "technician" ? "technician" : "customer",
-        },
-      },
-      phone: {
-        type: "string",
-        required: false,
-      },
-      area: {
-        type: "string",
-        required: false,
-      },
-      bio: {
-        type: "string",
-        required: false,
-      },
-    },
   },
   socialProviders: {
     google: {
