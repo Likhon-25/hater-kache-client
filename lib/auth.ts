@@ -12,6 +12,17 @@ export const auth = betterAuth({
     // The project requirement is a minimum of 6 characters.
     minPasswordLength: 6,
   },
+  user:{
+    additionalFields: {
+      role: {
+        type: ["customer", "technician", "admin"],
+        required: false,
+        defaultValue: "customer",
+        input: true,
+      },
+    }
+  }
+  ,
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID as string,

@@ -1,24 +1,40 @@
-import type { Metadata } from "next";
+"use client";
+
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { AuthShell } from "@/components/auth/auth-shell";
-import { SignUpForm } from "@/components/auth/sign-up-form";
+import {
+  SignUpForm,
+  type AuthFormData,
+} from "@/components/auth/sign-up-form";
 import { authClient } from "@/lib/auth-client";
 
-export const metadata: Metadata = {
-  title: "Create your account — FixMate",
-  description:
-    "Join FixMate as a customer or technician to book trusted repair services.",
-};
-
 export default function SignUpPage() {
-  const handleSignUp = async (data : AuthFormData) =>{
-    const { data : {signUpResponse}, error } = await authClient.signUp.email({
-    name: data.name as string ,
-    email: data.email,
-    password: data.password,
-    callbackUrl: "/", 
-    })
-    console.log('signup response', signUpResponse, error);
-  }
+  const router = useRouter();
+
+  const handleSignUp = async (data: AuthFormData) => {
+    const { data: signUpResponse, error } = await authClient.signUp.email({
+      name: data.name as string,
+      email: data.email,
+      password: data.password,
+      role: data.role,
+      callbackURL: "/",
+    });
+    console.log("signup response", signUpResponse, error);
+
+    if (error) {
+      toast.error(
+        error.message || "Could not create your account. Please try again."
+      );
+      return;
+    }
+
+    toast.success("Account created! Welcome to FixMate.");
+    window.setTimeout(() => {
+      router.push("/");
+    }, 700);
+  };
+
   return (
     <AuthShell>
       <SignUpForm onSubmit={handleSignUp} />

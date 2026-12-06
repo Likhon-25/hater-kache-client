@@ -6,8 +6,7 @@ import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Loader2, LogIn } from "lucide-react";
 import { toast } from "sonner";
 
-import { useSession } from "@/lib/auth-client";
-import { getDashboardPath } from "@/lib/roles";
+import { authClient, useSession } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -24,6 +23,8 @@ type SignInValues = {
   email: string;
   password: string;
 };
+
+export type AuthFormData = SignInValues;
 
 type SignInErrors = Partial<Record<keyof SignInValues, string>>;
 
@@ -45,7 +46,11 @@ function validateSignIn(values: SignInValues): SignInErrors {
   return errors;
 }
 
-export function SignInForm() {
+export function SignInForm({
+  onSubmit,
+}: {
+  onSubmit?: (data: SignInValues) => Promise<void> | void;
+}) {
   const router = useRouter();
   const { data: session, isPending } = useSession();
   const sessionChecked = useRef(false);
@@ -64,8 +69,7 @@ export function SignInForm() {
     sessionChecked.current = true;
 
     if (session?.user) {
-      const role = (session.user as { role?: string | null }).role;
-      router.replace(getDashboardPath(role));
+      router.replace("/");
     }
   }, [isPending, session, router]);
 
@@ -84,14 +88,42 @@ export function SignInForm() {
 
     setIsSubmitting(true);
 
-    // Temporary console log while backend/MongoDB auth is not connected yet.
-    const signInData = {
-      email: values.email.trim(),
-    };
+    if (onSubmit) {
+      try {
+        await onSubmit({
+          email: values.email.trim(),
+          password: values.password,
+        });
+      } catch {
+        toast.error("Something went wrong. Please try again.");
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
 
-    console.log("Sign In Data:", signInData);
-    toast.success("Sign in data logged in console!");
-    setIsSubmitting(false);
+    try {
+      const { data, error } = await authClient.signIn.email({
+        email: values.email.trim(),
+        password: values.password,
+      });
+
+      if (error) {
+        toast.error(error.message || "Invalid email or password.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      console.log("Sign In Response:", data);
+      toast.success("Welcome back!");
+
+      window.setTimeout(() => {
+        router.push("/");
+      }, 600);
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+      setIsSubmitting(false);
+    }
   }
 
   return (

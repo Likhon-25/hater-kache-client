@@ -22,8 +22,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { useSession } from "@/lib/auth-client";
-import { getDashboardPath } from "@/lib/roles";
+import { authClient, useSession } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -46,6 +45,8 @@ type SignUpValues = {
   password: string;
   role: Role;
 };
+
+export type AuthFormData = SignUpValues;
 
 type SignUpErrors = Partial<Record<"name" | "email" | "password", string>>;
 
@@ -105,7 +106,11 @@ function validateSignUp(values: SignUpValues): SignUpErrors {
   return errors;
 }
 
-export function SignUpForm() {
+export function SignUpForm({
+  onSubmit,
+}: {
+  onSubmit?: (data: SignUpValues) => Promise<void> | void;
+}) {
   const router = useRouter();
   const { data: session, isPending } = useSession();
   const sessionChecked = useRef(false);
@@ -126,8 +131,7 @@ export function SignUpForm() {
     sessionChecked.current = true;
 
     if (session?.user) {
-      const role = (session.user as { role?: string | null }).role;
-      router.replace(getDashboardPath(role));
+      router.replace("/");
     }
   }, [isPending, session, router]);
 
@@ -156,16 +160,51 @@ export function SignUpForm() {
 
     setIsSubmitting(true);
 
-    // Temporary console log while backend/MongoDB auth is not connected yet.
-    const signUpData = {
-      name: values.name.trim(),
-      email: values.email.trim(),
-      role: values.role,
-    };
+    if (onSubmit) {
+      try {
+        await onSubmit({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          password: values.password,
+          role: values.role,
+        });
+      } catch {
+        toast.error("Something went wrong. Please try again.");
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
 
-    console.log("Sign Up Data:", signUpData);
-    toast.success("Sign up data logged in console!");
-    setIsSubmitting(false);
+    try {
+      const { data, error } = await authClient.signUp.email({
+        name: values.name.trim(),
+        email: values.email.trim(),
+        password: values.password,
+        role: values.role,
+      });
+
+      if (error) {
+        toast.error(
+          error.message || "Could not create your account. Please try again."
+        );
+        setIsSubmitting(false);
+        return;
+      }
+
+      console.log("Sign Up Response:", data);
+      console.log("Response Token:", data?.token);
+
+      toast.success("Account created! Welcome to FixMate.");
+
+      // Redirect to home until dashboard pages are created.
+      window.setTimeout(() => {
+        router.push("/");
+      }, 700);
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+      setIsSubmitting(false);
+    }
   }
 
   return (
