@@ -11,7 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 
-import { authClient, useSession, signOut } from "@/lib/auth-client";
+import { authClient, useSession } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -73,6 +73,9 @@ export function Navbar() {
     setMobileOpen(false);
     router.push("/");
   };
+
+  // Dashboard pages use their own sidebar and top bar.
+  if (pathname.startsWith("/dashboard")) return null;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -137,7 +140,7 @@ export function Navbar() {
                   <LayoutDashboard />
                   Dashboard
                 </DropdownMenuItem>
-                <DropdownMenuItem render={<Link href="/dashboard/profile" />}>
+                <DropdownMenuItem render={<Link href="/dashboard" />}>
                   <UserRound />
                   Update Profile
                 </DropdownMenuItem>
@@ -240,7 +243,7 @@ export function Navbar() {
                       Dashboard
                     </Link>
                     <Link
-                      href="/dashboard/profile"
+                      href="/dashboard"
                       onClick={() => setMobileOpen(false)}
                       className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-accent/60"
                     >
