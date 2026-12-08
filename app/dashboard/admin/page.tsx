@@ -2,7 +2,6 @@ import {
   CalendarCheck,
   ReceiptText,
   ShieldCheck,
-  UserRound,
   UsersRound,
   Wrench,
 } from "lucide-react";
@@ -36,12 +35,6 @@ const adminRoutes = [
     description: "Review payments, payouts, and platform transactions.",
     href: "/dashboard/admin/transactions",
     icon: ReceiptText,
-  },
-  {
-    title: "Update Profile",
-    description: "Keep your administrator profile up to date.",
-    href: "/dashboard",
-    icon: UserRound,
   },
 ];
 

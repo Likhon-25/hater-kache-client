@@ -6,6 +6,13 @@ import { ChevronRight, UserRound } from "lucide-react";
 
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useSession } from "@/lib/auth-client";
 
 const pageDetails: Record<string, { section: string; title: string }> = {
@@ -67,27 +74,53 @@ export function DashboardHeader() {
       </div>
 
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
-        <Link
-          href="/dashboard"
-          className="flex items-center gap-2 rounded-xl border border-orange-100 bg-white py-1.5 pl-1.5 pr-3 shadow-sm transition-colors hover:border-orange-200 hover:bg-orange-50/50"
-        >
-          <Avatar size="sm">
-            <AvatarImage src={user?.image ?? undefined} alt={user?.name || ""} />
-            <AvatarFallback className="bg-orange-100 text-orange-700">
-              {user?.name?.charAt(0).toUpperCase() || (
-                <UserRound className="size-3.5" />
-              )}
-            </AvatarFallback>
-          </Avatar>
-          <span className="hidden min-w-0 sm:block">
-            <span className="block max-w-32 truncate text-xs font-semibold text-foreground">
-              {user?.name || "Guest user"}
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            openOnHover
+            delay={100}
+            aria-label="Open profile menu"
+            className="flex items-center gap-2 rounded-xl border border-orange-100 bg-white py-1.5 pl-1.5 pr-3 shadow-sm transition-colors outline-none hover:border-orange-200 hover:bg-orange-50/50 focus-visible:ring-2 focus-visible:ring-orange-300"
+          >
+            <Avatar size="sm">
+              <AvatarImage
+                src={user?.image ?? undefined}
+                alt={user?.name || ""}
+              />
+              <AvatarFallback className="bg-orange-100 text-orange-700">
+                {user?.name?.charAt(0).toUpperCase() || (
+                  <UserRound className="size-3.5" />
+                )}
+              </AvatarFallback>
+            </Avatar>
+            <span className="hidden min-w-0 sm:block">
+              <span className="block max-w-32 truncate text-xs font-semibold text-foreground">
+                {user?.name || "Guest user"}
+              </span>
+              <span className="block text-[10px] text-muted-foreground">
+                {roleLabel}
+              </span>
             </span>
-            <span className="block text-[10px] text-muted-foreground">
-              {roleLabel}
-            </span>
-          </span>
-        </Link>
+          </DropdownMenuTrigger>
+
+          <DropdownMenuContent align="end" className="w-64">
+            <div className="px-2 py-1.5">
+              <p className="truncate text-sm font-semibold text-foreground">
+                {user?.name || "Guest user"}
+              </p>
+              <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                {user?.email || "Sign in to view your account"}
+              </p>
+              <span className="mt-2 inline-block rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-medium text-orange-700">
+                {roleLabel}
+              </span>
+            </div>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem render={<Link href="/dashboard" />}>
+              <UserRound />
+              Update Profile
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   );

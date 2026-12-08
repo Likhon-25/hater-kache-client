@@ -2,7 +2,6 @@ import {
   CalendarCheck,
   CreditCard,
   Sparkles,
-  UserRound,
 } from "lucide-react";
 
 import {
@@ -22,12 +21,6 @@ const customerRoutes = [
     description: "Review your payment history and service invoices.",
     href: "/dashboard/customer/payments",
     icon: CreditCard,
-  },
-  {
-    title: "Update Profile",
-    description: "Manage your name, contact details, and address.",
-    href: "/dashboard",
-    icon: UserRound,
   },
 ];
 

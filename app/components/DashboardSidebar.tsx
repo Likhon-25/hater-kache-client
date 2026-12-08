@@ -30,7 +30,6 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { signOut, useSession } from "@/lib/auth-client";
-import { getDashboardPath } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 
 type DashboardRole = "customer" | "technician" | "admin";
@@ -50,7 +49,6 @@ const menuItemsByRole: Record<DashboardRole, MenuItem[]> = {
       icon: CalendarCheck,
     },
     { name: "Payments", url: "/dashboard/customer/payments", icon: CreditCard },
-    { name: "Update Profile", url: "/dashboard", icon: UserRound },
   ],
   technician: [
     {
@@ -73,7 +71,6 @@ const menuItemsByRole: Record<DashboardRole, MenuItem[]> = {
       url: "/dashboard/technician/requests",
       icon: Inbox,
     },
-    { name: "Update Profile", url: "/dashboard", icon: UserRound },
   ],
   admin: [
     { name: "Dashboard", url: "/dashboard/admin", icon: LayoutDashboard },
@@ -89,7 +86,6 @@ const menuItemsByRole: Record<DashboardRole, MenuItem[]> = {
       url: "/dashboard/admin/transactions",
       icon: ReceiptText,
     },
-    { name: "Update Profile", url: "/dashboard", icon: UserRound },
   ],
 };
 
@@ -111,7 +107,6 @@ export function DashboardSidebar() {
   if (sessionRole === "admin") role = "admin";
 
   const user = session?.user;
-  const dashboardPath = getDashboardPath(role);
   const firstName = user?.name?.split(" ")[0] || "FixMate member";
 
   async function handleSignOut() {
@@ -123,7 +118,8 @@ export function DashboardSidebar() {
     <Sidebar collapsible="icon" className="border-r border-orange-100">
       <SidebarHeader className="gap-3 p-3">
         <Link
-          href={dashboardPath}
+          href="/"
+          aria-label="Back to FixMate home"
           className="flex items-center gap-2.5 rounded-xl px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
         >
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-md shadow-orange-200">

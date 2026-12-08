@@ -2,7 +2,6 @@ import {
   Inbox,
   LayoutDashboard,
   PlusCircle,
-  UserRound,
   Wrench,
 } from "lucide-react";
 
@@ -29,12 +28,6 @@ const technicianRoutes = [
     description: "Review new customer repair requests.",
     href: "/dashboard/technician/requests",
     icon: Inbox,
-  },
-  {
-    title: "Update Profile",
-    description: "Keep your technician profile and contact details current.",
-    href: "/dashboard",
-    icon: UserRound,
   },
 ];
 
