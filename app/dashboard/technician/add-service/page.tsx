@@ -35,25 +35,11 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-ui";
 import { useSession } from "@/lib/auth-client";
+import { createService, type ServicePayload } from "@/lib/actions/services";
 
-type SavedService = {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  basePrice: number;
-  estimatedDuration: string;
-  serviceMode: string;
-  serviceArea: string;
-  serviceImage: string;
-  technicianName: string;
-  technicianEmail: string;
-  approvalStatus: "pending";
-  isAvailable: true;
-  createdAt: string;
+type SavedService = ServicePayload & {
+  _id?: string;
 };
-
-const STORAGE_KEY = "fixmate-services";
 
 const categories = [
   "Air Conditioner",
@@ -124,8 +110,7 @@ export default function AddServicePage() {
         throw new Error(uploadResult.error || "Image upload failed.");
       }
 
-      const service: SavedService = {
-        id: crypto.randomUUID(),
+      const service: ServicePayload = {
         title: String(formData.get("title") || ""),
         category: String(formData.get("category") || ""),
         description: String(formData.get("description") || ""),
@@ -141,21 +126,11 @@ export default function AddServicePage() {
         createdAt: new Date().toISOString(),
       };
 
-      // Keep the saved service in this browser for now.
-      // Later this can be replaced with a call to your database API.
-      try {
-        const existingServices = JSON.parse(
-          localStorage.getItem(STORAGE_KEY) || "[]"
-        );
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify([...existingServices, service])
-        );
-      } catch {
-        // If browser storage fails, the submitted summary still works.
-      }
+      // Save the service to the MongoDB `services` collection
+      // through the Express API.
+      const result = await createService(service);
 
-      setSavedService(service);
+      setSavedService({ ...service, _id: result.insertedId });
       toast.success(
         "Service submitted. It is waiting for admin approval."
       );
@@ -515,8 +490,8 @@ export default function AddServicePage() {
                 </div>
 
                 <p className="text-[11px] leading-relaxed text-muted-foreground">
-                  Saved in this browser for now. An admin can review it before
-                  it becomes visible to customers.
+                  Saved to the FixMate services collection. An admin can review
+                  it before it becomes visible to customers.
                 </p>
               </div>
             ) : (
