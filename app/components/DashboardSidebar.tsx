@@ -4,13 +4,13 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   CalendarCheck,
+  ChevronLeft,
   CreditCard,
   Inbox,
   LayoutDashboard,
   LogOut,
   PlusCircle,
   ReceiptText,
-  Sparkles,
   UserRound,
   UsersRound,
   Wrench,
@@ -23,7 +23,6 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -107,7 +106,6 @@ export function DashboardSidebar() {
   if (sessionRole === "admin") role = "admin";
 
   const user = session?.user;
-  const firstName = user?.name?.split(" ")[0] || "FixMate member";
 
   async function handleSignOut() {
     await signOut();
@@ -115,47 +113,29 @@ export function DashboardSidebar() {
   }
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-orange-100">
-      <SidebarHeader className="gap-3 p-3">
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border bg-sidebar">
+      <SidebarHeader className="px-3 pb-2 pt-4">
         <Link
           href="/"
           aria-label="Back to FixMate home"
-          className="flex items-center gap-2.5 rounded-xl px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
+          className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-md shadow-orange-200">
-            <Wrench className="size-5" />
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
+            <Wrench className="size-4" />
           </span>
           <span className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <span className="block text-lg font-bold tracking-tight text-foreground">
+            <span className="block text-base font-bold tracking-tight text-foreground">
               FixMate
             </span>
             <span className="block text-[11px] font-medium text-muted-foreground">
-              {roleLabels[role]} workspace
+              {roleLabels[role]} panel
             </span>
           </span>
         </Link>
-
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-500 via-orange-500 to-amber-400 p-4 text-white shadow-lg shadow-orange-200/60 group-data-[collapsible=icon]:hidden">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-5 -top-8 size-24 rounded-full bg-white/20 blur-xl"
-          />
-          <Sparkles className="size-4 text-white/85" />
-          <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/75">
-            Welcome back
-          </p>
-          <p className="mt-1 truncate text-sm font-semibold">{firstName}</p>
-          <p className="mt-1 text-[11px] text-white/80">
-            {roleLabels[role]} dashboard
-          </p>
-        </div>
       </SidebarHeader>
 
-      <SidebarContent className="px-1">
-        <SidebarGroup>
-          <SidebarGroupLabel className="px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-stone-400">
-            Workspace
-          </SidebarGroupLabel>
+      <SidebarContent className="px-2 pt-2">
+        <SidebarGroup className="p-1">
           <SidebarGroupContent>
             <SidebarMenu className="gap-1">
               {menuItemsByRole[role].map((items) => (
@@ -163,14 +143,16 @@ export function DashboardSidebar() {
                   <SidebarMenuButton
                     render={<Link href={items.url} title={items.name} />}
                     isActive={pathname === items.url}
+                    tooltip={items.name}
                     className={cn(
-                      "h-11 rounded-xl px-2.5 text-[13px] font-medium text-stone-600",
-                      "hover:bg-orange-50 hover:text-orange-700",
-                      "data-active:bg-gradient-to-r data-active:from-orange-500 data-active:to-amber-400",
-                      "data-active:text-white data-active:shadow-md data-active:shadow-orange-200"
+                      "relative h-10 rounded-xl px-3 text-sm font-medium text-foreground/75 transition-colors",
+                      "hover:bg-accent/60 hover:text-foreground",
+                      "data-active:bg-accent data-active:font-semibold data-active:text-foreground",
+                      "data-active:before:absolute data-active:before:left-0 data-active:before:top-2 data-active:before:bottom-2 data-active:before:w-1 data-active:before:rounded-r-full data-active:before:bg-primary",
+                      "group-data-[collapsible=icon]:before:hidden"
                     )}
                   >
-                    <items.icon className="size-4" />
+                    <items.icon className="size-4 shrink-0" />
                     <span>{items.name}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -180,38 +162,42 @@ export function DashboardSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-orange-100 p-3">
-        <div className="flex items-center gap-2.5 rounded-2xl border border-orange-100 bg-white p-2.5 shadow-sm">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-orange-100 text-sm font-bold text-orange-700">
-            {user?.name?.charAt(0).toUpperCase() || "F"}
-          </span>
-          <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
-            <p className="truncate text-xs font-semibold text-foreground">
-              {user?.name || "Guest user"}
-            </p>
-            <p className="truncate text-[10px] text-muted-foreground">
-              {user?.email || "Sign in to personalise"}
-            </p>
-          </div>
-          {user ? (
-            <button
-              type="button"
-              onClick={handleSignOut}
-              aria-label="Sign out"
-              className="flex size-8 shrink-0 items-center justify-center rounded-lg text-stone-400 transition-colors hover:bg-orange-50 hover:text-orange-600"
+      <SidebarFooter className="border-t border-sidebar-border px-2 py-3">
+        <SidebarMenu className="gap-1">
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              render={<Link href="/" title="Back to site" />}
+              tooltip="Back to site"
+              className="h-9 rounded-xl px-3 text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground"
             >
-              <LogOut className="size-4" />
-            </button>
-          ) : (
-            <Link
-              href="/sign-in"
-              aria-label="Sign in"
-              className="flex size-8 shrink-0 items-center justify-center rounded-lg text-stone-400 transition-colors hover:bg-orange-50 hover:text-orange-600"
-            >
-              <UserRound className="size-4" />
-            </Link>
-          )}
-        </div>
+              <ChevronLeft className="size-4 shrink-0" />
+              <span>Back to site</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            {user ? (
+              <SidebarMenuButton
+                type="button"
+                onClick={handleSignOut}
+                tooltip="Sign out"
+                className="h-9 rounded-xl px-3 text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+              >
+                <LogOut className="size-4 shrink-0" />
+                <span>Sign out</span>
+              </SidebarMenuButton>
+            ) : (
+              <SidebarMenuButton
+                render={<Link href="/sign-in" title="Sign in" />}
+                tooltip="Sign in"
+                className="h-9 rounded-xl px-3 text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+              >
+                <UserRound className="size-4 shrink-0" />
+                <span>Sign in</span>
+              </SidebarMenuButton>
+            )}
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   );
