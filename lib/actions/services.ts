@@ -21,6 +21,8 @@ export type ServicePayload = {
 
 export type Service = ServicePayload & {
   _id: string;
+  // Optional technician profile photo (falls back to the name initial).
+  technicianImage?: string | null;
 };
 
 export type ServiceUpdatePayload = Partial<
@@ -63,6 +65,23 @@ export function getServicesByTechnician(technicianEmail: string) {
   return request<Service[]>(
     `/services?technicianEmail=${encodeURIComponent(technicianEmail)}`
   );
+}
+
+// Used by the service details page. Returns null when the service is missing.
+export async function getServiceById(id: string) {
+  try {
+    const res = await fetch(`${BASE_URL}/services/${id}`, {
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      return null;
+    }
+
+    return (await res.json()) as Service;
+  } catch {
+    return null;
+  }
 }
 
 // Only services that are approved by an admin and currently available.

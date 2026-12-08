@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   BadgeCheck,
   Clock,
   Home,
@@ -11,12 +13,12 @@ import {
   ShieldCheck,
   Store,
   TriangleAlert,
-  Wrench,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ServiceImage } from "@/components/services/service-image";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getPublicServices, type Service } from "@/lib/actions/services";
 import { cn } from "@/lib/utils";
@@ -204,10 +206,16 @@ function ServiceCard({ service }: { service: Service }) {
           <BadgeCheck className="size-4 shrink-0 text-emerald-600" />
         </div>
 
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <MapPin className="size-3.5 shrink-0 text-primary" />
-          <span className="line-clamp-1">{service.serviceArea}</span>
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+          <span className="flex items-center gap-1.5">
+            <MapPin className="size-3.5 shrink-0 text-primary" />
+            <span className="line-clamp-1">{service.serviceArea}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Clock className="size-3.5 shrink-0 text-primary" />
+            {service.estimatedDuration}
+          </span>
+        </div>
 
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-orange-100 pt-3">
           <div>
@@ -219,55 +227,19 @@ function ServiceCard({ service }: { service: Service }) {
             </p>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-2.5 py-1 text-[11px] font-semibold text-orange-700">
-            <Clock className="size-3.5" />
-            {service.estimatedDuration}
-          </span>
+          <Link
+            href={`/services/${service._id}`}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "group/btn gap-1.5 rounded-xl border-orange-200 bg-orange-50/70 text-orange-700 hover:bg-orange-100 hover:text-orange-800"
+            )}
+          >
+            View Details
+            <ArrowRight className="size-3.5 transition-transform group-hover/btn:translate-x-0.5" />
+          </Link>
         </div>
       </CardContent>
     </Card>
-  );
-}
-
-function ServiceImage({
-  src,
-  alt,
-  className,
-  imageClassName,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-  imageClassName?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "relative overflow-hidden bg-gradient-to-br from-orange-100 via-amber-50 to-orange-50",
-        className
-      )}
-    >
-      {/* Fallback icon stays behind the photo in case the image is missing. */}
-      <span className="absolute inset-0 flex items-center justify-center text-orange-300">
-        <Wrench className="size-10" />
-      </span>
-
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className={cn(
-            "absolute inset-0 size-full object-cover",
-            imageClassName
-          )}
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-          }}
-        />
-      ) : null}
-    </div>
   );
 }
 
