@@ -5,12 +5,18 @@ import Link from "next/link";
 import {
   Ban,
   CalendarCheck,
+  CalendarClock,
+  CalendarDays,
   CheckCircle2,
+  CreditCard,
+  Hash,
   Inbox,
   Loader2,
+  MapPin,
   RefreshCw,
   TriangleAlert,
   Wrench,
+  type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -38,37 +44,31 @@ import { cn } from "@/lib/utils";
 
 const statusStyles: Record<
   BookingStatus,
-  { label: string; className: string; dotClassName: string }
+  { label: string; className: string }
 > = {
   requested: {
     label: "Requested",
-    className: "border-blue-200/80 bg-blue-50 text-blue-700",
-    dotClassName: "bg-blue-500",
+    className: "border-blue-200 bg-blue-50 text-blue-700",
   },
   accepted: {
     label: "Accepted",
-    className: "border-indigo-200/80 bg-indigo-50 text-indigo-700",
-    dotClassName: "bg-indigo-500",
+    className: "border-purple-200 bg-purple-50 text-purple-700",
   },
   "in-progress": {
     label: "In Progress",
-    className: "border-amber-200/80 bg-amber-50 text-amber-700",
-    dotClassName: "bg-amber-500",
+    className: "border-amber-200 bg-amber-50 text-amber-700",
   },
   completed: {
     label: "Completed",
-    className: "border-emerald-200/80 bg-emerald-50 text-emerald-700",
-    dotClassName: "bg-emerald-500",
+    className: "border-emerald-200 bg-emerald-50 text-emerald-700",
   },
   rejected: {
     label: "Rejected",
-    className: "border-rose-200/80 bg-rose-50 text-rose-700",
-    dotClassName: "bg-rose-500",
+    className: "border-rose-200 bg-rose-50 text-rose-700",
   },
   cancelled: {
     label: "Cancelled",
     className: "border-stone-200 bg-stone-100 text-stone-600",
-    dotClassName: "bg-stone-400",
   },
 };
 
@@ -78,7 +78,7 @@ const paymentStyles: Record<
 > = {
   unpaid: {
     label: "Unpaid",
-    className: "border-stone-200 bg-stone-50 text-stone-700",
+    className: "border-rose-200 bg-rose-50 text-rose-700",
   },
   paid: {
     label: "Paid",
@@ -140,16 +140,6 @@ function formatMoney(value: number) {
   return `$${Number(value || 0).toLocaleString("en-US", {
     maximumFractionDigits: 2,
   })}`;
-}
-
-function getTechnicianName(name: string) {
-  const value = (name || "").trim();
-
-  if (!value) {
-    return "FixMate Technician";
-  }
-
-  return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
 function getTicket(booking: Booking) {
@@ -267,65 +257,67 @@ export default function CustomerBookingsPage() {
 
   return (
     <div>
-      <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            My bookings
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Track each repair from request to payment.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2 self-start lg:self-auto">
-          <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-border bg-card p-1 shadow-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {filterTabs.map((tab) => {
-              const isActive = filter === tab.id;
-
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setFilter(tab.id)}
-                  className={cn(
-                    "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition",
-                    isActive
-                      ? "bg-primary text-primary-foreground shadow-xs"
-                      : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
-                  )}
-                >
-                  <span>{tab.label}</span>
-                  <span
-                    className={cn(
-                      "text-xs tabular-nums",
-                      isActive
-                        ? "text-primary-foreground/90"
-                        : "text-muted-foreground/80"
-                    )}
-                  >
-                    {isLoading ? "–" : countFor(tab.id)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={handleRetry}
-            disabled={isLoading}
-            aria-label="Refresh bookings"
-            className="size-9 shrink-0 rounded-xl border-border bg-card text-muted-foreground hover:bg-accent/60 hover:text-foreground"
-          >
-            <RefreshCw className={cn("size-4", isLoading && "animate-spin")} />
-          </Button>
-        </div>
+      <header>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+          Customer · Bookings
+        </p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          My bookings
+        </h1>
+        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+          Every repair request you have sent, with its live status, price, and
+          payment state in one place.
+        </p>
       </header>
 
-      <div className="mt-6">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col sm:flex-row gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {filterTabs.map((tab) => {
+            const isActive = filter === tab.id;
+
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setFilter(tab.id)}
+                className={cn(
+                  "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
+                  isActive
+                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                    : "border-orange-100 bg-card text-muted-foreground hover:border-orange-200 hover:text-foreground"
+                )}
+              >
+                {tab.label}
+                <span
+                  className={cn(
+                    "rounded-full px-1.5 text-[11px] font-bold",
+                    isActive
+                      ? "bg-white/25 text-primary-foreground"
+                      : "bg-orange-50 text-orange-600"
+                  )}
+                >
+                  {isLoading ? "–" : countFor(tab.id)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={handleRetry}
+          disabled={isLoading}
+          className="shrink-0 self-start rounded-xl border-orange-200 bg-card text-orange-700 hover:bg-orange-50 hover:text-orange-800 sm:self-auto"
+        >
+          <RefreshCw className={cn("size-3.5", isLoading && "animate-spin")} />
+          Refresh
+        </Button>
+      </div>
+
+      <div className="mt-5">
         {isLoading ? (
           <BookingsSkeleton />
         ) : error ? (
@@ -335,7 +327,7 @@ export default function CustomerBookingsPage() {
         ) : visibleBookings.length === 0 ? (
           <FilteredEmptyState label={activeTab.label.toLowerCase()} />
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-5">
             {visibleBookings.map((booking) => (
               <BookingCard
                 key={booking._id}
@@ -405,98 +397,134 @@ function BookingCard({
   onCancel: () => void;
   onPayNow: () => void;
 }) {
-  const isFinalPrice =
-    booking.status === "completed" ||
-    (booking.finalAmount > 0 && booking.finalAmount !== booking.basePrice);
-  const displayPrice = isFinalPrice ? booking.finalAmount : booking.basePrice;
-  const note = booking.problemDescription || booking.address;
-
   return (
-    <article className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition hover:border-orange-200 hover:shadow-sm">
-      <div className="flex flex-col md:flex-row">
+    <article
+      className="overflow-hidden rounded-2xl border border-orange-100 bg-card shadow-sm transition-all hover:border-orange-200 hover:shadow-md group"
+    >
+      <div className="flex flex-col lg:flex-row">
         {/* Left: service + request details */}
-        <div className="min-w-0 flex-1 p-5 sm:p-6">
+        <div className="min-w-0 flex-1 p-5 sm:p-6 lg:p-6">
           <div className="flex items-start gap-4">
             <ServiceImage
               src={booking.serviceImage}
               alt={booking.serviceTitle}
-              className="h-16 w-20 shrink-0 rounded-xl border border-border/70 sm:w-24"
+              className="size-16 shrink-0 rounded-2xl sm:size-[4.5rem]"
               iconClassName="size-6"
             />
 
             <div className="min-w-0 flex-1">
-              <h2 className="truncate text-base font-bold text-foreground sm:text-[17px]">
-                {booking.serviceTitle}
-              </h2>
-              <p className="mt-0.5 truncate text-sm text-muted-foreground">
-                {getTechnicianName(booking.technicianName)}
-                {booking.technicianEmail ? `, ${booking.technicianEmail}` : ""}
-              </p>
-
-              <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-[13px]">
-                <span>
-                  <span className="text-muted-foreground">Requested </span>
-                  <span className="font-semibold text-foreground">
-                    {formatDate(booking.createdAt)}
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="truncate text-base font-bold text-foreground sm:text-lg">
+                  {booking.serviceTitle}
+                </h2>
+                {booking.category ? (
+                  <span className="rounded-full border border-orange-100 bg-orange-50 px-2 py-0.5 text-[11px] font-semibold text-orange-600">
+                    {booking.category}
                   </span>
-                </span>
-                <span>
-                  <span className="text-muted-foreground">Preferred </span>
-                  <span className="font-semibold text-foreground">
-                    {formatDate(booking.preferredDate)}
-                  </span>
-                </span>
+                ) : null}
               </div>
+              <p className="mt-1 truncate text-sm font-medium text-foreground">
+                {booking.technicianName}
+              </p>
+              <p className="truncate text-xs text-muted-foreground">
+                {booking.technicianEmail}
+              </p>
             </div>
           </div>
 
-          {note ? (
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <MetaRow
+              icon={CalendarClock}
+              label="Requested on"
+              value={formatDate(booking.createdAt)}
+            />
+            <MetaRow
+              icon={CalendarDays}
+              label="Preferred date"
+              value={formatDate(booking.preferredDate)}
+            />
+            <MetaRow
+              icon={MapPin}
+              label="Location"
+              value={booking.address || "—"}
+              className="sm:col-span-2"
+            />
+          </div>
+
+          {booking.problemDescription ? (
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              {note}
+              {booking.problemDescription}
             </p>
           ) : null}
         </div>
 
-        {/* Right: ticket summary panel */}
-        <aside className="relative flex flex-col justify-between gap-4 border-t border-dashed border-border p-5 sm:p-6 md:w-64 md:shrink-0 md:border-l md:border-t-0 lg:w-72">
-          {/* Semicircular ticket cutout notches */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -left-2.5 -top-2.5 hidden size-5 rounded-full border border-border bg-background md:block"
-          />
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -bottom-2.5 -left-2.5 hidden size-5 rounded-full border border-border bg-background md:block"
-          />
+        {/* Right: summary panel */}
+        <aside
+          className="flex flex-col gap-4 border-t border-dashed border-orange-200 bg-orange-50/20 p-5 sm:p-6 lg:w-72 lg:shrink-0 lg:border-l lg:border-t-0"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+              <Hash className="size-3.5" />
+              {getTicket(booking)}
+            </span>
+            <StatusBadge status={booking.status} />
+          </div>
 
-          <div className="space-y-2.5">
-            <p className="text-xs font-medium text-muted-foreground">
-              Ticket {getTicket(booking)}
-            </p>
+          <PaymentBadge status={booking.paymentStatus} />
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              <StatusBadge status={booking.status} />
-              <PaymentBadge status={booking.paymentStatus} />
+          <div className="space-y-2 border-t border-dashed border-orange-200 pt-3">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">Starting price</span>
+              <span className="font-medium text-foreground">
+                {formatMoney(booking.basePrice)}
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-muted-foreground">Final amount</span>
+              <span className="text-base font-bold text-primary">
+                {formatMoney(booking.finalAmount)}
+              </span>
             </div>
           </div>
 
-          <div className="space-y-0.5">
-            <p className="text-xs text-muted-foreground">
-              {isFinalPrice ? "Final amount" : "Starting price"}
-            </p>
-            <p className="text-2xl font-bold tracking-tight text-foreground">
-              {formatMoney(displayPrice)}
-            </p>
+          <div className="mt-auto pt-1">
+            <BookingActions
+              booking={booking}
+              onCancel={onCancel}
+              onPayNow={onPayNow}
+            />
           </div>
-
-          <BookingActions
-            booking={booking}
-            onCancel={onCancel}
-            onPayNow={onPayNow}
-          />
         </aside>
       </div>
     </article>
+  );
+}
+
+function MetaRow({
+  icon: Icon,
+  label,
+  value,
+  className,
+}: {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex items-start gap-2.5", className)}>
+      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
+        <Icon className="size-4" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          {label}
+        </p>
+        <p className="mt-0.5 truncate text-sm font-medium text-foreground" title={value}>
+          {value}
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -504,11 +532,7 @@ function StatusBadge({ status }: { status: BookingStatus }) {
   const style = statusStyles[status] ?? statusStyles.requested;
 
   return (
-    <Badge
-      variant="outline"
-      className={cn("gap-1.5 rounded-full px-2.5 py-0.5 font-medium", style.className)}
-    >
-      <span className={cn("size-1.5 rounded-full", style.dotClassName)} />
+    <Badge variant="outline" className={cn("gap-1", style.className)}>
       {style.label}
     </Badge>
   );
@@ -520,7 +544,7 @@ function PaymentBadge({ status }: { status: PaymentStatus }) {
   return (
     <Badge
       variant="outline"
-      className={cn("rounded-full px-2.5 py-0.5 font-medium", style.className)}
+      className={cn("w-fit gap-1", style.className)}
     >
       {style.label}
     </Badge>
@@ -542,8 +566,9 @@ function BookingActions({
         type="button"
         variant="outline"
         onClick={onCancel}
-        className="h-10 w-full rounded-xl border-stone-200 bg-card font-semibold text-foreground hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+        className="w-full gap-2 rounded-xl border-rose-200 bg-card text-rose-700 hover:bg-rose-50 hover:text-rose-800"
       >
+        <Ban className="size-4" />
         Cancel request
       </Button>
     );
@@ -554,8 +579,9 @@ function BookingActions({
       <Button
         type="button"
         onClick={onPayNow}
-        className="h-10 w-full rounded-xl font-semibold shadow-xs"
+        className="w-full gap-2 rounded-xl"
       >
+        <CreditCard className="size-4" />
         Pay now
       </Button>
     );
@@ -563,46 +589,54 @@ function BookingActions({
 
   if (booking.paymentStatus === "paid") {
     return (
-      <div className="flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-sm font-semibold text-emerald-700">
+      <div
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 py-2 text-sm font-semibold text-emerald-700"
+      >
         <CheckCircle2 className="size-4" />
         Paid
       </div>
     );
   }
 
-  return null;
+  return (
+    <p
+      className="w-full rounded-xl border border-dashed border-orange-200 py-2 text-center text-xs font-medium text-muted-foreground"
+    >
+      No action needed
+    </p>
+  );
 }
 
 function BookingsSkeleton() {
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {Array.from({ length: 3 }).map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs"
+          className="overflow-hidden rounded-2xl border border-orange-100 bg-card shadow-sm transition hover:border-orange-200 hover:shadow-md"
         >
-          <div className="flex flex-col md:flex-row">
-            <div className="flex-1 space-y-4 p-5 sm:p-6">
+          <div className="flex flex-col lg:flex-row">
+            <div className="flex-1 space-y-5 p-5 sm:p-6 lg:p-6">
               <div className="flex items-start gap-4">
-                <Skeleton className="h-16 w-20 shrink-0 rounded-xl sm:w-24" />
+                <Skeleton className="size-16 shrink-0 rounded-2xl" />
                 <div className="flex-1 space-y-2">
-                  <Skeleton className="h-5 w-48" />
-                  <Skeleton className="h-4 w-56" />
-                  <Skeleton className="h-3.5 w-64" />
+                  <Skeleton className="h-5 w-1/3" />
+                  <Skeleton className="h-3 w-1/4" />
+                  <Skeleton className="h-3 w-2/5" />
                 </div>
               </div>
-              <Skeleton className="h-4 w-3/4" />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Skeleton className="h-12 rounded-xl" />
+                <Skeleton className="h-12 rounded-xl" />
+                <Skeleton className="h-12 rounded-xl sm:col-span-2" />
+              </div>
             </div>
-            <div className="space-y-3 border-t border-dashed border-border p-5 sm:p-6 md:w-64 md:border-l md:border-t-0 lg:w-72">
-              <Skeleton className="h-3.5 w-24" />
-              <div className="flex gap-2">
-                <Skeleton className="h-6 w-20 rounded-full" />
-                <Skeleton className="h-6 w-16 rounded-full" />
-              </div>
-              <div className="space-y-1 pt-1">
-                <Skeleton className="h-3 w-20" />
-                <Skeleton className="h-7 w-14" />
-              </div>
+            <div
+              className="flex flex-col gap-4 border-t border-dashed border-orange-200 p-5 sm:p-6 lg:w-72 lg:border-l lg:border-t-0"
+            >
+              <Skeleton className="h-5 w-2/3" />
+              <Skeleton className="h-6 w-24 rounded-full" />
+              <Skeleton className="h-12 w-full" />
               <Skeleton className="h-10 w-full rounded-xl" />
             </div>
           </div>
@@ -614,8 +648,12 @@ function BookingsSkeleton() {
 
 function FilteredEmptyState({ label }: { label: string }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-orange-200 bg-card px-6 py-12 text-center shadow-sm">
-      <span className="flex size-11 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+    <div
+      className="rounded-2xl border border-dashed border-orange-200 bg-card p-8 text-center shadow-sm"
+    >
+      <span
+        className="flex size-11 items-center justify-center rounded-2xl bg-orange-50 text-orange-500"
+      >
         <Inbox className="size-5" />
       </span>
       <h2 className="mt-3 text-sm font-semibold text-foreground">
@@ -630,11 +668,15 @@ function FilteredEmptyState({ label }: { label: string }) {
 
 function BookingsEmptyState() {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-orange-200 bg-card px-6 py-14 text-center shadow-sm">
-      <span className="flex size-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+    <div
+      className="rounded-3xl border border-dashed border-orange-200 bg-card p-10 text-center shadow-sm"
+    >
+      <span
+        className="flex size-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500"
+      >
         <CalendarCheck className="size-6" />
       </span>
-      <h2 className="mt-4 text-sm font-semibold text-foreground">
+      <h2 className="mt-3 text-sm font-semibold text-foreground">
         No bookings yet
       </h2>
       <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -663,8 +705,12 @@ function ErrorState({
   onRetry: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-rose-200 bg-card px-6 py-14 text-center shadow-sm">
-      <span className="flex size-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-500">
+    <div
+      className="rounded-3xl border border-dashed border-rose-200 bg-card p-10 text-center shadow-sm"
+    >
+      <span
+        className="flex size-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-500"
+      >
         <TriangleAlert className="size-6" />
       </span>
       <h2 className="mt-4 text-sm font-semibold text-foreground">

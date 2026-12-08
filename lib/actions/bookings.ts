@@ -134,6 +134,36 @@ export function getBookingsByCustomer(customerEmail: string) {
   );
 }
 
+export function getBookingsByTechnician(technicianEmail: string) {
+  return request<Booking[]>(
+    `/bookings?technicianEmail=${encodeURIComponent(technicianEmail)}`,
+    { cache: "no-store" }
+  );
+}
+
+export type UpdateBookingStatusResult = {
+  acknowledged: boolean;
+  modifiedCount: number;
+  status: BookingStatus;
+  finalAmount: number;
+};
+
+// Technician accepts / rejects / starts / completes their own request.
+export function updateBookingStatus(
+  id: string,
+  technicianEmail: string,
+  status: BookingStatus,
+  finalAmount?: number
+) {
+  return request<UpdateBookingStatusResult>(`/bookings/${id}/status`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ technicianEmail, status, finalAmount }),
+  });
+}
+
 export function cancelBooking(id: string, customerEmail: string) {
   return request<{ acknowledged: boolean; modifiedCount: number }>(
     `/bookings/${id}/cancel`,

@@ -84,9 +84,37 @@ export async function getServiceById(id: string) {
   }
 }
 
+export type PublicServicesParams = {
+  search?: string;
+  category?: string;
+  serviceMode?: string;
+  sort?: string;
+};
+
 // Only services that are approved by an admin and currently available.
-export function getPublicServices() {
-  return request<Service[]>("/services?available=true&approvalStatus=approved", {
+export function getPublicServices(params: PublicServicesParams = {}) {
+  const query = new URLSearchParams({
+    available: "true",
+    approvalStatus: "approved",
+  });
+
+  if (params.search?.trim()) {
+    query.set("search", params.search.trim());
+  }
+
+  if (params.category?.trim()) {
+    query.set("category", params.category.trim());
+  }
+
+  if (params.serviceMode?.trim()) {
+    query.set("serviceMode", params.serviceMode.trim());
+  }
+
+  if (params.sort?.trim()) {
+    query.set("sort", params.sort.trim());
+  }
+
+  return request<Service[]>(`/services?${query.toString()}`, {
     cache: "no-store",
   });
 }
