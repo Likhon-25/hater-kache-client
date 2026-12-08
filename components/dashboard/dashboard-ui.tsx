@@ -86,6 +86,43 @@ export function DashboardRouteCard({
   );
 }
 
+type DashboardStatCardProps = {
+  label: string;
+  value: number | string;
+  icon: LucideIcon;
+  hint?: string;
+};
+
+export function DashboardStatCard({
+  label,
+  value,
+  icon: Icon,
+  hint,
+}: DashboardStatCardProps) {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-orange-100 bg-card p-5 shadow-sm">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-6 -top-8 size-20 rounded-full bg-orange-100/60 blur-2xl"
+      />
+      <div className="relative flex items-center justify-between gap-3">
+        <span className="flex size-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+          <Icon className="size-5" />
+        </span>
+        <span className="text-2xl font-bold tracking-tight text-foreground">
+          {value}
+        </span>
+      </div>
+      <p className="relative mt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        {label}
+      </p>
+      {hint ? (
+        <p className="relative mt-1 text-xs text-muted-foreground">{hint}</p>
+      ) : null}
+    </div>
+  );
+}
+
 type EmptyStateProps = {
   icon: LucideIcon;
   title: string;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -6,16 +7,20 @@ import {
   Clock,
   DollarSign,
   Home,
+  Info,
   MapPin,
   ShieldCheck,
   Store,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { RequestRepairButton } from "@/components/services/request-repair-button";
 import { ServiceImage } from "@/components/services/service-image";
 import { getServiceById } from "@/lib/actions/services";
+import { auth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 export default async function ServiceDetailsPage({
@@ -38,6 +43,17 @@ export default async function ServiceDetailsPage({
   const ModeIcon = service.serviceMode === "Shop Drop-off" ? Store : Home;
   const technicianName = getTechnicianName(service.technicianName);
   const technicianBio = `A trusted FixMate technician serving ${service.serviceArea}. Specialises in ${service.category.toLowerCase()} services with transparent pricing and admin-approved listings.`;
+
+  // Repair requests are for customers only. Technicians and admins see the
+  // button disabled, and logged-out visitors are sent to sign in first.
+  const session = await auth.api.getSession({ headers: await headers() });
+  const role = session?.user?.role;
+  const isLoggedIn = Boolean(session?.user);
+  const isCustomer = isLoggedIn && role === "customer";
+  const isStaff = role === "technician" || role === "admin";
+  const signInHref = `/sign-in?redirect=${encodeURIComponent(
+    `/services/${service._id}`
+  )}`;
 
   return (
     <div className="relative isolate overflow-hidden">
@@ -138,6 +154,46 @@ export default async function ServiceDetailsPage({
               <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-card text-primary shadow-sm">
                 <DollarSign className="size-5" />
               </span>
+            </div>
+
+            {/* Request repair — customers only */}
+            <div className="mt-4">
+              {isCustomer && session?.user ? (
+                <RequestRepairButton
+                  serviceId={service._id}
+                  serviceTitle={service.title}
+                  technicianName={technicianName}
+                  customerName={session.user.name}
+                  customerEmail={session.user.email}
+                />
+              ) : isStaff ? (
+                <div className="space-y-2">
+                  <Button
+                    type="button"
+                    size="lg"
+                    disabled
+                    className="h-11 w-full gap-2 rounded-xl text-sm font-semibold"
+                  >
+                    <Wrench className="size-4" />
+                    Request Repair
+                  </Button>
+                  <p className="flex items-center justify-center gap-1.5 text-center text-xs font-medium text-muted-foreground">
+                    <Info className="size-3.5 shrink-0" />
+                    Only customers can request a repair.
+                  </p>
+                </div>
+              ) : (
+                <Link
+                  href={signInHref}
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "h-11 w-full gap-2 rounded-xl text-sm font-semibold"
+                  )}
+                >
+                  <Wrench className="size-4" />
+                  Request Repair
+                </Link>
+              )}
             </div>
 
             <div className="mt-6">

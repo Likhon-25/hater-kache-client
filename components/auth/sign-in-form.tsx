@@ -69,7 +69,15 @@ export function SignInForm({
     sessionChecked.current = true;
 
     if (session?.user) {
-      router.replace("/");
+      const target = new URLSearchParams(window.location.search).get(
+        "redirect"
+      );
+      const safeTarget =
+        target && target.startsWith("/") && !target.startsWith("//")
+          ? target
+          : "/";
+
+      router.replace(safeTarget);
     }
   }, [isPending, session, router]);
 

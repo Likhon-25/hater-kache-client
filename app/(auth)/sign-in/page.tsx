@@ -9,14 +9,29 @@ import {
 } from "@/components/auth/sign-in-form";
 import { authClient } from "@/lib/auth-client";
 
+// Only allow internal paths so the redirect param cannot send users off-site.
+function getRedirectTarget() {
+  if (typeof window === "undefined") return "/";
+
+  const target = new URLSearchParams(window.location.search).get("redirect");
+
+  if (target && target.startsWith("/") && !target.startsWith("//")) {
+    return target;
+  }
+
+  return "/";
+}
+
 export default function SignInPage() {
   const router = useRouter();
 
   const handleSignIn = async (data: AuthFormData) => {
+    const redirectTo = getRedirectTarget();
+
     const { data: signInResponse, error } = await authClient.signIn.email({
       email: data.email,
       password: data.password,
-      callbackURL: "/",
+      callbackURL: redirectTo,
     });
     console.log("signin response", signInResponse, error);
 
@@ -27,7 +42,7 @@ export default function SignInPage() {
 
     toast.success("Welcome back!");
     window.setTimeout(() => {
-      router.push("/");
+      router.push(redirectTo);
     }, 600);
   };
 
