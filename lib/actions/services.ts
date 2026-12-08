@@ -65,6 +65,13 @@ export function getServicesByTechnician(technicianEmail: string) {
   );
 }
 
+// Only services that are approved by an admin and currently available.
+export function getPublicServices() {
+  return request<Service[]>("/services?available=true&approvalStatus=approved", {
+    cache: "no-store",
+  });
+}
+
 export function updateService(id: string, data: ServiceUpdatePayload) {
   return request<{ acknowledged: boolean; modifiedCount: number }>(
     `/services/${id}`,
