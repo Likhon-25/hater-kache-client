@@ -197,6 +197,11 @@ export function getPaymentsByTechnician(technicianEmail: string) {
   );
 }
 
+// Every payment on the platform (admin transactions page), newest first.
+export function getAllPayments() {
+  return request<Payment[]>(`/payments`, { cache: "no-store" });
+}
+
 // Starts a Stripe Checkout session for a completed (pay-after-service) booking
 // and returns the hosted payment page URL.
 export async function createCheckoutSession(
