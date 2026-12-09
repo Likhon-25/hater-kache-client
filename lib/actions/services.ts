@@ -126,6 +126,33 @@ export function getPendingServices() {
   });
 }
 
+// Every service from every technician (admin panel), newest first.
+export function getAllServices() {
+  return request<Service[]>(`/services`, { cache: "no-store" });
+}
+
+export type ServiceApprovalResult = {
+  acknowledged: boolean;
+  modifiedCount: number;
+  service: Service;
+};
+
+// Protected admin action: approve or reject a service. The server verifies
+// that requesterEmail belongs to an admin before saving the decision.
+export function updateServiceApproval(
+  id: string,
+  approvalStatus: ApprovalStatus,
+  requesterEmail: string
+) {
+  return request<ServiceApprovalResult>(`/services/${id}/approval`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ approvalStatus, requesterEmail }),
+  });
+}
+
 export function updateService(id: string, data: ServiceUpdatePayload) {
   return request<{ acknowledged: boolean; modifiedCount: number }>(
     `/services/${id}`,
