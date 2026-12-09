@@ -119,6 +119,13 @@ export function getPublicServices(params: PublicServicesParams = {}) {
   });
 }
 
+// Services waiting for admin approval (admin dashboard overview), newest first.
+export function getPendingServices() {
+  return request<Service[]>(`/services?approvalStatus=pending`, {
+    cache: "no-store",
+  });
+}
+
 export function updateService(id: string, data: ServiceUpdatePayload) {
   return request<{ acknowledged: boolean; modifiedCount: number }>(
     `/services/${id}`,

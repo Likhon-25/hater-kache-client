@@ -141,6 +141,11 @@ export function getBookingsByTechnician(technicianEmail: string) {
   );
 }
 
+// Every booking on the platform (admin dashboard overview), newest first.
+export function getAllBookings() {
+  return request<Booking[]>(`/bookings`, { cache: "no-store" });
+}
+
 export type UpdateBookingStatusResult = {
   acknowledged: boolean;
   modifiedCount: number;
