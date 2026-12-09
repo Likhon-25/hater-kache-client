@@ -1,5 +1,4 @@
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+import { apiRequest } from "@/lib/api";
 
 export type AdminStats = {
   totalUsers: number;
@@ -8,12 +7,6 @@ export type AdminStats = {
 };
 
 // Overview counts for the admin dashboard (users, technicians, pending services).
-export async function getAdminStats(): Promise<AdminStats> {
-  const response = await fetch(`${BASE_URL}/stats`, { cache: "no-store" });
-
-  if (!response.ok) {
-    throw new Error("Could not load dashboard stats.");
-  }
-
-  return response.json();
+export function getAdminStats(): Promise<AdminStats> {
+  return apiRequest<AdminStats>("/api/admin/stats");
 }

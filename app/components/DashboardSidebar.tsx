@@ -48,6 +48,7 @@ const menuItemsByRole: Record<DashboardRole, MenuItem[]> = {
       icon: CalendarCheck,
     },
     { name: "Payments", url: "/dashboard/customer/payments", icon: CreditCard },
+    { name: "Update profile", url: "/dashboard", icon: UserRound },
   ],
   technician: [
     {
@@ -70,6 +71,7 @@ const menuItemsByRole: Record<DashboardRole, MenuItem[]> = {
       url: "/dashboard/technician/requests",
       icon: Inbox,
     },
+    { name: "Update profile", url: "/dashboard", icon: UserRound },
   ],
   admin: [
     { name: "Dashboard", url: "/dashboard/admin", icon: LayoutDashboard },
@@ -85,6 +87,7 @@ const menuItemsByRole: Record<DashboardRole, MenuItem[]> = {
       url: "/dashboard/admin/transactions",
       icon: ReceiptText,
     },
+    { name: "Update profile", url: "/dashboard", icon: UserRound },
   ],
 };
 

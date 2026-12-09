@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  ChevronDown,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -118,15 +119,24 @@ export function Navbar() {
               <DropdownMenuTrigger
                 openOnHover
                 delay={100}
-                className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex items-center gap-2 rounded-xl border border-orange-100 bg-white py-1.5 pl-1.5 pr-2.5 shadow-sm transition-colors outline-none hover:border-orange-200 hover:bg-orange-50/50 focus-visible:ring-2 focus-visible:ring-orange-300"
                 aria-label="Open profile menu"
               >
                 <Avatar>
                   <AvatarImage src={user.image ?? undefined} alt={user.name} />
-                  <AvatarFallback className="bg-accent font-semibold text-foreground">
-                    {user.name.charAt(0).toUpperCase()}
+                  <AvatarFallback className="bg-orange-100 font-semibold text-orange-700">
+                    {(user.name || "U").charAt(0).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
+                <span className="hidden min-w-0 text-left sm:block">
+                  <span className="block max-w-32 truncate text-xs font-semibold text-foreground">
+                    {user.name || "My account"}
+                  </span>
+                  <span className="block text-[10px] font-medium text-muted-foreground">
+                    {roleLabel}
+                  </span>
+                </span>
+                <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-60">
                 <div className="px-2 py-1.5">

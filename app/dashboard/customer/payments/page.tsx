@@ -71,7 +71,7 @@ export default function CustomerPaymentsPage() {
       }
 
       try {
-        const data = await getPaymentsByCustomer(customerEmail);
+        const data = await getPaymentsByCustomer();
 
         if (!cancelled) {
           setPayments(data);

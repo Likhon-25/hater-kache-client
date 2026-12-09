@@ -180,7 +180,7 @@ export default function CustomerBookingsPage() {
       }
 
       try {
-        const data = await getBookingsByCustomer(customerEmail);
+        const data = await getBookingsByCustomer();
 
         if (!cancelled) {
           setBookings(data);
@@ -220,7 +220,7 @@ export default function CustomerBookingsPage() {
     setIsCancelling(true);
 
     try {
-      await cancelBooking(cancelTarget._id, customerEmail);
+      await cancelBooking(cancelTarget._id);
       setBookings((current) =>
         current.map((booking) =>
           booking._id === cancelTarget._id
@@ -249,7 +249,7 @@ export default function CustomerBookingsPage() {
     try {
       // Create the Stripe Checkout session server-side, then hand the
       // customer over to Stripe's hosted payment page (Test Mode).
-      const checkout = await createCheckoutSession(booking._id, customerEmail);
+      const checkout = await createCheckoutSession(booking._id);
       window.location.href = checkout.url;
     } catch (payError) {
       toast.error(

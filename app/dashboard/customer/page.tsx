@@ -61,7 +61,7 @@ export default function CustomerDashboard() {
       }
 
       try {
-        const data = await getBookingsByCustomer(customerEmail);
+        const data = await getBookingsByCustomer();
         if (!cancelled) setBookings(data);
       } catch (error) {
         if (!cancelled) {

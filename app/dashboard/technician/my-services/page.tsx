@@ -117,7 +117,7 @@ export default function MyServicesPage() {
       }
 
       try {
-        const data = await getServicesByTechnician(technicianEmail);
+        const data = await getServicesByTechnician();
         if (!cancelled) setServices(data);
       } catch (error) {
         if (!cancelled) {

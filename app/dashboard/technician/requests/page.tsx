@@ -181,7 +181,7 @@ export default function ServiceRequestsPage() {
       }
 
       try {
-        const data = await getBookingsByTechnician(technicianEmail);
+        const data = await getBookingsByTechnician();
         if (!cancelled) setBookings(data);
       } catch (error) {
         if (!cancelled) {
@@ -218,7 +218,6 @@ export default function ServiceRequestsPage() {
     try {
       const result = await updateBookingStatus(
         booking._id,
-        technicianEmail,
         status,
         finalAmount
       );

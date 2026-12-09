@@ -130,7 +130,7 @@ export default function AdminUsersPage() {
     );
 
     try {
-      await updateUserRole(user._id, nextRole, adminEmail);
+      await updateUserRole(user._id, nextRole);
       toast.success(
         `${user.name || user.email} is now ${roleLabels[nextRole]}.`
       );

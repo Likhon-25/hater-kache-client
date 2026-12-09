@@ -1,3 +1,5 @@
+import { apiRequest } from "@/lib/api";
+
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
 
@@ -29,48 +31,27 @@ export type ServiceUpdatePayload = Partial<
   Omit<ServicePayload, "createdAt" | "technicianName" | "technicianEmail">
 >;
 
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  let res: Response;
-
-  try {
-    res = await fetch(`${BASE_URL}${path}`, options);
-  } catch {
-    throw new Error(
-      "Could not reach the server. Please make sure the backend is running."
-    );
-  }
-
-  const data = await res.json().catch(() => null);
-
-  if (!res.ok) {
-    throw new Error(
-      data?.message || "Something went wrong. Please try again."
-    );
-  }
-
-  return data as T;
-}
-
+// Create a service. The server takes the technician identity from the token
+// and always saves new services as pending.
 export function createService(data: ServicePayload) {
-  return request<{ acknowledged: boolean; insertedId: string }>("/services", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(data),
-  });
+  return apiRequest<{ acknowledged: boolean; insertedId: string }>(
+    "/api/services",
+    {
+      method: "POST",
+      body: JSON.stringify(data),
+    }
+  );
 }
 
-export function getServicesByTechnician(technicianEmail: string) {
-  return request<Service[]>(
-    `/services?technicianEmail=${encodeURIComponent(technicianEmail)}`
-  );
+// The signed-in technician's own services (including pending ones).
+export function getServicesByTechnician() {
+  return apiRequest<Service[]>("/api/services/technician");
 }
 
 // Used by the service details page. Returns null when the service is missing.
 export async function getServiceById(id: string) {
   try {
-    const res = await fetch(`${BASE_URL}/services/${id}`, {
+    const res = await fetch(`${BASE_URL}/api/services/${id}`, {
       cache: "no-store",
     });
 
@@ -91,12 +72,9 @@ export type PublicServicesParams = {
   sort?: string;
 };
 
-// Only services that are approved by an admin and currently available.
-export function getPublicServices(params: PublicServicesParams = {}) {
-  const query = new URLSearchParams({
-    available: "true",
-    approvalStatus: "approved",
-  });
+// Public listing. The server only returns approved + available services.
+export async function getPublicServices(params: PublicServicesParams = {}) {
+  const query = new URLSearchParams();
 
   if (params.search?.trim()) {
     query.set("search", params.search.trim());
@@ -114,21 +92,27 @@ export function getPublicServices(params: PublicServicesParams = {}) {
     query.set("sort", params.sort.trim());
   }
 
-  return request<Service[]>(`/services?${query.toString()}`, {
-    cache: "no-store",
-  });
+  const suffix = query.toString();
+  const response = await fetch(
+    `${BASE_URL}/api/services${suffix ? `?${suffix}` : ""}`,
+    { cache: "no-store" }
+  );
+
+  if (!response.ok) {
+    throw new Error("Could not load services. Please try again.");
+  }
+
+  return (await response.json()) as Service[];
 }
 
 // Services waiting for admin approval (admin dashboard overview), newest first.
 export function getPendingServices() {
-  return request<Service[]>(`/services?approvalStatus=pending`, {
-    cache: "no-store",
-  });
+  return apiRequest<Service[]>("/api/admin/services?approvalStatus=pending");
 }
 
 // Every service from every technician (admin panel), newest first.
 export function getAllServices() {
-  return request<Service[]>(`/services`, { cache: "no-store" });
+  return apiRequest<Service[]>("/api/admin/services");
 }
 
 export type ServiceApprovalResult = {
@@ -137,38 +121,33 @@ export type ServiceApprovalResult = {
   service: Service;
 };
 
-// Protected admin action: approve or reject a service. The server verifies
-// that requesterEmail belongs to an admin before saving the decision.
+// Protected admin action: approve or reject a service.
 export function updateServiceApproval(
   id: string,
-  approvalStatus: ApprovalStatus,
-  requesterEmail: string
+  approvalStatus: ApprovalStatus
 ) {
-  return request<ServiceApprovalResult>(`/services/${id}/approval`, {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ approvalStatus, requesterEmail }),
-  });
+  return apiRequest<ServiceApprovalResult>(
+    `/api/admin/services/${id}/approval`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ approvalStatus }),
+    }
+  );
 }
 
 export function updateService(id: string, data: ServiceUpdatePayload) {
-  return request<{ acknowledged: boolean; modifiedCount: number }>(
-    `/services/${id}`,
+  return apiRequest<{ acknowledged: boolean; modifiedCount: number }>(
+    `/api/services/${id}`,
     {
       method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
       body: JSON.stringify(data),
     }
   );
 }
 
 export function deleteService(id: string) {
-  return request<{ acknowledged: boolean; deletedCount: number }>(
-    `/services/${id}`,
+  return apiRequest<{ acknowledged: boolean; deletedCount: number }>(
+    `/api/services/${id}`,
     {
       method: "DELETE",
     }
@@ -198,4 +177,3 @@ export async function uploadServiceImage(image: File) {
 
   return data as { url: string; displayUrl: string };
 }
-

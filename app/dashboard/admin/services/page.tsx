@@ -33,7 +33,6 @@ import {
 } from "@/components/ui/table";
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-ui";
 import { ServiceImage } from "@/components/services/service-image";
-import { useSession } from "@/lib/auth-client";
 import {
   getAllServices,
   updateServiceApproval,
@@ -111,9 +110,6 @@ function initialsOf(name?: string, fallback?: string) {
 }
 
 export default function AdminServicesPage() {
-  const { data: session } = useSession();
-  const adminEmail = session?.user?.email || "";
-
   const [services, setServices] = useState<Service[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
@@ -186,7 +182,7 @@ export default function AdminServicesPage() {
     );
 
     try {
-      await updateServiceApproval(service._id, nextStatus, adminEmail);
+      await updateServiceApproval(service._id, nextStatus);
       toast.success(
         nextStatus === "approved"
           ? `"${service.title}" is approved and now live for customers.`

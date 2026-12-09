@@ -1,5 +1,4 @@
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+import { apiRequest, authFetch } from "@/lib/api";
 
 export const DUPLICATE_BOOKING_MESSAGE =
   "You already have an active request for this service";
@@ -51,10 +50,9 @@ export type Payment = {
   paidAt: string;
 };
 
+// The API takes the customer identity from the verified access token.
 export type CreateBookingPayload = {
   serviceId: string;
-  customerName: string;
-  customerEmail: string;
   customerPhone: string;
   address: string;
   preferredDate: string;
@@ -65,28 +63,6 @@ export type CreateBookingResult =
   | { ok: true; id: string }
   | { ok: false; code: "duplicate" | "error"; message: string };
 
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  let res: Response;
-
-  try {
-    res = await fetch(`${BASE_URL}${path}`, options);
-  } catch {
-    throw new Error(
-      "Could not reach the server. Please make sure the backend is running."
-    );
-  }
-
-  const data = await res.json().catch(() => null);
-
-  if (!res.ok) {
-    throw new Error(
-      data?.message || "Something went wrong. Please try again."
-    );
-  }
-
-  return data as T;
-}
-
 // Creates a repair request in the bookings collection.
 export async function createBooking(
   payload: CreateBookingPayload
@@ -94,19 +70,18 @@ export async function createBooking(
   let res: Response;
 
   try {
-    res = await fetch(`${BASE_URL}/bookings`, {
+    res = await authFetch("/api/bookings", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
       body: JSON.stringify(payload),
     });
-  } catch {
+  } catch (error) {
     return {
       ok: false,
       code: "error",
       message:
-        "Could not reach the server. Please make sure the backend is running.",
+        error instanceof Error
+          ? error.message
+          : "Could not reach the server. Please make sure the backend is running.",
     };
   }
 
@@ -114,6 +89,14 @@ export async function createBooking(
 
   if (res.ok) {
     return { ok: true, id: String(data?.insertedId ?? "") };
+  }
+
+  if (res.status === 401) {
+    return {
+      ok: false,
+      code: "error",
+      message: "Please sign in as a customer to request a repair.",
+    };
   }
 
   if (res.status === 409) {
@@ -127,23 +110,19 @@ export async function createBooking(
   };
 }
 
-export function getBookingsByCustomer(customerEmail: string) {
-  return request<Booking[]>(
-    `/bookings?customerEmail=${encodeURIComponent(customerEmail)}`,
-    { cache: "no-store" }
-  );
+// The signed-in customer's own bookings.
+export function getBookingsByCustomer() {
+  return apiRequest<Booking[]>("/api/bookings/my");
 }
 
-export function getBookingsByTechnician(technicianEmail: string) {
-  return request<Booking[]>(
-    `/bookings?technicianEmail=${encodeURIComponent(technicianEmail)}`,
-    { cache: "no-store" }
-  );
+// The signed-in technician's own requests.
+export function getBookingsByTechnician() {
+  return apiRequest<Booking[]>("/api/bookings/technician");
 }
 
 // Every booking on the platform (admin dashboard overview), newest first.
 export function getAllBookings() {
-  return request<Booking[]>(`/bookings`, { cache: "no-store" });
+  return apiRequest<Booking[]>("/api/admin/bookings");
 }
 
 export type UpdateBookingStatusResult = {
@@ -156,69 +135,47 @@ export type UpdateBookingStatusResult = {
 // Technician accepts / rejects / starts / completes their own request.
 export function updateBookingStatus(
   id: string,
-  technicianEmail: string,
   status: BookingStatus,
   finalAmount?: number
 ) {
-  return request<UpdateBookingStatusResult>(`/bookings/${id}/status`, {
+  return apiRequest<UpdateBookingStatusResult>(`/api/bookings/${id}/status`, {
     method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ technicianEmail, status, finalAmount }),
+    body: JSON.stringify({ status, finalAmount }),
   });
 }
 
-export function cancelBooking(id: string, customerEmail: string) {
-  return request<{ acknowledged: boolean; modifiedCount: number }>(
-    `/bookings/${id}/cancel`,
-    {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ customerEmail }),
-    }
+export function cancelBooking(id: string) {
+  return apiRequest<{ acknowledged: boolean; modifiedCount: number }>(
+    `/api/bookings/${id}/cancel`,
+    { method: "PATCH" }
   );
 }
 
-export function getPaymentsByCustomer(customerEmail: string) {
-  return request<Payment[]>(
-    `/payments?customerEmail=${encodeURIComponent(customerEmail)}`,
-    { cache: "no-store" }
-  );
+// The signed-in customer's own payments.
+export function getPaymentsByCustomer() {
+  return apiRequest<Payment[]>("/api/payments/my");
 }
 
-// All payments recorded for jobs done by this technician (total earnings).
-export function getPaymentsByTechnician(technicianEmail: string) {
-  return request<Payment[]>(
-    `/payments?technicianEmail=${encodeURIComponent(technicianEmail)}`,
-    { cache: "no-store" }
-  );
+// Payments recorded for jobs done by the signed-in technician.
+export function getPaymentsByTechnician() {
+  return apiRequest<Payment[]>("/api/payments/technician");
 }
 
 // Every payment on the platform (admin transactions page), newest first.
 export function getAllPayments() {
-  return request<Payment[]>(`/payments`, { cache: "no-store" });
+  return apiRequest<Payment[]>("/api/admin/payments");
 }
 
 // Starts a Stripe Checkout session for a completed (pay-after-service) booking
 // and returns the hosted payment page URL.
 export async function createCheckoutSession(
-  bookingId: string,
-  customerEmail: string
+  bookingId: string
 ): Promise<{ url: string; sessionId: string }> {
-  const response = await fetch("/api/checkout_sessions", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ bookingId, customerEmail }),
-  });
-
-  const payload = await response.json().catch(() => ({}));
-
-  if (!response.ok || !payload?.url) {
-    throw new Error(payload?.message || "Unable to start checkout.");
-  }
-
-  return { url: payload.url, sessionId: payload.sessionId };
+  return apiRequest<{ url: string; sessionId: string }>(
+    "/api/payments/create-checkout-session",
+    {
+      method: "POST",
+      body: JSON.stringify({ bookingId }),
+    }
+  );
 }

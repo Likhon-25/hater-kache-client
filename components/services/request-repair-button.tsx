@@ -155,8 +155,6 @@ export function RequestRepairButton({
     try {
       const result = await createBooking({
         serviceId,
-        customerName,
-        customerEmail,
         customerPhone: values.phone.trim(),
         address: values.address.trim(),
         preferredDate: values.preferredDate,

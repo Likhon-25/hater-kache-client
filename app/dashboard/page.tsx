@@ -24,7 +24,8 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
-import { authClient, useSession } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
+import { updateProfile } from "@/lib/actions/profile";
 import { cn } from "@/lib/utils";
 
 type ProfileUser = {
@@ -161,17 +162,13 @@ export default function ProfilePage() {
         finalImageUrl = uploadData.url;
       }
 
-      const { error: updateError } = await authClient.updateUser({
+      await updateProfile({
         name: name.trim(),
         phone: phone.trim(),
         area: area.trim(),
         bio: bio.trim(),
         ...(finalImageUrl ? { image: finalImageUrl } : {}),
       });
-
-      if (updateError) {
-        throw new Error(updateError.message || "Failed to update profile.");
-      }
 
       setImageUrl(finalImageUrl);
       setImageFile(null);

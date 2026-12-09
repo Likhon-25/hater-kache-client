@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { connection } from "next/server";
 import { CheckCircle2, ReceiptText, XCircle } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { auth } from "@/lib/auth";
+import { signAccessToken } from "@/lib/jwt";
 import { stripe } from "@/lib/stripe";
 
 const API_BASE_URL =
@@ -26,8 +29,25 @@ function formatMoney(value: number) {
   })}`;
 }
 
-async function verifySession(sessionId: string): Promise<VerificationState> {
+type SessionUser = {
+  id: string;
+  email: string;
+  name?: string | null;
+  role?: string | null;
+};
+
+async function verifySession(
+  sessionId: string,
+  user: SessionUser | null
+): Promise<VerificationState> {
   try {
+    if (!user) {
+      return {
+        kind: "error",
+        message: "Please sign in to record this payment.",
+      };
+    }
+
     // Verify the Checkout Session directly with Stripe (server-side).
     const session = await stripe.checkout.sessions.retrieve(sessionId, {
       expand: ["payment_intent"],
@@ -45,7 +65,7 @@ async function verifySession(sessionId: string): Promise<VerificationState> {
     const customerEmail =
       session.metadata?.customerEmail || session.customer_details?.email;
 
-    if (!bookingId || !customerEmail) {
+    if (!bookingId || !customerEmail || customerEmail !== user.email) {
       return { kind: "mismatch" };
     }
 
@@ -56,21 +76,25 @@ async function verifySession(sessionId: string): Promise<VerificationState> {
         : paymentIntent?.id || "";
 
     const amount = Number(((session.amount_total ?? 0) / 100).toFixed(2));
-    const currency = session.currency || "usd";
+
+    // Sign a short-lived access token for the Express API. The API verifies
+    // Stripe again before recording the payment, so this cannot be forged.
+    const { token } = signAccessToken({
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role,
+    });
 
     // Record the verified payment on the Express API (idempotent:
     // duplicate submissions return duplicate: true without inserting).
-    const response = await fetch(`${API_BASE_URL}/payments`, {
+    const response = await fetch(`${API_BASE_URL}/api/payments`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        bookingId,
-        customerEmail,
-        sessionId,
-        transactionId,
-        amount,
-        currency,
-      }),
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ bookingId, sessionId }),
     });
 
     const payload = await response.json().catch(() => ({}));
@@ -117,7 +141,10 @@ export default async function PaymentSuccessPage({ searchParams }: PageProps) {
     );
   }
 
-  const state = await verifySession(sessionId);
+  const state = await verifySession(
+    sessionId,
+    (await auth.api.getSession({ headers: await headers() }))?.user ?? null
+  );
 
   if (state.kind === "success") {
     return (

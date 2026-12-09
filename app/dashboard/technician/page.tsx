@@ -50,7 +50,7 @@ export default function TechnicianDashboard() {
       }
 
       try {
-        const data = await getServicesByTechnician(technicianEmail);
+        const data = await getServicesByTechnician();
         if (!cancelled) setServices(data);
       } catch (error) {
         if (!cancelled) {
@@ -75,7 +75,7 @@ export default function TechnicianDashboard() {
       }
 
       try {
-        const data = await getBookingsByTechnician(technicianEmail);
+        const data = await getBookingsByTechnician();
         if (!cancelled) setBookings(data);
       } catch (error) {
         if (!cancelled) {
@@ -100,7 +100,7 @@ export default function TechnicianDashboard() {
       }
 
       try {
-        const data = await getPaymentsByTechnician(technicianEmail);
+        const data = await getPaymentsByTechnician();
         if (!cancelled) setPayments(data);
       } catch (error) {
         if (!cancelled) {
