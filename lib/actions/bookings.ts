@@ -183,3 +183,24 @@ export function getPaymentsByCustomer(customerEmail: string) {
     { cache: "no-store" }
   );
 }
+
+// Starts a Stripe Checkout session for a completed (pay-after-service) booking
+// and returns the hosted payment page URL.
+export async function createCheckoutSession(
+  bookingId: string,
+  customerEmail: string
+): Promise<{ url: string; sessionId: string }> {
+  const response = await fetch("/api/checkout_sessions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ bookingId, customerEmail }),
+  });
+
+  const payload = await response.json().catch(() => ({}));
+
+  if (!response.ok || !payload?.url) {
+    throw new Error(payload?.message || "Unable to start checkout.");
+  }
+
+  return { url: payload.url, sessionId: payload.sessionId };
+}

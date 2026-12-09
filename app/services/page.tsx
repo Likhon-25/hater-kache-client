@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -73,17 +73,11 @@ function ServicesContent() {
   const sortParam = searchParams.get("sort") || "newest";
 
   const [searchInput, setSearchInput] = useState(searchParam);
-  const [prevSearchParam, setPrevSearchParam] = useState(searchParam);
+  const debounceTimerRef = useRef<number | null>(null);
   const [services, setServices] = useState<Service[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
-
-  // Sync input when URL search param changes externally (e.g. reset or navigation).
-  if (searchParam !== prevSearchParam) {
-    setPrevSearchParam(searchParam);
-    setSearchInput(searchParam);
-  }
 
   function updateQuery(next: {
     search?: string;
@@ -113,18 +107,26 @@ function ServicesContent() {
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }
 
-  // Debounce search typing before updating URL and querying MongoDB.
-  useEffect(() => {
-    const trimmed = searchInput.trim();
-    if (trimmed === searchParam.trim()) return;
+  function handleSearchChange(value: string) {
+    setSearchInput(value);
 
-    const timer = window.setTimeout(() => {
-      updateQuery({ search: trimmed });
+    if (debounceTimerRef.current) {
+      window.clearTimeout(debounceTimerRef.current);
+    }
+
+    debounceTimerRef.current = window.setTimeout(() => {
+      updateQuery({ search: value });
     }, 300);
+  }
 
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchInput, searchParam]);
+  // Cleanup pending search debounce timer on unmount.
+  useEffect(() => {
+    return () => {
+      if (debounceTimerRef.current) {
+        window.clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, []);
 
   // Fetch filtered & sorted services from MongoDB whenever URL query changes.
   useEffect(() => {
@@ -171,10 +173,16 @@ function ServicesContent() {
 
   function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (debounceTimerRef.current) {
+      window.clearTimeout(debounceTimerRef.current);
+    }
     updateQuery({ search: searchInput });
   }
 
   function handleClearFilters() {
+    if (debounceTimerRef.current) {
+      window.clearTimeout(debounceTimerRef.current);
+    }
     setSearchInput("");
     router.replace(pathname, { scroll: false });
   }
@@ -222,7 +230,7 @@ function ServicesContent() {
                 <Search className="pointer-events-none absolute left-3.5 size-4 text-muted-foreground" />
                 <Input
                   value={searchInput}
-                  onChange={(event) => setSearchInput(event.target.value)}
+                  onChange={(event) => handleSearchChange(event.target.value)}
                   placeholder="Search by title or category"
                   aria-label="Search by title or category"
                   className="h-11 rounded-xl border-border bg-background/40 pl-10 pr-9 text-sm shadow-none focus-visible:border-primary"
@@ -231,6 +239,9 @@ function ServicesContent() {
                   <button
                     type="button"
                     onClick={() => {
+                      if (debounceTimerRef.current) {
+                        window.clearTimeout(debounceTimerRef.current);
+                      }
                       setSearchInput("");
                       updateQuery({ search: "" });
                     }}

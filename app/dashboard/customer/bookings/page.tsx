@@ -35,6 +35,7 @@ import { ServiceImage } from "@/components/services/service-image";
 import { useSession } from "@/lib/auth-client";
 import {
   cancelBooking,
+  createCheckoutSession,
   getBookingsByCustomer,
   type Booking,
   type BookingStatus,
@@ -158,6 +159,7 @@ export default function CustomerBookingsPage() {
 
   const [cancelTarget, setCancelTarget] = useState<Booking | null>(null);
   const [isCancelling, setIsCancelling] = useState(false);
+  const [payingId, setPayingId] = useState<string | null>(null);
 
   useEffect(() => {
     if (isPending) return;
@@ -239,10 +241,24 @@ export default function CustomerBookingsPage() {
     }
   }
 
-  function handlePayNow() {
-    toast.info(
-      "Online payment is not connected yet. Please contact your technician to pay."
-    );
+  async function handlePayNow(booking: Booking) {
+    if (payingId) return;
+
+    setPayingId(booking._id);
+
+    try {
+      // Create the Stripe Checkout session server-side, then hand the
+      // customer over to Stripe's hosted payment page (Test Mode).
+      const checkout = await createCheckoutSession(booking._id, customerEmail);
+      window.location.href = checkout.url;
+    } catch (payError) {
+      toast.error(
+        payError instanceof Error
+          ? payError.message
+          : "Could not start the payment."
+      );
+      setPayingId(null);
+    }
   }
 
   function countFor(filterId: FilterId) {
@@ -332,6 +348,7 @@ export default function CustomerBookingsPage() {
               <BookingCard
                 key={booking._id}
                 booking={booking}
+                isPaying={payingId === booking._id}
                 onCancel={() => setCancelTarget(booking)}
                 onPayNow={handlePayNow}
               />
@@ -390,12 +407,14 @@ export default function CustomerBookingsPage() {
 
 function BookingCard({
   booking,
+  isPaying,
   onCancel,
   onPayNow,
 }: {
   booking: Booking;
+  isPaying: boolean;
   onCancel: () => void;
-  onPayNow: () => void;
+  onPayNow: (booking: Booking) => void;
 }) {
   return (
     <article
@@ -490,6 +509,7 @@ function BookingCard({
           <div className="mt-auto pt-1">
             <BookingActions
               booking={booking}
+              isPaying={isPaying}
               onCancel={onCancel}
               onPayNow={onPayNow}
             />
@@ -553,12 +573,14 @@ function PaymentBadge({ status }: { status: PaymentStatus }) {
 
 function BookingActions({
   booking,
+  isPaying,
   onCancel,
   onPayNow,
 }: {
   booking: Booking;
+  isPaying: boolean;
   onCancel: () => void;
-  onPayNow: () => void;
+  onPayNow: (booking: Booking) => void;
 }) {
   if (booking.status === "requested") {
     return (
@@ -578,11 +600,16 @@ function BookingActions({
     return (
       <Button
         type="button"
-        onClick={onPayNow}
+        onClick={() => onPayNow(booking)}
+        disabled={isPaying}
         className="w-full gap-2 rounded-xl"
       >
-        <CreditCard className="size-4" />
-        Pay now
+        {isPaying ? (
+          <Loader2 className="size-4 animate-spin" />
+        ) : (
+          <CreditCard className="size-4" />
+        )}
+        {isPaying ? "Redirecting to Stripe..." : "Pay now"}
       </Button>
     );
   }
