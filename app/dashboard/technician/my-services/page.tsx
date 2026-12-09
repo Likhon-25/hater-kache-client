@@ -10,10 +10,12 @@ import Link from "next/link";
 import {
   Clock,
   DollarSign,
+  Hash,
   Home,
   Image as ImageIcon,
   ListChecks,
   Loader2,
+  MapPin,
   Pencil,
   PlusCircle,
   ShieldCheck,
@@ -26,15 +28,7 @@ import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -48,16 +42,9 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-ui";
+import { ServiceImage } from "@/components/services/service-image";
 import { useSession } from "@/lib/auth-client";
 import {
   deleteService as deleteServiceRequest,
@@ -276,193 +263,85 @@ export default function MyServicesPage() {
         ))}
       </div>
 
-      <Card className="mt-6 rounded-3xl border border-orange-100 bg-card shadow-sm ring-0">
-        <CardHeader className="gap-1 border-b border-orange-100 pb-4">
-          <CardTitle className="text-lg">Service listings</CardTitle>
-          <CardDescription>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-lg font-bold tracking-tight text-foreground">
+            Service listings
+          </h2>
+          <p className="mt-0.5 text-sm text-muted-foreground">
             Saving an edit sends the service back to pending approval.
-          </CardDescription>
-          <CardAction>
-            <Link
-              href="/dashboard/technician/add-service"
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "h-9 gap-1.5 rounded-xl border-orange-200 bg-white px-3 text-xs"
-              )}
-            >
-              <PlusCircle className="size-3.5" />
-              Add service
-            </Link>
-          </CardAction>
-        </CardHeader>
+          </p>
+        </div>
 
-        <CardContent className="px-0">
-          <Table className="min-w-[680px]">
-            <TableHeader>
-              <TableRow className="border-orange-100 bg-orange-50/50 hover:bg-orange-50/50">
-                <TableHead className="pl-4 sm:pl-6">Service</TableHead>
-                <TableHead>Base price</TableHead>
-                <TableHead>Approval</TableHead>
-                <TableHead>Availability</TableHead>
-                <TableHead className="pr-4 text-right sm:pr-6">
-                  Actions
-                </TableHead>
-              </TableRow>
-            </TableHeader>
+        <Link
+          href="/dashboard/technician/add-service"
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "h-9 shrink-0 gap-1.5 rounded-xl border-orange-200 bg-white px-3 text-sm text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+          )}
+        >
+          <PlusCircle className="size-4" />
+          Add service
+        </Link>
+      </div>
 
-            <TableBody>
-              {isLoading ? (
-                <TableRow className="border-orange-100 hover:bg-transparent">
-                  <TableCell colSpan={5} className="py-12 text-center">
-                    <Loader2 className="mx-auto size-5 animate-spin text-orange-500" />
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      Loading your services...
-                    </p>
-                  </TableCell>
-                </TableRow>
-              ) : services.length === 0 ? (
-                <TableRow className="border-orange-100 hover:bg-transparent">
-                  <TableCell colSpan={5} className="py-12 text-center">
-                    <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
-                      <Wrench className="size-5" />
-                    </span>
-                    <p className="mt-3 text-sm font-semibold text-foreground">
-                      {technicianEmail
-                        ? "No services added yet"
-                        : "Sign in to see your services"}
-                    </p>
-                    <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
-                      {technicianEmail
-                        ? "Add your first service and it will appear here after you submit it."
-                        : "Sign in as a technician to manage the services you offer."}
-                    </p>
-                    {technicianEmail ? (
-                      <Link
-                        href="/dashboard/technician/add-service"
-                        className={cn(
-                          buttonVariants(),
-                          "mt-4 h-9 gap-1.5 rounded-xl px-3 text-xs"
-                        )}
-                      >
-                        <PlusCircle className="size-3.5" />
-                        Add your first service
-                      </Link>
-                    ) : null}
-                  </TableCell>
-                </TableRow>
-              ) : (
-                services.map((service) => {
-                  const approval = approvalStyles[service.approvalStatus];
+      <div className="mt-5">
+        {isLoading ? (
+          <div className="rounded-2xl border border-orange-100 bg-card py-12 text-center shadow-sm">
+            <Loader2 className="mx-auto size-5 animate-spin text-orange-500" />
+            <p className="mt-2 text-xs text-muted-foreground">
+              Loading your services...
+            </p>
+          </div>
+        ) : services.length === 0 ? (
+          <div className="rounded-2xl border border-orange-100 bg-card px-6 py-12 text-center shadow-sm">
+            <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+              <Wrench className="size-5" />
+            </span>
+            <p className="mt-3 text-sm font-semibold text-foreground">
+              {technicianEmail
+                ? "No services added yet"
+                : "Sign in to see your services"}
+            </p>
+            <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
+              {technicianEmail
+                ? "Add your first service and it will appear here after you submit it."
+                : "Sign in as a technician to manage the services you offer."}
+            </p>
+            {technicianEmail ? (
+              <Link
+                href="/dashboard/technician/add-service"
+                className={cn(
+                  buttonVariants(),
+                  "mt-4 h-9 gap-1.5 rounded-xl px-3 text-xs"
+                )}
+              >
+                <PlusCircle className="size-3.5" />
+                Add your first service
+              </Link>
+            ) : null}
+          </div>
+        ) : (
+          <div className="space-y-5">
+            {services.map((service) => (
+              <ServiceCard
+                key={service._id}
+                service={service}
+                isToggling={togglingId === service._id}
+                onToggle={() => handleToggleAvailability(service)}
+                onEdit={() => setEditingService(service)}
+                onDelete={() => setDeleteTarget(service)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
 
-                  return (
-                    <TableRow
-                      key={service._id}
-                      className="border-orange-100 hover:bg-orange-50/40"
-                    >
-                      <TableCell className="whitespace-normal py-3 pl-4 sm:pl-6">
-                        <div className="flex items-center gap-3">
-                          <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-orange-50 text-orange-500">
-                            <Wrench className="size-4" />
-                            {service.serviceImage ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
-                                src={service.serviceImage}
-                                alt={service.title}
-                                className="absolute inset-0 size-full object-cover"
-                                onError={(event) => {
-                                  event.currentTarget.style.display = "none";
-                                }}
-                              />
-                            ) : null}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-sm font-semibold leading-snug text-foreground">
-                              {service.title}
-                            </p>
-                            <p className="mt-0.5 text-xs text-muted-foreground">
-                              {service.category}
-                            </p>
-                          </div>
-                        </div>
-                      </TableCell>
-
-                      <TableCell>
-                        <span className="inline-flex items-center text-sm font-semibold text-foreground">
-                          <DollarSign className="size-3.5 text-orange-500" />
-                          {service.basePrice}
-                        </span>
-                      </TableCell>
-
-                      <TableCell>
-                        <Badge variant="outline" className={approval.className}>
-                          {approval.label}
-                        </Badge>
-                      </TableCell>
-
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          <Switch
-                            checked={service.isAvailable}
-                            disabled={togglingId === service._id}
-                            onCheckedChange={() =>
-                              handleToggleAvailability(service)
-                            }
-                            aria-label={`Toggle availability for ${service.title}`}
-                          />
-                          <span
-                            className={cn(
-                              "text-xs font-medium",
-                              service.isAvailable
-                                ? "text-emerald-700"
-                                : "text-muted-foreground"
-                            )}
-                          >
-                            {service.isAvailable ? "Available" : "Hidden"}
-                          </span>
-                        </div>
-                      </TableCell>
-
-                      <TableCell className="pr-4 text-right sm:pr-6">
-                        <div className="flex items-center justify-end gap-1">
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon-sm"
-                            aria-label={`Edit ${service.title}`}
-                            onClick={() => setEditingService(service)}
-                          >
-                            <Pencil className="size-3.5" />
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon-sm"
-                            aria-label={`Delete ${service.title}`}
-                            onClick={() => setDeleteTarget(service)}
-                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                          >
-                            <Trash2 className="size-3.5" />
-                          </Button>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  );
-                })
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
-
-        <CardFooter className="flex-col items-start justify-between gap-1 border-orange-100 text-xs text-muted-foreground sm:flex-row sm:items-center">
-          <span>
-            Showing {services.length}{" "}
-            {services.length === 1 ? "service" : "services"}
-          </span>
-          <span className="hidden sm:inline">
-            Unavailable services are hidden from customers.
-          </span>
-        </CardFooter>
-      </Card>
+      <p className="mt-4 text-xs text-muted-foreground">
+        Showing {services.length}{" "}
+        {services.length === 1 ? "service" : "services"} · Unavailable services
+        are hidden from customers.
+      </p>
 
       {editingService ? (
         <EditServiceDialog
@@ -521,6 +400,196 @@ export default function MyServicesPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+function getTicket(service: Service) {
+  return `#${service._id.slice(-6).toUpperCase()}`;
+}
+
+function formatMoney(value: number) {
+  return `$${Number(value || 0).toLocaleString("en-US", {
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+// One service shown as a full-width card, styled like the customer's
+// My Bookings cards: image + details on the left, dashed summary on the right.
+function ServiceCard({
+  service,
+  isToggling,
+  onToggle,
+  onEdit,
+  onDelete,
+}: {
+  service: Service;
+  isToggling: boolean;
+  onToggle: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
+  const approval = approvalStyles[service.approvalStatus];
+  const modeIcon = service.serviceMode === "Home Visit" ? Home : Store;
+
+  return (
+    <article className="overflow-hidden rounded-2xl border border-orange-100 bg-card shadow-sm transition-all hover:border-orange-200 hover:shadow-md group">
+      <div className="flex flex-col lg:flex-row">
+        {/* Left: service details */}
+        <div className="min-w-0 flex-1 p-5 sm:p-6">
+          <div className="flex items-start gap-4">
+            <ServiceImage
+              src={service.serviceImage}
+              alt={service.title}
+              className="size-16 shrink-0 rounded-2xl sm:size-[4.5rem]"
+              iconClassName="size-6"
+            />
+
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="truncate text-base font-bold text-foreground sm:text-lg">
+                  {service.title}
+                </h2>
+                <span className="rounded-full border border-orange-100 bg-orange-50 px-2 py-0.5 text-[11px] font-semibold text-orange-600">
+                  {service.category}
+                </span>
+              </div>
+              <p className="mt-1 truncate text-sm font-medium text-foreground">
+                {service.serviceMode}
+              </p>
+              <p className="mt-1 truncate text-xs text-muted-foreground">
+                {service.serviceArea || "Area not specified"}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <MetaRow
+              icon={Clock}
+              label="Estimated duration"
+              value={service.estimatedDuration || "—"}
+            />
+            <MetaRow
+              icon={modeIcon}
+              label="Service mode"
+              value={service.serviceMode}
+            />
+            <MetaRow
+              icon={MapPin}
+              label="Service area"
+              value={service.serviceArea || "—"}
+              className="sm:col-span-2"
+            />
+          </div>
+
+          {service.description ? (
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              {service.description}
+            </p>
+          ) : null}
+        </div>
+
+        {/* Right: summary panel */}
+        <aside className="flex flex-col gap-4 border-t border-dashed border-orange-200 bg-orange-50/20 p-5 sm:p-6 lg:w-72 lg:shrink-0 lg:border-l lg:border-t-0">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+              <Hash className="size-3.5" />
+              {getTicket(service)}
+            </span>
+            <Badge variant="outline" className={approval.className}>
+              {approval.label}
+            </Badge>
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-muted-foreground">
+              Availability
+            </span>
+            <div className="flex items-center gap-2">
+              <Switch
+                checked={service.isAvailable}
+                disabled={isToggling}
+                onCheckedChange={onToggle}
+                aria-label={`Toggle availability for ${service.title}`}
+              />
+              <span
+                className={cn(
+                  "text-xs font-medium",
+                  service.isAvailable
+                    ? "text-emerald-700"
+                    : "text-muted-foreground"
+                )}
+              >
+                {service.isAvailable ? "Available" : "Hidden"}
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-2 border-t border-dashed border-orange-200 pt-3">
+            <div className="flex items-center justify-between text-sm">
+              <span className="flex items-center gap-1.5 text-muted-foreground">
+                <DollarSign className="size-3.5 text-orange-500" />
+                Base price
+              </span>
+              <span className="text-base font-bold text-primary">
+                {formatMoney(service.basePrice)}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-auto flex gap-2 pt-1">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onEdit}
+              className="flex-1 gap-2 rounded-xl border-orange-200 bg-card text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+            >
+              <Pencil className="size-4" />
+              Edit
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onDelete}
+              className="flex-1 gap-2 rounded-xl border-rose-200 bg-card text-rose-700 hover:bg-rose-50 hover:text-rose-800"
+            >
+              <Trash2 className="size-4" />
+              Delete
+            </Button>
+          </div>
+        </aside>
+      </div>
+    </article>
+  );
+}
+
+function MetaRow({
+  icon: Icon,
+  label,
+  value,
+  className,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  value: string;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex items-start gap-2.5", className)}>
+      <span className="mt-0.5 flex size-8 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
+        <Icon className="size-4" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          {label}
+        </p>
+        <p
+          className="mt-0.5 truncate text-sm font-medium text-foreground"
+          title={value}
+        >
+          {value}
+        </p>
+      </div>
     </div>
   );
 }
