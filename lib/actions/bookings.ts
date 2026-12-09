@@ -184,6 +184,14 @@ export function getPaymentsByCustomer(customerEmail: string) {
   );
 }
 
+// All payments recorded for jobs done by this technician (total earnings).
+export function getPaymentsByTechnician(technicianEmail: string) {
+  return request<Payment[]>(
+    `/payments?technicianEmail=${encodeURIComponent(technicianEmail)}`,
+    { cache: "no-store" }
+  );
+}
+
 // Starts a Stripe Checkout session for a completed (pay-after-service) booking
 // and returns the hosted payment page URL.
 export async function createCheckoutSession(

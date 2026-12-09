@@ -1,14 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Clock, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Clock, DollarSign, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 import { DashboardPageHeader, DashboardStatCard } from "@/components/dashboard/dashboard-ui";
 import { useSession } from "@/lib/auth-client";
 import { getServicesByTechnician } from "@/lib/actions/services";
-import { getBookingsByTechnician, type Booking as TechBooking } from "@/lib/actions/bookings";
+import {
+  getBookingsByTechnician,
+  getPaymentsByTechnician,
+  type Booking as TechBooking,
+  type Payment,
+} from "@/lib/actions/bookings";
 import type { Service } from "@/lib/actions/services";
+
+function formatMoney(value: number) {
+  return `$${value.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
 
 export default function TechnicianDashboard() {
   const { data: session, isPending } = useSession();
@@ -18,6 +30,8 @@ export default function TechnicianDashboard() {
   const [isLoadingServices, setIsLoadingServices] = useState(true);
   const [bookings, setBookings] = useState<TechBooking[]>([]);
   const [isLoadingBookings, setIsLoadingBookings] = useState(true);
+  const [payments, setPayments] = useState<Payment[]>([]);
+  const [isLoadingPayments, setIsLoadingPayments] = useState(true);
 
   useEffect(() => {
     if (isPending) return;
@@ -74,8 +88,34 @@ export default function TechnicianDashboard() {
       }
     }
 
+    async function loadPayments() {
+      await Promise.resolve();
+
+      if (cancelled) return;
+
+      if (!technicianEmail) {
+        setPayments([]);
+        setIsLoadingPayments(false);
+        return;
+      }
+
+      try {
+        const data = await getPaymentsByTechnician(technicianEmail);
+        if (!cancelled) setPayments(data);
+      } catch (error) {
+        if (!cancelled) {
+          toast.error(
+            error instanceof Error ? error.message : "Could not load your earnings."
+          );
+        }
+      } finally {
+        if (!cancelled) setIsLoadingPayments(false);
+      }
+    }
+
     loadServices();
     loadBookings();
+    loadPayments();
 
     return () => {
       cancelled = true;
@@ -87,6 +127,10 @@ export default function TechnicianDashboard() {
     (s) => s.approvalStatus === "approved"
   ).length;
   const pendingRequests = bookings.filter((b) => b.status === "requested").length;
+  const totalEarning = payments.reduce(
+    (sum, payment) => sum + Number(payment.amount || 0),
+    0
+  );
 
   const stats = [
     {
@@ -107,7 +151,16 @@ export default function TechnicianDashboard() {
       icon: Clock,
       hint: "Customer requests awaiting your response",
     },
+    {
+      label: "Total earning",
+      value: formatMoney(totalEarning),
+      icon: DollarSign,
+      hint: "Sum of all payments received for your completed jobs",
+    },
   ];
+
+  const isStatsLoading =
+    isLoadingServices || isLoadingBookings || isLoadingPayments;
 
   return (
     <div>
@@ -118,12 +171,12 @@ export default function TechnicianDashboard() {
         icon={ShieldCheck}
       />
 
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
           <DashboardStatCard
             key={stat.label}
             label={stat.label}
-            value={isLoadingServices || isLoadingBookings ? "…" : stat.value}
+            value={isStatsLoading ? "…" : stat.value}
             icon={stat.icon}
             hint={stat.hint}
           />
