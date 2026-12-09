@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Toaster } from "@/components/ui/sonner";
@@ -18,7 +19,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <Navbar />
+        <Suspense
+          fallback={
+            <header className="sticky top-0 z-50 h-16 w-full border-b border-border bg-background/95" />
+          }
+        >
+          <Navbar />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Toaster position="top-center" richColors />
       </body>

@@ -23,6 +23,8 @@ import { getServiceById } from "@/lib/actions/services";
 import { auth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
+export const instant = false;
+
 export default async function ServiceDetailsPage({
   params,
 }: {

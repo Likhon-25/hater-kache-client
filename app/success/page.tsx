@@ -9,12 +9,15 @@ import { auth } from "@/lib/auth";
 import { signAccessToken } from "@/lib/jwt";
 import { stripe } from "@/lib/stripe";
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
 
 type PageProps = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
+
+export const instant = false;
 
 type VerificationState =
   | { kind: "success"; serviceTitle: string; amount: number; transactionId: string }

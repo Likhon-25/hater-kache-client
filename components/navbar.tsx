@@ -34,7 +34,6 @@ import {
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
 ];
 
 type NavbarUser = {

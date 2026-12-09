@@ -1,6 +1,3 @@
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
-
 type CachedToken = {
   token: string;
   expiresAt: number;
@@ -78,7 +75,7 @@ export async function authFetch(
       headers.set("Content-Type", "application/json");
     }
 
-    return fetch(`${BASE_URL}${path}`, {
+    return fetch(`/api/backend${path}`, {
       ...options,
       headers,
       cache: options.cache ?? "no-store",

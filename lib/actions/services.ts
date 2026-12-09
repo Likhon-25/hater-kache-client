@@ -1,7 +1,10 @@
 import { apiRequest } from "@/lib/api";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+  (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000").replace(
+    /\/+$/,
+    ""
+  );
 
 export type ApprovalStatus = "pending" | "approved" | "rejected";
 
@@ -94,7 +97,7 @@ export async function getPublicServices(params: PublicServicesParams = {}) {
 
   const suffix = query.toString();
   const response = await fetch(
-    `${BASE_URL}/api/services${suffix ? `?${suffix}` : ""}`,
+    `/api/backend/api/services${suffix ? `?${suffix}` : ""}`,
     { cache: "no-store" }
   );
 
