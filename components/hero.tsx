@@ -164,7 +164,7 @@ function HeroVisual() {
                 <span className="flex size-9 items-center justify-center rounded-xl bg-white/20">
                   <Wrench className="size-5" />
                 </span>
-                <p className="mt-3 text-sm font-bold">FixMate</p>
+                <p className="mt-3 text-sm font-bold">Hater Kache</p>
                 <p className="text-[10px] text-primary-foreground/80">
                   Repair, simplified.
                 </p>

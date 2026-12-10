@@ -15,6 +15,24 @@ export const auth = betterAuth({
     // The project requirement is a minimum of 6 characters.
     minPasswordLength: 6,
   },
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => {
+          // Admin accounts are created manually in the database, never
+          // through sign-up. Anyone asking for "admin" becomes a customer.
+          if (user.role === "admin") {
+            return {
+              data: {
+                ...user,
+                role: "customer",
+              },
+            };
+          }
+        },
+      },
+    },
+  },
   user: {
     additionalFields: {
       role: {

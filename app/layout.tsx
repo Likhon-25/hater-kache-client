@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "FixMate",
+  title: "Hater Kache",
   description: "On-demand device & home appliance repair service platform",
 };
 

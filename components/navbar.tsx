@@ -201,7 +201,7 @@ export function Navbar() {
                 <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                   <Wrench className="size-4" />
                 </span>
-                FixMate
+                Hater Kache
               </SheetTitle>
             </SheetHeader>
 

@@ -499,7 +499,7 @@ export default function AddServicePage() {
                 </div>
 
                 <p className="text-[11px] leading-relaxed text-muted-foreground">
-                  Saved to the FixMate services collection. An admin can review
+                  Saved to the Hater Kache services collection. An admin can review
                   it before it becomes visible to customers.
                 </p>
               </div>

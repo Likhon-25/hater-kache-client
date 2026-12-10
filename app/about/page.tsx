@@ -12,9 +12,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const metadata = {
-  title: "About FixMate",
+  title: "About Hater Kache",
   description:
-    "FixMate connects you with verified local technicians for device and home appliance repair — with transparent pricing and payment only after the job is done.",
+    "Hater Kache connects you with verified local technicians for device and home appliance repair — with transparent pricing and payment only after the job is done.",
 };
 
 const steps = [
@@ -43,7 +43,7 @@ const values = [
   },
   {
     title: "Admin-approved listings",
-    text: "Each service is reviewed by our team before it appears on FixMate.",
+    text: "Each service is reviewed by our team before it appears on Hater Kache.",
     icon: ShieldCheck,
   },
   {
@@ -81,7 +81,7 @@ export default function AboutPage() {
         </h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          FixMate connects you with verified local technicians for smartphones,
+          Hater Kache connects you with verified local technicians for smartphones,
           laptops, ACs and home appliances — with transparent pricing and
           payment only after the job is done.
         </p>
@@ -95,7 +95,7 @@ export default function AboutPage() {
           </h2>
           <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
             <p>
-              FixMate started with a simple idea: getting a device repaired
+              Hater Kache started with a simple idea: getting a device repaired
               should not be stressful. Too many people were overcharged,
               left waiting, or handing their devices to strangers with no way
               to check who they really were.
@@ -143,7 +143,7 @@ export default function AboutPage() {
       {/* Why choose us */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <h2 className="text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Why choose FixMate
+          Why choose Hater Kache
         </h2>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

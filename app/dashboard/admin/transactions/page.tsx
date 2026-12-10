@@ -129,7 +129,7 @@ export default function AdminTransactionsPage() {
       <DashboardPageHeader
         eyebrow="Admin · Transactions"
         title="Transactions"
-        description="Every payment received on FixMate. This is a read-only record of money collected from customers."
+        description="Every payment received on Hater Kache. This is a read-only record of money collected from customers."
         icon={ReceiptText}
       />
 

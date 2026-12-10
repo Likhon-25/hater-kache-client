@@ -23,22 +23,22 @@ const COMPANY_LINKS = [
 const SOCIALS = [
   {
     label: "Facebook",
-    href: "https://facebook.com/fixmate",
+    href: "https://facebook.com/haterkache",
     path: "M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z",
   },
   {
     label: "Instagram",
-    href: "https://instagram.com/fixmate",
+    href: "https://instagram.com/haterkache",
     path: "M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z",
   },
   {
     label: "X",
-    href: "https://x.com/fixmate",
+    href: "https://x.com/haterkache",
     path: "M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z",
   },
   {
     label: "YouTube",
-    href: "https://youtube.com/@fixmate",
+    href: "https://youtube.com/@haterkache",
     path: "M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z",
   },
 ];
@@ -60,7 +60,7 @@ export function Footer() {
                 <Wrench className="size-5" />
               </span>
               <span className="text-xl font-bold tracking-tight text-white">
-                FixMate
+                Hater Kache
               </span>
             </Link>
 
@@ -148,10 +148,10 @@ export function Footer() {
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 size-4 shrink-0 text-orange-400" />
                 <a
-                  href="mailto:support@fixmate.app"
+                  href="mailto:support@haterkache.app"
                   className="transition-colors hover:text-orange-300"
                 >
-                  support@fixmate.app
+                  support@haterkache.app
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
@@ -167,7 +167,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
-          <p>© 2026 FixMate. All rights reserved.</p>
+          <p>© 2026 Hater Kache. All rights reserved.</p>
           <p>Verified technicians · Pay after service</p>
         </div>
       </div>

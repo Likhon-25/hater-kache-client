@@ -242,7 +242,7 @@ export default function ProfilePage() {
 
               <div className="min-w-0 pb-1">
                 <h1 className="truncate text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                  {name.trim() || user.name || "FixMate User"}
+                  {name.trim() || user.name || "Hater Kache User"}
                 </h1>
                 <p className="mt-0.5 truncate text-sm text-muted-foreground">
                   {user.email}

@@ -28,7 +28,7 @@ function getTechnicianName(name: string) {
   const value = name.trim();
 
   if (!value) {
-    return "FixMate Technician";
+    return "Hater Kache Technician";
   }
 
   // Stored names are sometimes all lowercase, so show them nicely.
@@ -90,7 +90,7 @@ export function FeaturedServices() {
               Latest from our technicians
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              The newest approved services on FixMate — book one in a couple of
+              The newest approved services on Hater Kache — book one in a couple of
               taps.
             </p>
           </div>

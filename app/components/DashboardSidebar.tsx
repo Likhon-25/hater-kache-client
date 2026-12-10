@@ -122,7 +122,7 @@ export function DashboardSidebar() {
       <SidebarHeader className="px-3 pb-2 pt-4">
         <Link
           href="/"
-          aria-label="Back to FixMate home"
+          aria-label="Back to Hater Kache home"
           className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
@@ -130,7 +130,7 @@ export function DashboardSidebar() {
           </span>
           <span className="min-w-0 group-data-[collapsible=icon]:hidden">
             <span className="block text-base font-bold tracking-tight text-foreground">
-              FixMate
+              Hater Kache
             </span>
             <span className="block text-[11px] font-medium text-muted-foreground">
               {roleLabels[role]} panel

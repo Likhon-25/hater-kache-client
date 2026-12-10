@@ -44,7 +44,7 @@ export default async function ServiceDetailsPage({
 
   const ModeIcon = service.serviceMode === "Shop Drop-off" ? Store : Home;
   const technicianName = getTechnicianName(service.technicianName);
-  const technicianBio = `A trusted FixMate technician serving ${service.serviceArea}. Specialises in ${service.category.toLowerCase()} services with transparent pricing and admin-approved listings.`;
+  const technicianBio = `A trusted Hater Kache technician serving ${service.serviceArea}. Specialises in ${service.category.toLowerCase()} services with transparent pricing and admin-approved listings.`;
 
   // Repair requests are for customers only. Technicians and admins see the
   // button disabled, and logged-out visitors are sent to sign in first.
@@ -267,7 +267,7 @@ export default async function ServiceDetailsPage({
                   {technicianName}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  FixMate technician
+                  Hater Kache technician
                 </p>
               </div>
             </div>
@@ -323,7 +323,7 @@ function getTechnicianName(name: string) {
   const value = name.trim();
 
   if (!value) {
-    return "FixMate Technician";
+    return "Hater Kache Technician";
   }
 
   return value.charAt(0).toUpperCase() + value.slice(1);

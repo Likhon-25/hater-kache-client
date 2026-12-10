@@ -144,7 +144,7 @@ export function PopularCategories() {
             </div>
           </div>
 
-          {/* Why choose FixMate */}
+          {/* Why choose Hater Kache */}
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 p-6 text-white shadow-lg shadow-orange-200/60 sm:p-8">
             <div
               aria-hidden
@@ -158,7 +158,7 @@ export function PopularCategories() {
             <div className="relative">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/90">
                 <BadgeCheck className="size-3.5" />
-                Why choose FixMate
+                Why choose Hater Kache
               </span>
               <h3 className="mt-4 text-xl font-bold tracking-tight sm:text-2xl">
                 Trusted by your neighbours. Built on trust.

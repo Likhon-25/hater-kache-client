@@ -56,11 +56,11 @@ async function verifySession(
       expand: ["payment_intent"],
     });
 
-    const isFixMate = session.metadata?.projectName === "FixMate";
+    const isHaterKache = session.metadata?.projectName === "FixMate";
 
     // Only record the payment when Stripe confirms the money was collected
-    // and the session belongs to FixMate.
-    if (session.payment_status !== "paid" || !isFixMate) {
+    // and the session belongs to Hater Kache.
+    if (session.payment_status !== "paid" || !isHaterKache) {
       return { kind: "unpaid" };
     }
 
@@ -154,7 +154,7 @@ export default async function PaymentSuccessPage({ searchParams }: PageProps) {
       <ResultShell
         icon={<CheckCircle2 className="size-14 text-emerald-500" />}
         title="Payment successful"
-        description={`Your payment for "${state.serviceTitle}" has been recorded. Thank you for using FixMate!`}
+        description={`Your payment for "${state.serviceTitle}" has been recorded. Thank you for using Hater Kache!`}
         amount={state.amount}
         transactionId={state.transactionId}
         actionLabel="View My Bookings"

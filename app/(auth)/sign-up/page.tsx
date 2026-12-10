@@ -29,7 +29,7 @@ export default function SignUpPage() {
       return;
     }
 
-    toast.success("Account created! Welcome to FixMate.");
+    toast.success("Account created! Welcome to Hater Kache.");
     window.setTimeout(() => {
       router.push("/");
     }, 700);

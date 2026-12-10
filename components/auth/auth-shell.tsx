@@ -37,7 +37,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
             aria-hidden
             className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/45 to-black/85"
           />
-          {/* Warm orange tint to match the FixMate theme */}
+          {/* Warm orange tint to match the Hater Kache theme */}
           <div
             aria-hidden
             className="absolute inset-0 bg-gradient-to-tr from-[#7c2d12]/55 via-transparent to-primary/15"
@@ -51,7 +51,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
               <Wrench className="size-5" />
             </span>
             <span className="text-xl font-bold tracking-tight drop-shadow">
-              FixMate
+              Hater Kache
             </span>
           </Link>
 
@@ -89,7 +89,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
                 ))}
               </div>
               <p className="mt-3 text-sm leading-relaxed text-white/90">
-                “FixMate made getting my AC repaired effortless. The technician
+                “Hater Kache made getting my AC repaired effortless. The technician
                 was on time and the price was clear from the start.”
               </p>
               <p className="mt-3 text-xs font-medium text-white/70">

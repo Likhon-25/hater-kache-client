@@ -588,7 +588,7 @@ function getTechnicianName(name: string) {
   const value = name.trim();
 
   if (!value) {
-    return "FixMate Technician";
+    return "Hater Kache Technician";
   }
 
   // Stored names are sometimes all lowercase, so show them nicely.

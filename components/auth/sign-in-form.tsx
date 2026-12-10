@@ -142,7 +142,7 @@ export function SignInForm({
           Welcome back
         </span>
         <CardTitle className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Sign in to FixMate
+          Sign in to Hater Kache
         </CardTitle>
         <CardDescription className="text-sm leading-relaxed">
           Manage your repairs, bookings and payments in one place.
@@ -238,7 +238,7 @@ export function SignInForm({
 
       <CardFooter className="justify-center border-t border-border bg-muted/40 px-6 py-4 sm:px-8">
         <p className="text-sm text-muted-foreground">
-          New to FixMate?{" "}
+          New to Hater Kache?{" "}
           <Link
             href="/sign-up"
             className="font-semibold text-primary hover:underline"

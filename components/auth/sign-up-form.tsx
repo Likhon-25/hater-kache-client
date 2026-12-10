@@ -14,7 +14,6 @@ import {
   Eye,
   EyeOff,
   Loader2,
-  ShieldCheck,
   Sparkles,
   UserRound,
   Wrench,
@@ -37,7 +36,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
-type Role = "customer" | "technician" | "admin";
+type Role = "customer" | "technician";
 
 type SignUpValues = {
   name: string;
@@ -69,13 +68,6 @@ const roleOptions: {
     title: "Technician",
     description: "I offer repair services",
     icon: Wrench,
-  },
-  // Temporary option for development; remove once Admin dashboard is ready.
-  {
-    value: "admin",
-    title: "Admin",
-    description: "Temporary for dashboard setup & testing",
-    icon: ShieldCheck,
   },
 ];
 
@@ -195,7 +187,7 @@ export function SignUpForm({
       console.log("Sign Up Response:", data);
       console.log("Response Token:", data?.token);
 
-      toast.success("Account created! Welcome to FixMate.");
+      toast.success("Account created! Welcome to Hater Kache.");
 
       // Redirect to home until dashboard pages are created.
       window.setTimeout(() => {
@@ -345,7 +337,6 @@ export function SignUpForm({
                     onClick={() => updateRole(option.value)}
                     className={cn(
                       "flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors",
-                      option.value === "admin" && "sm:col-span-2",
                       selected
                         ? "border-primary bg-accent/60 shadow-sm"
                         : "border-border bg-background hover:bg-accent/30"

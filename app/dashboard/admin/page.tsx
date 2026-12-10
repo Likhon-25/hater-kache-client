@@ -128,7 +128,7 @@ export default function AdminDashboard() {
       label: "Total Technicians",
       value: stats?.totalTechnicians,
       icon: HardHat,
-      hint: "Registered technicians on FixMate",
+      hint: "Registered technicians on Hater Kache",
     },
     {
       label: "Pending Services",
@@ -166,7 +166,7 @@ export default function AdminDashboard() {
     <div>
       <DashboardPageHeader
         eyebrow="Admin dashboard"
-        title="Manage the FixMate marketplace."
+        title="Manage the Hater Kache marketplace."
         description="A simple control centre for users, services, bookings, and transactions."
         icon={ShieldCheck}
       />

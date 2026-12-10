@@ -48,7 +48,7 @@ export function HowItWorks() {
             Simple process
           </span>
           <h2 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            How FixMate works
+            How Hater Kache works
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
             From broken to fixed in four simple steps — no phone calls and no
