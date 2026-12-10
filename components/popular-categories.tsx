@@ -101,13 +101,6 @@ export function PopularCategories() {
                 </p>
               </div>
 
-              <Link
-                href="/services"
-                className="group hidden items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-orange-700 sm:inline-flex"
-              >
-                All services
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">

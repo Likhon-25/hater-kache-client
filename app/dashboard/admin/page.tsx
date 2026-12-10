@@ -2,7 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Clock, HardHat, ShieldCheck, UsersRound } from "lucide-react";
+import {
+  CircleDollarSign,
+  Clock,
+  HardHat,
+  ReceiptText,
+  ShieldCheck,
+  UsersRound,
+  Wallet,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -133,6 +141,31 @@ export default function AdminDashboard() {
   const latestPending = pendingServices.slice(0, 5);
   const latestBookings = bookings.slice(0, 5);
 
+  const technicianEarnings = Array.isArray(stats?.technicianEarnings)
+    ? stats.technicianEarnings
+    : [];
+
+  const revenueValue =
+    isLoading || hasStatsError || stats?.totalRevenue === undefined
+      ? isLoading
+        ? "…"
+        : "—"
+      : formatMoney(stats.totalRevenue);
+
+  const paymentsValue =
+    isLoading || hasStatsError || stats?.totalPayments === undefined
+      ? isLoading
+        ? "…"
+        : "—"
+      : stats.totalPayments;
+
+  const customersValue =
+    isLoading || hasStatsError || stats?.payingCustomers === undefined
+      ? isLoading
+        ? "…"
+        : "—"
+      : stats.payingCustomers;
+
   return (
     <div>
       <DashboardPageHeader
@@ -141,6 +174,72 @@ export default function AdminDashboard() {
         description="A simple control centre for users, services, bookings, and transactions."
         icon={ShieldCheck}
       />
+
+      {/* Revenue overview */}
+      <section className="mt-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-sm font-bold tracking-tight text-foreground sm:text-base">
+              Revenue
+            </h2>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Money collected from customers and paid out to technicians.
+            </p>
+          </div>
+          <Link
+            href="/dashboard/admin/transactions"
+            className="shrink-0 text-sm font-semibold text-orange-600 transition-colors hover:text-orange-700 hover:underline"
+          >
+            All transactions
+          </Link>
+        </div>
+
+        <div className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 p-5 text-white shadow-sm shadow-orange-200/60 sm:p-6">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-8 -top-10 size-32 rounded-full bg-white/15 blur-2xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-12 left-6 size-28 rounded-full bg-amber-200/20 blur-2xl"
+            />
+
+            <div className="relative flex items-center gap-2">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-white/20">
+                <CircleDollarSign className="size-4" />
+              </span>
+              <p className="text-xs font-semibold uppercase tracking-wide text-white/80">
+                Total revenue
+              </p>
+            </div>
+            <p className="relative mt-3 text-3xl font-bold tracking-tight">
+              {revenueValue}
+            </p>
+            <p className="relative mt-1 text-xs text-white/80">
+              {stats?.totalPayments
+                ? `From ${stats.totalPayments} ${
+                    stats.totalPayments === 1 ? "payment" : "payments"
+                  }`
+                : "No payments yet"}
+            </p>
+          </div>
+
+          <DashboardStatCard
+            label="Payments received"
+            value={paymentsValue}
+            icon={ReceiptText}
+            hint="Completed customer payments"
+          />
+
+          <DashboardStatCard
+            label="Paying customers"
+            value={customersValue}
+            icon={Wallet}
+            hint="Customers who have paid at least once"
+          />
+        </div>
+      </section>
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {statCards.map((stat) => (

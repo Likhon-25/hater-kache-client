@@ -2,15 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ArrowRight,
-  Clock,
-  Mail,
-  MapPin,
-  ShieldCheck,
-  Wallet,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Wrench } from "lucide-react";
 
 const POPULAR_LINKS = [
   { label: "AC servicing", href: "/services?category=AC" },
@@ -176,7 +168,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
           <p>© 2026 FixMate. All rights reserved.</p>
-          <p>Verified technicians · Pay after service ·</p>
+          <p>Verified technicians · Pay after service</p>
         </div>
       </div>
     </footer>

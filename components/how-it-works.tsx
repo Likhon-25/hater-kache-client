@@ -1,6 +1,4 @@
-import Link from "next/link";
 import {
-  ArrowRight,
   ClipboardList,
   Search,
   Wallet,
@@ -88,15 +86,6 @@ export function HowItWorks() {
           ))}
         </div>
 
-        <div className="mt-9 flex justify-center">
-          <Link
-            href="/services"
-            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-orange-700"
-          >
-            Start with a service
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
       </div>
     </section>
   );
