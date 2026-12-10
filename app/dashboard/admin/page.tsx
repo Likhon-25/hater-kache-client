@@ -141,10 +141,6 @@ export default function AdminDashboard() {
   const latestPending = pendingServices.slice(0, 5);
   const latestBookings = bookings.slice(0, 5);
 
-  const technicianEarnings = Array.isArray(stats?.technicianEarnings)
-    ? stats.technicianEarnings
-    : [];
-
   const revenueValue =
     isLoading || hasStatsError || stats?.totalRevenue === undefined
       ? isLoading

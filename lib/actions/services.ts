@@ -108,11 +108,23 @@ export async function getPublicServices(params: PublicServicesParams = {}) {
   return (await response.json()) as Service[];
 }
 
+// Six newest approved + available services (home page featured section).
+export async function getLatestServices() {
+  const response = await fetch("/api/backend/api/services/latest", {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not load services. Please try again.");
+  }
+
+  return (await response.json()) as Service[];
+}
+
 // Services waiting for admin approval (admin dashboard overview), newest first.
 export function getPendingServices() {
   return apiRequest<Service[]>("/api/admin/services?approvalStatus=pending");
 }
-
 // Every service from every technician (admin panel), newest first.
 export function getAllServices() {
   return apiRequest<Service[]>("/api/admin/services");
