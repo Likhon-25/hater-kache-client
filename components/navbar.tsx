@@ -87,7 +87,7 @@ export function Navbar() {
             <Wrench className="size-5" />
           </span>
           <span className="text-xl font-bold tracking-tight text-foreground">
-            FixMate
+            Hater Kache
           </span>
         </Link>
 
