@@ -1,71 +1,35 @@
-type CachedToken = {
-  token: string;
-  expiresAt: number;
-};
+// Small helper that calls the Express API with the signed-in user's JWT.
 
-let cachedToken: CachedToken | null = null;
-let pendingToken: Promise<CachedToken> | null = null;
+let token = "";
+let tokenExpiresAt = 0;
 
-async function fetchAccessToken(forceRefresh = false): Promise<CachedToken> {
-  if (
-    !forceRefresh &&
-    cachedToken &&
-    cachedToken.expiresAt - 60_000 > Date.now()
-  ) {
-    return cachedToken;
+// Ask our own server for an access token (keeps it until it expires).
+async function getToken(): Promise<string> {
+  if (token && tokenExpiresAt > Date.now()) {
+    return token;
   }
 
-  if (pendingToken) {
-    return pendingToken;
+  const res = await fetch("/api/auth/token", { cache: "no-store" });
+
+  if (!res.ok) {
+    throw new Error("Your session has expired. Please sign in again.");
   }
 
-  pendingToken = (async () => {
-    const response = await fetch("/api/auth/token", {
-      cache: "no-store",
-      credentials: "same-origin",
-    });
+  const data = await res.json();
+  token = data.token;
+  tokenExpiresAt = Number(data.expiresAt) || Date.now() + 55 * 60 * 1000;
 
-    if (!response.ok) {
-      cachedToken = null;
-      throw new Error("Your session has expired. Please sign in again.");
-    }
-
-    const payload = await response.json();
-
-    if (!payload?.token) {
-      cachedToken = null;
-      throw new Error("Your session has expired. Please sign in again.");
-    }
-
-    cachedToken = {
-      token: payload.token as string,
-      expiresAt:
-        Number(payload.expiresAt) || Date.now() + 55 * 60 * 1000,
-    };
-
-    return cachedToken;
-  })();
-
-  try {
-    return await pendingToken;
-  } finally {
-    pendingToken = null;
-  }
+  return token;
 }
 
-/**
- * Calls the Express API with the signed-in user's access token.
- * A single 401 response triggers one forced token refresh and retry.
- */
+// Fetch the Express API with the token attached.
 export async function authFetch(
   path: string,
   options: RequestInit = {}
 ): Promise<Response> {
-  async function send(forceRefresh: boolean) {
-    const { token } = await fetchAccessToken(forceRefresh);
+  async function send(accessToken: string) {
     const headers = new Headers(options.headers);
-
-    headers.set("Authorization", `Bearer ${token}`);
+    headers.set("Authorization", `Bearer ${accessToken}`);
 
     if (
       options.body &&
@@ -82,17 +46,18 @@ export async function authFetch(
     });
   }
 
-  let response = await send(false);
+  let response = await send(await getToken());
 
+  // Token expired: get a new one and try once more.
   if (response.status === 401) {
-    cachedToken = null;
-    response = await send(true);
+    token = "";
+    response = await send(await getToken());
   }
 
   return response;
 }
 
-/** Authenticated JSON request helper with a friendly error message. */
+// Same as authFetch, but also parses the JSON and throws a friendly error.
 export async function apiRequest<T>(
   path: string,
   options: RequestInit = {}

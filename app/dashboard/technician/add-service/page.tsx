@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import {
   CheckCircle2,
   Clock,
@@ -35,21 +35,12 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-ui";
 import { useSession } from "@/lib/auth-client";
+import { getCategories } from "@/lib/actions/categories";
 import { createService, type ServicePayload } from "@/lib/actions/services";
 
 type SavedService = ServicePayload & {
   _id?: string;
 };
-
-const categories = [
-  "Air Conditioner",
-  "Refrigerator",
-  "Washing Machine",
-  "Kitchen Appliance",
-  "Electrical",
-  "Plumbing",
-  "Other",
-];
 
 const fieldClass =
   "h-11 rounded-xl border-orange-100 bg-orange-50/30 text-sm focus-visible:border-orange-300 focus-visible:ring-orange-200";
@@ -62,6 +53,24 @@ export default function AddServicePage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [savedService, setSavedService] = useState<SavedService | null>(null);
+  const [categories, setCategories] = useState<string[]>([]);
+
+  // Load the category choices from the database (admins can add new ones).
+  useEffect(() => {
+    let cancelled = false;
+
+    getCategories()
+      .then((list) => {
+        if (!cancelled) setCategories(list.map((item) => item.name));
+      })
+      .catch(() => {
+        if (!cancelled) setCategories([]);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0] ?? null;

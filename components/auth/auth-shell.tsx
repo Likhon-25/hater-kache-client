@@ -26,6 +26,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
             alt="Professional technician repairing a home appliance"
             fill
             preload
+            unoptimized
             quality={85}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-[45%_center]"

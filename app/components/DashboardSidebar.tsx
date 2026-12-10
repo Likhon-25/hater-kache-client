@@ -11,6 +11,7 @@ import {
   LogOut,
   PlusCircle,
   ReceiptText,
+  Tags,
   UserRound,
   UsersRound,
   Wrench,
@@ -77,6 +78,7 @@ const menuItemsByRole: Record<DashboardRole, MenuItem[]> = {
     { name: "Dashboard", url: "/dashboard/admin", icon: LayoutDashboard },
     { name: "User Management", url: "/dashboard/admin/users", icon: UsersRound },
     { name: "Service Management", url: "/dashboard/admin/services", icon: Wrench },
+    { name: "Categories", url: "/dashboard/admin/categories", icon: Tags },
     {
       name: "Booking Management",
       url: "/dashboard/admin/bookings",

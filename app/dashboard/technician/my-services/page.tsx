@@ -46,6 +46,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-ui";
 import { ServiceImage } from "@/components/services/service-image";
 import { useSession } from "@/lib/auth-client";
+import { getCategories } from "@/lib/actions/categories";
 import {
   deleteService as deleteServiceRequest,
   getServicesByTechnician,
@@ -55,16 +56,6 @@ import {
   type Service,
 } from "@/lib/actions/services";
 import { cn } from "@/lib/utils";
-
-const categories = [
-  "Air Conditioner",
-  "Refrigerator",
-  "Washing Machine",
-  "Kitchen Appliance",
-  "Electrical",
-  "Plumbing",
-  "Other",
-];
 
 const fieldClass =
   "h-11 rounded-xl border-orange-100 bg-orange-50/30 text-sm focus-visible:border-orange-300 focus-visible:ring-orange-200";
@@ -606,6 +597,30 @@ function EditServiceDialog({
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [categories, setCategories] = useState<string[]>([]);
+
+  // Load the category choices from the database (admins can add new ones).
+  useEffect(() => {
+    let cancelled = false;
+
+    getCategories()
+      .then((list) => {
+        if (!cancelled) setCategories(list.map((item) => item.name));
+      })
+      .catch(() => {
+        if (!cancelled) setCategories([]);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Keep the service's current category selectable even if it was removed.
+  const categoryOptions =
+    service.category && !categories.includes(service.category)
+      ? [service.category, ...categories]
+      : categories;
 
   useEffect(() => {
     return () => {
@@ -715,7 +730,7 @@ function EditServiceDialog({
               defaultValue={service.category}
               required
             >
-              {categories.map((category) => (
+              {categoryOptions.map((category) => (
                 <option key={category} value={category}>
                   {category}
                 </option>

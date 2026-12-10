@@ -25,18 +25,9 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { ServiceImage } from "@/components/services/service-image";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getCategories } from "@/lib/actions/categories";
 import { getPublicServices, type Service } from "@/lib/actions/services";
 import { cn } from "@/lib/utils";
-
-const CATEGORIES = [
-  "Air Conditioner",
-  "Refrigerator",
-  "Washing Machine",
-  "Kitchen Appliance",
-  "Electrical",
-  "Plumbing",
-  "Other",
-];
 
 const SERVICE_MODES = ["Home Visit", "Shop Drop-off"];
 
@@ -75,6 +66,7 @@ function ServicesContent() {
   const [searchInput, setSearchInput] = useState(searchParam);
   const debounceTimerRef = useRef<number | null>(null);
   const [services, setServices] = useState<Service[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -125,6 +117,23 @@ function ServicesContent() {
       if (debounceTimerRef.current) {
         window.clearTimeout(debounceTimerRef.current);
       }
+    };
+  }, []);
+
+  // Load the category names for the filter dropdown.
+  useEffect(() => {
+    let cancelled = false;
+
+    getCategories()
+      .then((list) => {
+        if (!cancelled) setCategories(list.map((item) => item.name));
+      })
+      .catch(() => {
+        if (!cancelled) setCategories([]);
+      });
+
+    return () => {
+      cancelled = true;
     };
   }, []);
 
@@ -262,7 +271,7 @@ function ServicesContent() {
                 className="border-border bg-background/40 focus-visible:border-primary"
               >
                 <option value="">All categories</option>
-                {CATEGORIES.map((category) => (
+                {categories.map((category) => (
                   <option key={category} value={category}>
                     {category}
                   </option>
