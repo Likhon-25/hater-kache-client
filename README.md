@@ -12,7 +12,7 @@ Hater Kache aims to make this process easier by providing a single platform wher
 
 ## Live Website
 
-**Live URL:** [Set Your Live URL Here](#)
+**Live URL:** [https://hater-kache-client.vercel.app/](#)
 
 ## Admin Credentials
 

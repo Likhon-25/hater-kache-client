@@ -22,6 +22,7 @@ import {
 import { toast } from "sonner";
 
 import { authClient, useSession } from "@/lib/auth-client";
+import { GoogleButton } from "@/components/auth/google-button";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -215,6 +216,16 @@ export function SignUpForm({
       </CardHeader>
 
       <CardContent className="px-6 pb-6 sm:px-8 sm:pb-8">
+        <GoogleButton label="Sign up with Google" />
+
+        <div className="my-5 flex items-center gap-3" aria-hidden="true">
+          <span className="h-px flex-1 bg-border" />
+          <span className="text-xs font-medium text-muted-foreground">
+            or continue with email
+          </span>
+          <span className="h-px flex-1 bg-border" />
+        </div>
+
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div className="space-y-1.5">
             <Label htmlFor="name" className="text-sm font-medium">
