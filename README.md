@@ -18,8 +18,8 @@ Hater Kache aims to make this process easier by providing a single platform wher
 
 Use the following demo credentials to access the Admin Dashboard.
 
-- **Admin Email:** Your Admin Email
-- **Admin Password:** Your Admin Password
+- **Admin Email:** likhonmondol@gmail.com
+- **Admin Password:** LikhonMondol
 
 > Note: Replace these placeholders with your demo admin account credentials. Never expose production passwords in a public repository.
 
