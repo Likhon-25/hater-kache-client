@@ -89,7 +89,7 @@ export default function AboutPage() {
 
       {/* Our story */}
       <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-12">
-        <div className="rounded-3xl border border-orange-100 bg-card p-6 shadow-sm sm:p-8">
+        <div className="rounded-3xl border border-brand-100 bg-card p-6 shadow-sm sm:p-8">
           <h2 className="text-xl font-bold text-foreground sm:text-2xl">
             Our story
           </h2>
@@ -121,12 +121,12 @@ export default function AboutPage() {
           {steps.map((step, index) => (
             <div
               key={step.title}
-              className="relative rounded-3xl border border-orange-100 bg-card p-6 shadow-sm"
+              className="relative rounded-3xl border border-brand-100 bg-card p-6 shadow-sm"
             >
-              <span className="absolute right-5 top-4 text-4xl font-extrabold text-orange-100">
+              <span className="absolute right-5 top-4 text-4xl font-extrabold text-brand-100">
                 {index + 1}
               </span>
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-orange-50 text-primary">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-primary">
                 <step.icon className="size-6" />
               </span>
               <h3 className="mt-4 text-base font-bold text-foreground">
@@ -150,9 +150,9 @@ export default function AboutPage() {
           {values.map((value) => (
             <div
               key={value.title}
-              className="rounded-3xl border border-orange-100 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-200/40"
+              className="rounded-3xl border border-brand-100 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-200/40"
             >
-              <span className="flex size-11 items-center justify-center rounded-2xl bg-orange-50 text-primary">
+              <span className="flex size-11 items-center justify-center rounded-2xl bg-brand-50 text-primary">
                 <value.icon className="size-5" />
               </span>
               <h3 className="mt-4 text-sm font-bold text-foreground">
@@ -168,7 +168,7 @@ export default function AboutPage() {
 
       {/* Call to action */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-br from-primary to-[#FB923C] px-6 py-10 text-center shadow-lg shadow-orange-200/50 sm:px-10">
+        <div className="rounded-3xl bg-gradient-to-br from-primary to-brand-600 px-6 py-10 text-center shadow-lg shadow-brand-200/50 sm:px-10">
           <h2 className="text-balance text-2xl font-bold text-primary-foreground sm:text-3xl">
             Need something fixed?
           </h2>
@@ -182,7 +182,7 @@ export default function AboutPage() {
               href="/services"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "h-11 gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-orange-600 shadow-sm hover:bg-orange-50"
+                "h-11 gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-brand-600 shadow-sm hover:bg-brand-50"
               )}
             >
               Browse services

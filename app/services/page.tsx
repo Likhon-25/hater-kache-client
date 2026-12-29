@@ -393,8 +393,8 @@ function ServiceCard({ service }: { service: Service }) {
   return (
     <Card
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-3xl border border-orange-100 bg-card shadow-sm ring-0 transition-all duration-300",
-        "[--card-spacing:0px] hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-200/40"
+        "group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-100 bg-card shadow-sm ring-0 transition-all duration-300",
+        "[--card-spacing:0px] hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-200/40"
       )}
     >
       <div className="relative">
@@ -405,7 +405,7 @@ function ServiceCard({ service }: { service: Service }) {
           imageClassName="transition-transform duration-500 group-hover:scale-105"
         />
 
-        <Badge className="absolute left-3 top-3 border-white/70 bg-white/90 text-orange-700 shadow-sm backdrop-blur hover:bg-white/90">
+        <Badge className="absolute left-3 top-3 border-white/70 bg-white/90 text-brand-700 shadow-sm backdrop-blur hover:bg-white/90">
           {service.category}
         </Badge>
 
@@ -426,7 +426,7 @@ function ServiceCard({ service }: { service: Service }) {
         </h3>
 
         <div className="flex items-center gap-2">
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-orange-100 text-[11px] font-bold text-orange-700">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[11px] font-bold text-brand-700">
             {getInitial(service.technicianName)}
           </span>
           <p className="min-w-0 truncate text-xs font-medium text-foreground/80">
@@ -446,7 +446,7 @@ function ServiceCard({ service }: { service: Service }) {
           </span>
         </div>
 
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-orange-100 pt-3">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-brand-100 pt-3">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
               Starting from
@@ -460,7 +460,7 @@ function ServiceCard({ service }: { service: Service }) {
             href={`/services/${service._id}`}
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "group/btn gap-1.5 rounded-xl border-orange-200 bg-orange-50/70 text-orange-700 hover:bg-orange-100 hover:text-orange-800"
+              "group/btn gap-1.5 rounded-xl border-brand-200 bg-brand-50/70 text-brand-700 hover:bg-brand-100 hover:text-brand-800"
             )}
           >
             View Details
@@ -478,7 +478,7 @@ function ServicesSkeleton() {
       {Array.from({ length: 8 }).map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-3xl border border-orange-100 bg-card shadow-sm"
+          className="overflow-hidden rounded-3xl border border-brand-100 bg-card shadow-sm"
         >
           <Skeleton className="aspect-[4/3] w-full rounded-none" />
           <div className="space-y-3 p-5">
@@ -503,8 +503,8 @@ function EmptyState({
   onRefresh: () => void;
 }) {
   return (
-    <div className="mx-auto mt-2 max-w-xl rounded-3xl border border-dashed border-orange-200 bg-card/70 px-6 py-14 text-center">
-      <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+    <div className="mx-auto mt-2 max-w-xl rounded-3xl border border-dashed border-brand-200 bg-card/70 px-6 py-14 text-center">
+      <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">
         <SearchX className="size-7" />
       </span>
       <h3 className="mt-4 text-base font-bold text-foreground">
@@ -522,7 +522,7 @@ function EmptyState({
           type="button"
           variant="outline"
           onClick={onClear}
-          className="mt-5 rounded-xl border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+          className="mt-5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
         >
           <RotateCcw className="size-4" />
           Reset filters
@@ -532,7 +532,7 @@ function EmptyState({
           type="button"
           variant="outline"
           onClick={onRefresh}
-          className="mt-5 rounded-xl border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+          className="mt-5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
         >
           <RefreshCw className="size-4" />
           Refresh
@@ -564,7 +564,7 @@ function ErrorState({
         type="button"
         variant="outline"
         onClick={onRetry}
-        className="mt-5 rounded-xl border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+        className="mt-5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
       >
         <RefreshCw className="size-4" />
         Try again

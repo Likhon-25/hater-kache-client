@@ -119,12 +119,12 @@ export function Navbar() {
               <DropdownMenuTrigger
                 openOnHover
                 delay={100}
-                className="flex items-center gap-2 rounded-xl border border-orange-100 bg-white py-1.5 pl-1.5 pr-2.5 shadow-sm transition-colors outline-none hover:border-orange-200 hover:bg-orange-50/50 focus-visible:ring-2 focus-visible:ring-orange-300"
+                className="flex items-center gap-2 rounded-xl border border-brand-100 bg-white py-1.5 pl-1.5 pr-2.5 shadow-sm transition-colors outline-none hover:border-brand-200 hover:bg-brand-50/50 focus-visible:ring-2 focus-visible:ring-brand-300"
                 aria-label="Open profile menu"
               >
                 <Avatar>
                   <AvatarImage src={user.image ?? undefined} alt={user.name} />
-                  <AvatarFallback className="bg-orange-100 font-semibold text-orange-700">
+                  <AvatarFallback className="bg-brand-100 font-semibold text-brand-700">
                     {(user.name || "U").charAt(0).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>

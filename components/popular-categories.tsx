@@ -108,9 +108,9 @@ export function PopularCategories() {
                 <Link
                   key={category.name}
                   href={category.href}
-                  className="group flex items-center gap-3 rounded-2xl border border-orange-100 bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-lg hover:shadow-orange-200/40"
+                  className="group flex items-center gap-3 rounded-2xl border border-brand-100 bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lg hover:shadow-brand-200/40"
                 >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                     <category.icon className="size-5" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -127,7 +127,7 @@ export function PopularCategories() {
 
               <Link
                 href="/services"
-                className="group flex items-center gap-3 rounded-2xl border border-dashed border-orange-200 bg-orange-50/40 p-4 transition-colors hover:border-primary/40 hover:bg-orange-50"
+                className="group flex items-center gap-3 rounded-2xl border border-dashed border-brand-200 bg-brand-50/40 p-4 transition-colors hover:border-primary/40 hover:bg-brand-50"
               >
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-primary shadow-sm">
                   <ArrowUpRight className="size-5" />
@@ -145,14 +145,14 @@ export function PopularCategories() {
           </div>
 
           {/* Why choose Hater Kache */}
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 p-6 text-white shadow-lg shadow-orange-200/60 sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 p-6 text-white shadow-lg shadow-brand-200/60 sm:p-8">
             <div
               aria-hidden
               className="pointer-events-none absolute -right-10 -top-12 size-40 rounded-full bg-white/15 blur-2xl"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-16 left-6 size-36 rounded-full bg-amber-200/20 blur-2xl"
+              className="pointer-events-none absolute -bottom-16 left-6 size-36 rounded-full bg-brand-200/20 blur-2xl"
             />
 
             <div className="relative">

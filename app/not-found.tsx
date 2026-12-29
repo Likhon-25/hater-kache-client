@@ -13,7 +13,7 @@ export default function NotFound() {
       </div>
 
       <div className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
-        <span className="flex size-16 items-center justify-center rounded-3xl bg-orange-50 text-orange-500 shadow-sm">
+        <span className="flex size-16 items-center justify-center rounded-3xl bg-brand-50 text-brand-500 shadow-sm">
           <SearchX className="size-8" />
         </span>
 
@@ -41,7 +41,7 @@ export default function NotFound() {
             href="/"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "h-11 rounded-xl border-orange-200 bg-card px-5 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+              "h-11 rounded-xl border-brand-200 bg-card px-5 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
             )}
           >
             Back to home

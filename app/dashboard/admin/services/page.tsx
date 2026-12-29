@@ -238,7 +238,7 @@ export default function AdminServicesPage() {
       label: "Total services",
       value: services.length,
       icon: ListChecks,
-      className: "bg-orange-50 text-orange-600",
+      className: "bg-brand-50 text-brand-600",
     },
     {
       label: "Pending review",
@@ -292,7 +292,7 @@ export default function AdminServicesPage() {
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-2xl border border-orange-100 bg-card p-4 shadow-sm sm:p-5"
+            className="rounded-2xl border border-brand-100 bg-card p-4 shadow-sm sm:p-5"
           >
             <div className="flex items-center gap-3">
               <span
@@ -331,7 +331,7 @@ export default function AdminServicesPage() {
                   "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
                   isActive
                     ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                    : "border-orange-100 bg-card text-muted-foreground hover:border-orange-200 hover:text-foreground"
+                    : "border-brand-100 bg-card text-muted-foreground hover:border-brand-200 hover:text-foreground"
                 )}
               >
                 {tab.label}
@@ -340,7 +340,7 @@ export default function AdminServicesPage() {
                     "rounded-full px-1.5 text-[11px] font-bold",
                     isActive
                       ? "bg-white/25 text-primary-foreground"
-                      : "bg-orange-50 text-orange-600"
+                      : "bg-brand-50 text-brand-600"
                   )}
                 >
                   {isLoading ? "–" : countFor(tab.id)}
@@ -357,10 +357,10 @@ export default function AdminServicesPage() {
         </p>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-orange-100 bg-card shadow-sm">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-brand-100 bg-card shadow-sm">
         <Table className="min-w-[980px]">
           <TableHeader>
-            <TableRow className="border-orange-100 bg-orange-50/50 hover:bg-orange-50/50">
+            <TableRow className="border-brand-100 bg-brand-50/50 hover:bg-brand-50/50">
               <TableHead className="pl-5 sm:pl-6">Service</TableHead>
               <TableHead>Technician</TableHead>
               <TableHead>Area</TableHead>
@@ -375,16 +375,16 @@ export default function AdminServicesPage() {
 
           <TableBody>
             {isLoading ? (
-              <TableRow className="border-orange-100 hover:bg-transparent">
+              <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={7} className="py-12 text-center">
-                  <Loader2 className="mx-auto size-5 animate-spin text-orange-500" />
+                  <Loader2 className="mx-auto size-5 animate-spin text-brand-500" />
                   <p className="mt-2 text-xs text-muted-foreground">
                     Loading services...
                   </p>
                 </TableCell>
               </TableRow>
             ) : hasError ? (
-              <TableRow className="border-orange-100 hover:bg-transparent">
+              <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={7} className="py-12 text-center">
                   <p className="text-sm font-semibold text-foreground">
                     Could not load services
@@ -397,7 +397,7 @@ export default function AdminServicesPage() {
                     variant="outline"
                     size="sm"
                     onClick={handleRetry}
-                    className="mt-4 gap-1.5 rounded-xl border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+                    className="mt-4 gap-1.5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                   >
                     <RefreshCw className="size-3.5" />
                     Try again
@@ -405,9 +405,9 @@ export default function AdminServicesPage() {
                 </TableCell>
               </TableRow>
             ) : visibleServices.length === 0 ? (
-              <TableRow className="border-orange-100 hover:bg-transparent">
+              <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={7} className="py-12 text-center">
-                  <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                  <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">
                     <Wrench className="size-5" />
                   </span>
                   <p className="mt-3 text-sm font-semibold text-foreground">
@@ -429,10 +429,10 @@ export default function AdminServicesPage() {
                   <TableRow
                     key={service._id}
                     className={cn(
-                      "border-orange-100",
+                      "border-brand-100",
                       isPending
                         ? "border-l-2 border-l-amber-300 bg-amber-50/30 hover:bg-amber-50/60"
-                        : "hover:bg-orange-50/40"
+                        : "hover:bg-brand-50/40"
                     )}
                   >
                     <TableCell className="py-3 pl-5 sm:pl-6">
@@ -451,7 +451,7 @@ export default function AdminServicesPage() {
                             {service.title}
                           </p>
                           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
-                            <span className="rounded-full border border-orange-100 bg-orange-50 px-1.5 py-0.5 text-[10px] font-semibold text-orange-600">
+                            <span className="rounded-full border border-brand-100 bg-brand-50 px-1.5 py-0.5 text-[10px] font-semibold text-brand-600">
                               {service.category}
                             </span>
                             <span className="truncate">
@@ -472,7 +472,7 @@ export default function AdminServicesPage() {
                             className="size-8 shrink-0 rounded-full object-cover"
                           />
                         ) : (
-                          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-orange-100 text-[10px] font-bold text-orange-700">
+                          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[10px] font-bold text-brand-700">
                             {initialsOf(
                               service.technicianName,
                               service.technicianEmail
@@ -498,7 +498,7 @@ export default function AdminServicesPage() {
 
                     <TableCell>
                       <span className="flex max-w-[160px] items-center gap-1.5 text-sm text-muted-foreground">
-                        <MapPin className="size-3.5 shrink-0 text-orange-400" />
+                        <MapPin className="size-3.5 shrink-0 text-brand-400" />
                         <span
                           className="truncate"
                           title={service.serviceArea || "Area not specified"}
@@ -536,7 +536,7 @@ export default function AdminServicesPage() {
                     <TableCell className="pr-5 sm:pr-6">
                       <div className="flex items-center justify-end gap-2">
                         {isSaving ? (
-                          <Loader2 className="size-4 animate-spin text-orange-500" />
+                          <Loader2 className="size-4 animate-spin text-brand-500" />
                         ) : (
                           <>
                             {service.approvalStatus !== "approved" ? (

@@ -128,7 +128,7 @@ export default function CustomerPaymentsPage() {
           {!isLoading && !error ? (
             <Badge
               variant="outline"
-              className="rounded-full border-orange-200 bg-card px-3 py-1 text-xs font-semibold text-primary"
+              className="rounded-full border-brand-200 bg-card px-3 py-1 text-xs font-semibold text-primary"
             >
               {payments.length}{" "}
               {payments.length === 1 ? "payment" : "payments"}
@@ -141,7 +141,7 @@ export default function CustomerPaymentsPage() {
             size="sm"
             onClick={handleRetry}
             disabled={isLoading}
-            className="rounded-xl border-orange-200 bg-card text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+            className="rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800"
           >
             <RefreshCw className={cn("size-3.5", isLoading && "animate-spin")} />
             Refresh
@@ -156,11 +156,11 @@ export default function CustomerPaymentsPage() {
       ) : payments.length === 0 ? (
         <PaymentsEmptyState />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-orange-100 bg-card shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-brand-100 bg-card shadow-sm">
           <div className="overflow-x-auto">
             <Table className="min-w-[720px]">
               <TableHeader>
-                <TableRow className="bg-orange-50/50 hover:bg-orange-50/50">
+                <TableRow className="bg-brand-50/50 hover:bg-brand-50/50">
                   <TableHead className="px-4">Service</TableHead>
                   <TableHead>Technician</TableHead>
                   <TableHead>Amount</TableHead>
@@ -218,7 +218,7 @@ function PaymentsSkeleton() {
       {Array.from({ length: 3 }).map((_, index) => (
         <div
           key={index}
-          className="flex items-center gap-3 rounded-2xl border border-orange-100 bg-card p-4 shadow-sm"
+          className="flex items-center gap-3 rounded-2xl border border-brand-100 bg-card p-4 shadow-sm"
         >
           <Skeleton className="size-10 shrink-0 rounded-xl" />
           <div className="flex-1 space-y-2">
@@ -234,8 +234,8 @@ function PaymentsSkeleton() {
 
 function PaymentsEmptyState() {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-orange-200 bg-card px-6 py-14 text-center shadow-sm">
-      <span className="flex size-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-brand-200 bg-card px-6 py-14 text-center shadow-sm">
+      <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">
         <CreditCard className="size-6" />
       </span>
       <h2 className="mt-4 text-sm font-semibold text-foreground">
@@ -271,7 +271,7 @@ function ErrorState({
         type="button"
         variant="outline"
         onClick={onRetry}
-        className="mt-5 rounded-xl border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+        className="mt-5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
       >
         <RefreshCw className="size-4" />
         Try again

@@ -96,7 +96,7 @@ export default function AdminCategoriesPage() {
       />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-        <Card className="border-orange-100">
+        <Card className="border-brand-100">
           <CardHeader>
             <CardTitle className="text-base">Add a category</CardTitle>
             <CardDescription>
@@ -115,14 +115,14 @@ export default function AdminCategoriesPage() {
                   onChange={(event) => setName(event.target.value)}
                   placeholder="e.g. Solar Panel"
                   maxLength={40}
-                  className="border-orange-100 bg-orange-50/30 focus-visible:border-orange-300 focus-visible:ring-orange-200"
+                  className="border-brand-100 bg-brand-50/30 focus-visible:border-brand-300 focus-visible:ring-brand-200"
                 />
               </div>
 
               <Button
                 type="submit"
                 disabled={isSaving}
-                className="w-full bg-primary text-primary-foreground hover:bg-orange-700"
+                className="w-full bg-primary text-primary-foreground hover:bg-brand-700"
               >
                 {isSaving ? (
                   <>
@@ -140,7 +140,7 @@ export default function AdminCategoriesPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-orange-100">
+        <Card className="border-brand-100">
           <CardHeader className="flex-row items-center justify-between gap-3 space-y-0">
             <div>
               <CardTitle className="text-base">All categories</CardTitle>
@@ -173,7 +173,7 @@ export default function AdminCategoriesPage() {
                 {Array.from({ length: 5 }).map((_, index) => (
                   <div
                     key={index}
-                    className="h-9 animate-pulse rounded-lg bg-orange-50"
+                    className="h-9 animate-pulse rounded-lg bg-brand-50"
                   />
                 ))}
               </div>
@@ -187,7 +187,7 @@ export default function AdminCategoriesPage() {
                   <Badge
                     key={category._id}
                     variant="outline"
-                    className="border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700"
+                    className="border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700"
                   >
                     {category.name}
                   </Badge>

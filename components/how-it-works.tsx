@@ -66,13 +66,13 @@ export function HowItWorks() {
           {STEPS.map((step, index) => (
             <div
               key={step.title}
-              className="group relative rounded-3xl border border-orange-100 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-200/40"
+              className="group relative rounded-3xl border border-brand-100 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-200/40"
             >
               <span className="absolute -top-3 left-6 rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary-foreground shadow-sm">
                 Step {index + 1}
               </span>
 
-              <span className="relative flex size-12 items-center justify-center rounded-2xl bg-orange-50 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+              <span className="relative flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <step.icon className="size-6" />
               </span>
 

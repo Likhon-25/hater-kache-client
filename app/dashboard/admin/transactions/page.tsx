@@ -138,7 +138,7 @@ export default function AdminTransactionsPage() {
           stat.featured ? (
             <div
               key={stat.label}
-              className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 p-5 text-white shadow-sm shadow-orange-200/60 sm:p-6"
+              className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 p-5 text-white shadow-sm shadow-brand-200/60 sm:p-6"
             >
               <div
                 aria-hidden
@@ -146,7 +146,7 @@ export default function AdminTransactionsPage() {
               />
               <div
                 aria-hidden
-                className="pointer-events-none absolute -bottom-12 left-6 size-28 rounded-full bg-amber-200/20 blur-2xl"
+                className="pointer-events-none absolute -bottom-12 left-6 size-28 rounded-full bg-brand-200/20 blur-2xl"
               />
 
               <div className="relative flex items-center gap-2">
@@ -164,10 +164,10 @@ export default function AdminTransactionsPage() {
           ) : (
             <div
               key={stat.label}
-              className="rounded-2xl border border-orange-100 bg-card p-5 shadow-sm sm:p-6"
+              className="rounded-2xl border border-brand-100 bg-card p-5 shadow-sm sm:p-6"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                   <stat.icon className="size-5" />
                 </span>
                 <p className="text-2xl font-bold tracking-tight text-foreground">
@@ -198,17 +198,17 @@ export default function AdminTransactionsPage() {
           size="sm"
           onClick={handleRetry}
           disabled={isLoading}
-          className="shrink-0 rounded-xl border-orange-200 bg-card text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+          className="shrink-0 rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800"
         >
           <RefreshCw className={cn("size-3.5", isLoading && "animate-spin")} />
           Refresh
         </Button>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-orange-100 bg-card shadow-sm">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-brand-100 bg-card shadow-sm">
         <Table className="min-w-[980px]">
           <TableHeader>
-            <TableRow className="border-orange-100 bg-orange-50/50 hover:bg-orange-50/50">
+            <TableRow className="border-brand-100 bg-brand-50/50 hover:bg-brand-50/50">
               <TableHead className="pl-5 sm:pl-6">Customer</TableHead>
               <TableHead>Technician</TableHead>
               <TableHead>Service</TableHead>
@@ -220,16 +220,16 @@ export default function AdminTransactionsPage() {
 
           <TableBody>
             {isLoading ? (
-              <TableRow className="border-orange-100 hover:bg-transparent">
+              <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={6} className="py-12 text-center">
-                  <Loader2 className="mx-auto size-5 animate-spin text-orange-500" />
+                  <Loader2 className="mx-auto size-5 animate-spin text-brand-500" />
                   <p className="mt-2 text-xs text-muted-foreground">
                     Loading transactions...
                   </p>
                 </TableCell>
               </TableRow>
             ) : hasError ? (
-              <TableRow className="border-orange-100 hover:bg-transparent">
+              <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={6} className="py-12 text-center">
                   <p className="text-sm font-semibold text-foreground">
                     Could not load transactions
@@ -242,7 +242,7 @@ export default function AdminTransactionsPage() {
                     variant="outline"
                     size="sm"
                     onClick={handleRetry}
-                    className="mt-4 gap-1.5 rounded-xl border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+                    className="mt-4 gap-1.5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                   >
                     <RefreshCw className="size-3.5" />
                     Try again
@@ -250,9 +250,9 @@ export default function AdminTransactionsPage() {
                 </TableCell>
               </TableRow>
             ) : payments.length === 0 ? (
-              <TableRow className="border-orange-100 hover:bg-transparent">
+              <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={6} className="py-12 text-center">
-                  <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                  <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">
                     <Inbox className="size-5" />
                   </span>
                   <p className="mt-3 text-sm font-semibold text-foreground">
@@ -267,7 +267,7 @@ export default function AdminTransactionsPage() {
               payments.map((payment) => (
                 <TableRow
                   key={payment._id}
-                  className="border-orange-100 hover:bg-orange-50/40"
+                  className="border-brand-100 hover:bg-brand-50/40"
                 >
                   <TableCell className="py-3 pl-5 sm:pl-6">
                     <p
@@ -314,7 +314,7 @@ export default function AdminTransactionsPage() {
 
                   <TableCell>
                     <span
-                      className="inline-block max-w-[170px] truncate rounded-md bg-orange-50/70 px-2 py-1 font-mono text-[11px] text-muted-foreground"
+                      className="inline-block max-w-[170px] truncate rounded-md bg-brand-50/70 px-2 py-1 font-mono text-[11px] text-muted-foreground"
                       title={payment.transactionId || payment.stripeSessionId}
                     >
                       {payment.transactionId || payment.stripeSessionId || "—"}

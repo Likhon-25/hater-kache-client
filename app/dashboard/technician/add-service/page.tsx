@@ -43,7 +43,7 @@ type SavedService = ServicePayload & {
 };
 
 const fieldClass =
-  "h-11 rounded-xl border-orange-100 bg-orange-50/30 text-sm focus-visible:border-orange-300 focus-visible:ring-orange-200";
+  "h-11 rounded-xl border-brand-100 bg-brand-50/30 text-sm focus-visible:border-brand-300 focus-visible:ring-brand-200";
 
 export default function AddServicePage() {
   const { data: session, isPending } = useSession();
@@ -173,10 +173,10 @@ export default function AddServicePage() {
       />
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.5fr_1fr]">
-        <Card className="rounded-3xl border border-orange-100 bg-card shadow-sm ring-0">
-          <CardHeader className="border-b border-orange-100 pb-4">
+        <Card className="rounded-3xl border border-brand-100 bg-card shadow-sm ring-0">
+          <CardHeader className="border-b border-brand-100 pb-4">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-brand-100 text-brand-600">
                 <Wrench className="size-4" />
               </span>
               Service details
@@ -188,7 +188,7 @@ export default function AddServicePage() {
 
           <CardContent className="pt-5">
             <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="rounded-2xl border border-orange-100 bg-orange-50/40 p-4">
+              <div className="rounded-2xl border border-brand-100 bg-brand-50/40 p-4">
                 <p className="text-sm font-semibold text-foreground">
                   Technician
                 </p>
@@ -199,7 +199,7 @@ export default function AddServicePage() {
                 <div className="mt-3 grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="technician-name">
-                      <UserRound className="size-3.5 text-orange-500" />
+                      <UserRound className="size-3.5 text-brand-500" />
                       Full name
                     </Label>
                     <Input
@@ -214,7 +214,7 @@ export default function AddServicePage() {
 
                   <div className="space-y-2">
                     <Label htmlFor="technician-email">
-                      <Mail className="size-3.5 text-orange-500" />
+                      <Mail className="size-3.5 text-brand-500" />
                       Email
                     </Label>
                     <Input
@@ -316,10 +316,10 @@ export default function AddServicePage() {
                   ].map((mode) => (
                     <label
                       key={mode.value}
-                      className="flex cursor-pointer items-center gap-3 rounded-xl border border-orange-100 bg-orange-50/30 px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-orange-50 has-[:checked]:border-orange-300 has-[:checked]:bg-orange-50"
+                      className="flex cursor-pointer items-center gap-3 rounded-xl border border-brand-100 bg-brand-50/30 px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-brand-50 has-[:checked]:border-brand-300 has-[:checked]:bg-brand-50"
                     >
                       <RadioGroupItem value={mode.value} />
-                      <mode.icon className="size-4 text-orange-500" />
+                      <mode.icon className="size-4 text-brand-500" />
                       {mode.value}
                     </label>
                   ))}
@@ -333,13 +333,13 @@ export default function AddServicePage() {
                   name="description"
                   placeholder="Describe what is included in this service."
                   required
-                  className="min-h-32 rounded-xl border-orange-100 bg-orange-50/30 focus-visible:border-orange-300 focus-visible:ring-orange-200"
+                  className="min-h-32 rounded-xl border-brand-100 bg-brand-50/30 focus-visible:border-brand-300 focus-visible:ring-brand-200"
                 />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="service-image">
-                  <ImageIcon className="size-3.5 text-orange-500" />
+                  <ImageIcon className="size-3.5 text-brand-500" />
                   Service image
                 </Label>
                 <Input
@@ -349,14 +349,14 @@ export default function AddServicePage() {
                   accept="image/*"
                   required
                   onChange={handleImageChange}
-                  className="h-auto cursor-pointer rounded-xl border-orange-100 bg-orange-50/30 p-2 text-sm file:mr-3 file:rounded-lg file:bg-orange-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-orange-700 hover:file:bg-orange-200 focus-visible:border-orange-300 focus-visible:ring-orange-200"
+                  className="h-auto cursor-pointer rounded-xl border-brand-100 bg-brand-50/30 p-2 text-sm file:mr-3 file:rounded-lg file:bg-brand-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-brand-700 hover:file:bg-brand-200 focus-visible:border-brand-300 focus-visible:ring-brand-200"
                 />
                 <p className="text-xs text-muted-foreground">
                   The image is uploaded to ImgBB. Maximum size: 5 MB.
                 </p>
 
                 {imagePreview ? (
-                  <div className="mt-2 overflow-hidden rounded-xl border border-orange-100 bg-white p-2">
+                  <div className="mt-2 overflow-hidden rounded-xl border border-brand-100 bg-white p-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={imagePreview}
@@ -370,12 +370,12 @@ export default function AddServicePage() {
                 ) : null}
               </div>
 
-              <div className="flex flex-wrap gap-3 border-t border-orange-100 pt-5">
+              <div className="flex flex-wrap gap-3 border-t border-brand-100 pt-5">
                 <Button
                   type="submit"
                   size="lg"
                   disabled={isSubmitting}
-                  className="h-11 gap-2 rounded-xl px-5 shadow-md shadow-orange-200"
+                  className="h-11 gap-2 rounded-xl px-5 shadow-md shadow-brand-200"
                 >
                   {isSubmitting ? (
                     <Loader2 className="size-4 animate-spin" />
@@ -396,7 +396,7 @@ export default function AddServicePage() {
                     }
                     setImagePreview(null);
                   }}
-                  className="h-11 rounded-xl border-orange-200 bg-white px-5"
+                  className="h-11 rounded-xl border-brand-200 bg-white px-5"
                 >
                   Clear form
                 </Button>
@@ -405,7 +405,7 @@ export default function AddServicePage() {
           </CardContent>
         </Card>
 
-        <Card className="h-fit rounded-3xl border border-orange-100 bg-card shadow-sm ring-0 xl:sticky xl:top-24">
+        <Card className="h-fit rounded-3xl border border-brand-100 bg-card shadow-sm ring-0 xl:sticky xl:top-24">
           <CardHeader>
             <CardTitle className="text-base">Submitted service</CardTitle>
             <CardDescription>
@@ -437,7 +437,7 @@ export default function AddServicePage() {
                   </span>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-orange-100">
+                <div className="overflow-hidden rounded-2xl border border-brand-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={savedService.serviceImage}
@@ -445,7 +445,7 @@ export default function AddServicePage() {
                     className="h-40 w-full object-cover"
                   />
 
-                  <div className="bg-orange-50/30 p-4">
+                  <div className="bg-brand-50/30 p-4">
                     <p className="text-sm font-semibold text-foreground">
                       {savedService.title}
                     </p>
@@ -456,7 +456,7 @@ export default function AddServicePage() {
                     <div className="mt-4 space-y-3 text-xs">
                       <div className="flex items-center justify-between gap-3">
                         <span className="flex items-center gap-1.5 text-muted-foreground">
-                          <DollarSign className="size-3.5 text-orange-500" />
+                          <DollarSign className="size-3.5 text-brand-500" />
                           Base price
                         </span>
                         <span className="font-semibold text-foreground">
@@ -465,7 +465,7 @@ export default function AddServicePage() {
                       </div>
                       <div className="flex items-center justify-between gap-3">
                         <span className="flex items-center gap-1.5 text-muted-foreground">
-                          <Clock className="size-3.5 text-orange-500" />
+                          <Clock className="size-3.5 text-brand-500" />
                           Duration
                         </span>
                         <span className="font-semibold text-foreground">
@@ -475,9 +475,9 @@ export default function AddServicePage() {
                       <div className="flex items-center justify-between gap-3">
                         <span className="flex items-center gap-1.5 text-muted-foreground">
                           {savedService.serviceMode === "Shop Drop-off" ? (
-                            <Store className="size-3.5 text-orange-500" />
+                            <Store className="size-3.5 text-brand-500" />
                           ) : (
-                            <Home className="size-3.5 text-orange-500" />
+                            <Home className="size-3.5 text-brand-500" />
                           )}
                           Service mode
                         </span>
@@ -487,7 +487,7 @@ export default function AddServicePage() {
                       </div>
                       <div className="flex items-center justify-between gap-3">
                         <span className="flex items-center gap-1.5 text-muted-foreground">
-                          <MapPin className="size-3.5 text-orange-500" />
+                          <MapPin className="size-3.5 text-brand-500" />
                           Service area
                         </span>
                         <span className="max-w-40 text-right font-semibold text-foreground">
@@ -504,8 +504,8 @@ export default function AddServicePage() {
                 </p>
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-orange-200 bg-orange-50/40 p-6 text-center">
-                <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-white text-orange-500 shadow-sm">
+              <div className="rounded-2xl border border-dashed border-brand-200 bg-brand-50/40 p-6 text-center">
+                <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-white text-brand-500 shadow-sm">
                   <ListChecks className="size-5" />
                 </span>
                 <p className="mt-3 text-sm font-semibold text-foreground">

@@ -32,7 +32,7 @@ const statusStyles: Record<
 > = {
   requested: {
     label: "Requested",
-    className: "border-blue-200 bg-blue-50 text-blue-700",
+    className: "border-brand-200 bg-brand-50 text-brand-700",
   },
   accepted: {
     label: "Accepted",
@@ -52,7 +52,7 @@ const statusStyles: Record<
   },
   cancelled: {
     label: "Cancelled",
-    className: "border-stone-200 bg-stone-100 text-stone-600",
+    className: "border-cool-200 bg-cool-100 text-cool-600",
   },
 };
 
@@ -184,21 +184,21 @@ export default function AdminDashboard() {
           </div>
           <Link
             href="/dashboard/admin/transactions"
-            className="shrink-0 text-sm font-semibold text-orange-600 transition-colors hover:text-orange-700 hover:underline"
+            className="shrink-0 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 hover:underline"
           >
             All transactions
           </Link>
         </div>
 
         <div className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 p-5 text-white shadow-sm shadow-orange-200/60 sm:p-6">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 p-5 text-white shadow-sm shadow-brand-200/60 sm:p-6">
             <div
               aria-hidden
               className="pointer-events-none absolute -right-8 -top-10 size-32 rounded-full bg-white/15 blur-2xl"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-12 left-6 size-28 rounded-full bg-amber-200/20 blur-2xl"
+              className="pointer-events-none absolute -bottom-12 left-6 size-28 rounded-full bg-brand-200/20 blur-2xl"
             />
 
             <div className="relative flex items-center gap-2">
@@ -257,20 +257,20 @@ export default function AdminDashboard() {
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         {/* Services waiting for review */}
-        <section className="rounded-2xl border border-orange-100 bg-card p-5 shadow-sm sm:p-6">
+        <section className="rounded-2xl border border-brand-100 bg-card p-5 shadow-sm sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-base font-bold tracking-tight text-foreground sm:text-lg">
               Services waiting for review
             </h2>
             <Link
               href="/dashboard/admin/services"
-              className="shrink-0 text-sm font-semibold text-orange-600 transition-colors hover:text-orange-700 hover:underline"
+              className="shrink-0 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 hover:underline"
             >
               Review services
             </Link>
           </div>
 
-          <div className="mt-4 divide-y divide-orange-100">
+          <div className="mt-4 divide-y divide-brand-100">
             {isLoading ? (
               <p className="py-6 text-center text-sm text-muted-foreground">
                 Loading services...
@@ -303,20 +303,20 @@ export default function AdminDashboard() {
         </section>
 
         {/* Latest bookings */}
-        <section className="rounded-2xl border border-orange-100 bg-card p-5 shadow-sm sm:p-6">
+        <section className="rounded-2xl border border-brand-100 bg-card p-5 shadow-sm sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-base font-bold tracking-tight text-foreground sm:text-lg">
               Latest bookings
             </h2>
             <Link
               href="/dashboard/admin/bookings"
-              className="shrink-0 text-sm font-semibold text-orange-600 transition-colors hover:text-orange-700 hover:underline"
+              className="shrink-0 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 hover:underline"
             >
               All bookings
             </Link>
           </div>
 
-          <div className="mt-4 divide-y divide-orange-100">
+          <div className="mt-4 divide-y divide-brand-100">
             {isLoading ? (
               <p className="py-6 text-center text-sm text-muted-foreground">
                 Loading bookings...

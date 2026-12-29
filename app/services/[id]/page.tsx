@@ -93,11 +93,11 @@ export default async function ServiceDetailsPage({
             <ServiceImage
               src={service.serviceImage}
               alt={service.title}
-              className="aspect-[4/3] w-full rounded-3xl border border-orange-100 shadow-sm lg:aspect-[5/4]"
+              className="aspect-[4/3] w-full rounded-3xl border border-brand-100 shadow-sm lg:aspect-[5/4]"
               iconClassName="size-16"
             />
 
-            <Badge className="absolute left-4 top-4 border-white/70 bg-white/90 text-orange-700 shadow-sm backdrop-blur hover:bg-white/90">
+            <Badge className="absolute left-4 top-4 border-white/70 bg-white/90 text-brand-700 shadow-sm backdrop-blur hover:bg-white/90">
               {service.category}
             </Badge>
           </div>
@@ -114,7 +114,7 @@ export default async function ServiceDetailsPage({
               </Badge>
               <Badge
                 variant="outline"
-                className="border-orange-200 bg-orange-50 text-orange-700"
+                className="border-brand-200 bg-brand-50 text-brand-700"
               >
                 <ModeIcon className="size-3" />
                 {service.serviceMode}
@@ -141,7 +141,7 @@ export default async function ServiceDetailsPage({
             </p>
 
             {/* Price panel */}
-            <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-orange-100 bg-orange-50/60 p-4">
+            <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-brand-100 bg-brand-50/60 p-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                   Starting price
@@ -203,7 +203,7 @@ export default async function ServiceDetailsPage({
                 href="/services"
                 className={cn(
                   buttonVariants({ variant: "outline" }),
-                  "gap-2 rounded-xl border-orange-200 bg-card text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+                  "gap-2 rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                 )}
               >
                 <ArrowLeft className="size-4" />
@@ -215,7 +215,7 @@ export default async function ServiceDetailsPage({
 
         {/* Details + technician */}
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
-          <div className="rounded-3xl border border-orange-100 bg-card p-5 shadow-sm sm:p-6 lg:col-span-2">
+          <div className="rounded-3xl border border-brand-100 bg-card p-5 shadow-sm sm:p-6 lg:col-span-2">
             <h2 className="text-base font-bold text-foreground">
               Service details
             </h2>
@@ -244,13 +244,13 @@ export default async function ServiceDetailsPage({
           </div>
 
           {/* Technician summary */}
-          <div className="rounded-3xl border border-orange-100 bg-card p-5 shadow-sm sm:p-6">
+          <div className="rounded-3xl border border-brand-100 bg-card p-5 shadow-sm sm:p-6">
             <h2 className="text-base font-bold text-foreground">
               Your technician
             </h2>
 
             <div className="mt-4 flex items-center gap-3">
-              <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-[#FB923C] text-lg font-bold text-primary-foreground">
+              <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-brand-600 text-lg font-bold text-primary-foreground">
                 {service.technicianImage ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -283,7 +283,7 @@ export default async function ServiceDetailsPage({
               </p>
             </div>
 
-            <p className="mt-4 border-t border-orange-100 pt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 border-t border-brand-100 pt-4 text-sm leading-relaxed text-muted-foreground">
               {technicianBio}
             </p>
           </div>
@@ -304,7 +304,7 @@ function DetailItem({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-primary">
+      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-primary">
         <Icon className="size-4" />
       </span>
       <div className="min-w-0">

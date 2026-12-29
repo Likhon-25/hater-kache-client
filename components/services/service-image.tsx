@@ -22,11 +22,11 @@ export function ServiceImage({
   return (
     <div
       className={cn(
-        "relative overflow-hidden bg-gradient-to-br from-orange-100 via-amber-50 to-orange-50",
+        "relative overflow-hidden bg-gradient-to-br from-brand-100 via-brand-50 to-brand-50",
         className
       )}
     >
-      <span className="absolute inset-0 flex items-center justify-center text-orange-300">
+      <span className="absolute inset-0 flex items-center justify-center text-brand-300">
         <Wrench className={cn("size-10", iconClassName)} />
       </span>
 

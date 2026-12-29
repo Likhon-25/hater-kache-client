@@ -62,7 +62,7 @@ const statusStyles: Record<
 > = {
   requested: {
     label: "Requested",
-    className: "border-blue-200 bg-blue-50 text-blue-700",
+    className: "border-brand-200 bg-brand-50 text-brand-700",
   },
   accepted: {
     label: "Accepted",
@@ -82,7 +82,7 @@ const statusStyles: Record<
   },
   cancelled: {
     label: "Cancelled",
-    className: "border-stone-200 bg-stone-100 text-stone-600",
+    className: "border-cool-200 bg-cool-100 text-cool-600",
   },
 };
 
@@ -301,7 +301,7 @@ export default function ServiceRequestsPage() {
                   "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
                   isActive
                     ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                    : "border-orange-100 bg-card text-muted-foreground hover:border-orange-200 hover:text-foreground"
+                    : "border-brand-100 bg-card text-muted-foreground hover:border-brand-200 hover:text-foreground"
                 )}
               >
                 {tab.label}
@@ -310,7 +310,7 @@ export default function ServiceRequestsPage() {
                     "rounded-full px-1.5 text-[11px] font-bold",
                     isActive
                       ? "bg-white/25 text-primary-foreground"
-                      : "bg-orange-50 text-orange-600"
+                      : "bg-brand-50 text-brand-600"
                   )}
                 >
                   {isLoading ? "–" : countFor(tab.id)}
@@ -326,7 +326,7 @@ export default function ServiceRequestsPage() {
           size="sm"
           onClick={handleRefresh}
           disabled={isLoading}
-          className="shrink-0 self-start rounded-xl border-orange-200 bg-card text-orange-700 hover:bg-orange-50 hover:text-orange-800 sm:self-auto"
+          className="shrink-0 self-start rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800 sm:self-auto"
         >
           <RefreshCw
             className={cn("size-3.5", isLoading && "animate-spin")}
@@ -335,8 +335,8 @@ export default function ServiceRequestsPage() {
         </Button>
       </div>
 
-      <Card className="mt-5 rounded-3xl border border-orange-100 bg-card shadow-sm ring-0">
-        <CardHeader className="gap-1 border-b border-orange-100 pb-4">
+      <Card className="mt-5 rounded-3xl border border-brand-100 bg-card shadow-sm ring-0">
+        <CardHeader className="gap-1 border-b border-brand-100 pb-4">
           <CardTitle className="text-lg">Incoming requests</CardTitle>
           <CardDescription>
             {pendingCount > 0
@@ -344,7 +344,7 @@ export default function ServiceRequestsPage() {
               : "Requests you have not answered yet will show here."}
           </CardDescription>
           <CardAction>
-            <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-600">
+            <span className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600">
               {isLoading ? "…" : `${visibleBookings.length} shown`}
             </span>
           </CardAction>
@@ -356,7 +356,7 @@ export default function ServiceRequestsPage() {
               {Array.from({ length: 3 }).map((_, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-3 rounded-xl border border-orange-100 p-3"
+                  className="flex items-center gap-3 rounded-xl border border-brand-100 p-3"
                 >
                   <Skeleton className="size-10 shrink-0 rounded-xl" />
                   <div className="flex-1 space-y-2">
@@ -369,7 +369,7 @@ export default function ServiceRequestsPage() {
             </div>
           ) : bookings.length === 0 ? (
             <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">
                 <Inbox className="size-6" />
               </span>
               <h2 className="mt-4 text-sm font-semibold text-foreground">
@@ -383,7 +383,7 @@ export default function ServiceRequestsPage() {
             </div>
           ) : visibleBookings.length === 0 ? (
             <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">
                 <Clock className="size-6" />
               </span>
               <h2 className="mt-4 text-sm font-semibold text-foreground">
@@ -399,7 +399,7 @@ export default function ServiceRequestsPage() {
               <div className="hidden overflow-x-auto md:block">
                 <Table className="min-w-[1000px]">
                   <TableHeader>
-                    <TableRow className="border-orange-100 bg-orange-50/50 hover:bg-orange-50/50">
+                    <TableRow className="border-brand-100 bg-brand-50/50 hover:bg-brand-50/50">
                       <TableHead className="pl-4 sm:pl-6">Service</TableHead>
                       <TableHead>Customer</TableHead>
                       <TableHead>Address</TableHead>
@@ -417,7 +417,7 @@ export default function ServiceRequestsPage() {
                     {visibleBookings.map((booking) => (
                       <TableRow
                         key={booking._id}
-                        className="border-orange-100 hover:bg-orange-50/40"
+                        className="border-brand-100 hover:bg-brand-50/40"
                       >
                         <TableCell className="pl-4 sm:pl-6">
                           <div className="flex items-center gap-3">
@@ -506,7 +506,7 @@ export default function ServiceRequestsPage() {
                 {visibleBookings.map((booking) => (
                   <div
                     key={booking._id}
-                    className="rounded-2xl border border-orange-100 p-4"
+                    className="rounded-2xl border border-brand-100 p-4"
                   >
                     <div className="flex items-start gap-3">
                       <ServiceImage
@@ -527,7 +527,7 @@ export default function ServiceRequestsPage() {
                       <StatusBadge status={booking.status} />
                     </div>
 
-                    <dl className="mt-3 space-y-2 border-t border-orange-100 pt-3 text-xs">
+                    <dl className="mt-3 space-y-2 border-t border-brand-100 pt-3 text-xs">
                       <div className="flex gap-2">
                         <dt className="w-24 shrink-0 text-muted-foreground">
                           Preferred date
@@ -581,7 +581,7 @@ export default function ServiceRequestsPage() {
           )}
         </CardContent>
 
-        <CardFooter className="flex-col items-start justify-between gap-1 border-orange-100 text-xs text-muted-foreground sm:flex-row sm:items-center">
+        <CardFooter className="flex-col items-start justify-between gap-1 border-brand-100 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <span>
             Showing {isLoading ? "…" : visibleBookings.length}{" "}
             {visibleBookings.length === 1 ? "request" : "requests"}
@@ -622,7 +622,7 @@ export default function ServiceRequestsPage() {
                 defaultValue={completeTarget?.basePrice ?? 0}
                 required
                 autoFocus
-                className="h-11 rounded-xl border-orange-100 bg-orange-50/30 text-sm focus-visible:border-orange-300 focus-visible:ring-orange-200"
+                className="h-11 rounded-xl border-brand-100 bg-brand-50/30 text-sm focus-visible:border-brand-300 focus-visible:ring-brand-200"
               />
               <p className="text-xs text-muted-foreground">
                 Base price was{" "}

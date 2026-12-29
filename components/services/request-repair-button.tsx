@@ -31,7 +31,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const fieldClass =
-  "h-11 rounded-xl border-orange-100 bg-orange-50/30 text-sm focus-visible:border-orange-300 focus-visible:ring-orange-200";
+  "h-11 rounded-xl border-brand-100 bg-brand-50/30 text-sm focus-visible:border-brand-300 focus-visible:ring-brand-200";
 
 type FormValues = {
   phone: string;
@@ -232,7 +232,7 @@ export function RequestRepairButton({
                   type="button"
                   variant="outline"
                   onClick={() => setOpen(false)}
-                  className="h-11 rounded-xl border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+                  className="h-11 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                 >
                   Close
                 </Button>
@@ -376,7 +376,7 @@ export function RequestRepairButton({
                         ? "request-problem-error"
                         : "request-problem-hint"
                     }
-                    className="min-h-28 rounded-xl border-orange-100 bg-orange-50/30 focus-visible:border-orange-300 focus-visible:ring-orange-200"
+                    className="min-h-28 rounded-xl border-brand-100 bg-brand-50/30 focus-visible:border-brand-300 focus-visible:ring-brand-200"
                   />
                   {errors.problemDescription ? (
                     <p
@@ -411,7 +411,7 @@ export function RequestRepairButton({
                     variant="outline"
                     onClick={() => setOpen(false)}
                     disabled={isSubmitting}
-                    className="border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+                    className="border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                   >
                     Cancel
                   </Button>

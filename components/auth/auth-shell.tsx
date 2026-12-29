@@ -20,7 +20,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2 lg:gap-0 lg:px-8 lg:py-12">
         {/* Brand panel */}
-        <aside className="relative hidden overflow-hidden rounded-[2rem] bg-neutral-950 p-10 text-white ring-1 ring-inset ring-white/10 lg:flex lg:flex-col">
+        <aside className="relative hidden overflow-hidden rounded-[2rem] bg-cool-950 p-10 text-white ring-1 ring-inset ring-white/10 lg:flex lg:flex-col">
           <Image
             src="/auth/repair-technician-laundry.jpg"
             alt="Professional technician repairing a home appliance"
@@ -37,10 +37,10 @@ export function AuthShell({ children }: { children: ReactNode }) {
             aria-hidden
             className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/45 to-black/85"
           />
-          {/* Warm orange tint to match the Hater Kache theme */}
+          {/* Cool brand tint to match the Hater Kache theme */}
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-tr from-[#7c2d12]/55 via-transparent to-primary/15"
+            className="absolute inset-0 bg-gradient-to-tr from-cool-950/65 via-transparent to-primary/15"
           />
 
           <Link
@@ -57,12 +57,12 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
           <div className="relative mt-14">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3 py-1 text-xs font-medium text-white/90 shadow-sm backdrop-blur">
-              <ShieldCheck className="size-3.5 text-[#FDBA74]" />
+              <ShieldCheck className="size-3.5 text-brand-300" />
               Trusted repair marketplace
             </span>
             <h2 className="mt-5 max-w-sm text-3xl font-bold leading-tight tracking-tight drop-shadow-lg xl:text-4xl">
               Repairs you can trust, from{" "}
-              <span className="text-[#FDBA74]">verified pros.</span>
+              <span className="text-brand-300">verified pros.</span>
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85 drop-shadow xl:text-base">
               Book skilled technicians for your devices and home appliances.
@@ -73,7 +73,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
               {trustPoints.map((point) => (
                 <li key={point} className="flex items-center gap-2.5">
                   <span className="flex size-5 items-center justify-center rounded-full border border-white/20 bg-black/25 backdrop-blur">
-                    <CheckCircle2 className="size-3.5 text-[#FDBA74]" />
+                    <CheckCircle2 className="size-3.5 text-brand-300" />
                   </span>
                   {point}
                 </li>
@@ -83,7 +83,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
           <div className="relative mt-auto pt-12">
             <div className="rounded-2xl border border-white/20 bg-black/35 p-5 shadow-2xl backdrop-blur-md">
-              <div className="flex gap-0.5 text-amber-300">
+              <div className="flex gap-0.5 text-brand-200">
                 {Array.from({ length: 5 }).map((_, index) => (
                   <Star key={index} className="size-3.5 fill-current" />
                 ))}

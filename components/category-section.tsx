@@ -120,7 +120,7 @@ export function CategorySection() {
 
           <Link
             href="/services"
-            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-orange-700"
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-brand-700"
           >
             All services
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -134,7 +134,7 @@ export function CategorySection() {
             onClick={() => scrollTrack(-1)}
             disabled={!canPrev}
             aria-label="Previous categories"
-            className="absolute -left-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-orange-100 bg-card text-foreground shadow-md transition-all hover:border-orange-200 hover:text-primary disabled:pointer-events-none disabled:opacity-30 sm:flex"
+            className="absolute -left-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-brand-100 bg-card text-foreground shadow-md transition-all hover:border-brand-200 hover:text-primary disabled:pointer-events-none disabled:opacity-30 sm:flex"
           >
             <ArrowLeft className="size-5" />
           </button>
@@ -149,7 +149,7 @@ export function CategorySection() {
               Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
-                  className={`h-[148px] animate-pulse rounded-3xl border border-orange-100 bg-card ${CARD_WIDTH}`}
+                  className={`h-[148px] animate-pulse rounded-3xl border border-brand-100 bg-card ${CARD_WIDTH}`}
                 />
               ))
             ) : categories.length === 0 ? (
@@ -166,9 +166,9 @@ export function CategorySection() {
                     key={category._id}
                     href={`/services?category=${encodeURIComponent(category.name)}`}
                     style={CARD_BACKGROUND}
-                    className={`group flex min-h-[148px] flex-col items-center justify-center gap-2.5 rounded-3xl border border-orange-100 p-5 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-200/40 ${CARD_WIDTH}`}
+                    className={`group flex min-h-[148px] flex-col items-center justify-center gap-2.5 rounded-3xl border border-brand-100 p-5 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-200/40 ${CARD_WIDTH}`}
                   >
-                    <span className="flex size-12 items-center justify-center rounded-2xl bg-orange-50 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                       <Icon className="size-6" />
                     </span>
                     <span className="text-sm font-bold leading-tight text-foreground">
@@ -188,7 +188,7 @@ export function CategorySection() {
             onClick={() => scrollTrack(1)}
             disabled={!canNext}
             aria-label="Next categories"
-            className="absolute -right-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-orange-100 bg-card text-foreground shadow-md transition-all hover:border-orange-200 hover:text-primary disabled:pointer-events-none disabled:opacity-30 sm:flex"
+            className="absolute -right-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-brand-100 bg-card text-foreground shadow-md transition-all hover:border-brand-200 hover:text-primary disabled:pointer-events-none disabled:opacity-30 sm:flex"
           >
             <ArrowRight className="size-5" />
           </button>

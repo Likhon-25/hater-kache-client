@@ -192,15 +192,15 @@ export default function ProfilePage() {
   return (
     <div className="mx-auto max-w-3xl">
       <Card className="gap-0 overflow-hidden rounded-3xl border border-border bg-card py-0 shadow-sm ring-0">
-        {/* Warm top cover banner */}
-        <div className="relative h-28 bg-gradient-to-r from-[#F97316] via-orange-400 to-amber-300 px-6 pt-5 sm:h-32 sm:px-8">
+        {/* Brand top cover banner */}
+        <div className="relative h-28 bg-gradient-to-r from-brand-700 via-brand-500 to-brand-300 px-6 pt-5 sm:h-32 sm:px-8">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-10 -top-12 size-44 rounded-full bg-white/20 blur-2xl"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -bottom-10 left-1/3 size-36 rounded-full bg-amber-100/25 blur-2xl"
+            className="pointer-events-none absolute -bottom-10 left-1/3 size-36 rounded-full bg-brand-100/25 blur-2xl"
           />
 
           <div className="relative flex items-center justify-between gap-3">

@@ -49,7 +49,7 @@ const statusStyles: Record<
 > = {
   requested: {
     label: "Requested",
-    className: "border-blue-200 bg-blue-50 text-blue-700",
+    className: "border-brand-200 bg-brand-50 text-brand-700",
   },
   accepted: {
     label: "Accepted",
@@ -69,7 +69,7 @@ const statusStyles: Record<
   },
   cancelled: {
     label: "Cancelled",
-    className: "border-stone-200 bg-stone-100 text-stone-600",
+    className: "border-cool-200 bg-cool-100 text-cool-600",
   },
 };
 
@@ -301,7 +301,7 @@ export default function CustomerBookingsPage() {
                   "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
                   isActive
                     ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                    : "border-orange-100 bg-card text-muted-foreground hover:border-orange-200 hover:text-foreground"
+                    : "border-brand-100 bg-card text-muted-foreground hover:border-brand-200 hover:text-foreground"
                 )}
               >
                 {tab.label}
@@ -310,7 +310,7 @@ export default function CustomerBookingsPage() {
                     "rounded-full px-1.5 text-[11px] font-bold",
                     isActive
                       ? "bg-white/25 text-primary-foreground"
-                      : "bg-orange-50 text-orange-600"
+                      : "bg-brand-50 text-brand-600"
                   )}
                 >
                   {isLoading ? "–" : countFor(tab.id)}
@@ -326,7 +326,7 @@ export default function CustomerBookingsPage() {
           size="sm"
           onClick={handleRetry}
           disabled={isLoading}
-          className="shrink-0 self-start rounded-xl border-orange-200 bg-card text-orange-700 hover:bg-orange-50 hover:text-orange-800 sm:self-auto"
+          className="shrink-0 self-start rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800 sm:self-auto"
         >
           <RefreshCw className={cn("size-3.5", isLoading && "animate-spin")} />
           Refresh
@@ -381,7 +381,7 @@ export default function CustomerBookingsPage() {
               variant="outline"
               onClick={() => setCancelTarget(null)}
               disabled={isCancelling}
-              className="border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+              className="border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
             >
               Keep request
             </Button>
@@ -418,7 +418,7 @@ function BookingCard({
 }) {
   return (
     <article
-      className="overflow-hidden rounded-2xl border border-orange-100 bg-card shadow-sm transition-all hover:border-orange-200 hover:shadow-md group"
+      className="overflow-hidden rounded-2xl border border-brand-100 bg-card shadow-sm transition-all hover:border-brand-200 hover:shadow-md group"
     >
       <div className="flex flex-col lg:flex-row">
         {/* Left: service + request details */}
@@ -437,7 +437,7 @@ function BookingCard({
                   {booking.serviceTitle}
                 </h2>
                 {booking.category ? (
-                  <span className="rounded-full border border-orange-100 bg-orange-50 px-2 py-0.5 text-[11px] font-semibold text-orange-600">
+                  <span className="rounded-full border border-brand-100 bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-600">
                     {booking.category}
                   </span>
                 ) : null}
@@ -479,7 +479,7 @@ function BookingCard({
 
         {/* Right: summary panel */}
         <aside
-          className="flex flex-col gap-4 border-t border-dashed border-orange-200 bg-orange-50/20 p-5 sm:p-6 lg:w-72 lg:shrink-0 lg:border-l lg:border-t-0"
+          className="flex flex-col gap-4 border-t border-dashed border-brand-200 bg-brand-50/20 p-5 sm:p-6 lg:w-72 lg:shrink-0 lg:border-l lg:border-t-0"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
@@ -491,7 +491,7 @@ function BookingCard({
 
           <PaymentBadge status={booking.paymentStatus} />
 
-          <div className="space-y-2 border-t border-dashed border-orange-200 pt-3">
+          <div className="space-y-2 border-t border-dashed border-brand-200 pt-3">
             <div className="flex items-center justify-between text-sm">
               <span className="text-muted-foreground">Starting price</span>
               <span className="font-medium text-foreground">
@@ -533,7 +533,7 @@ function MetaRow({
 }) {
   return (
     <div className={cn("flex items-start gap-2.5", className)}>
-      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
+      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
         <Icon className="size-4" />
       </span>
       <div className="min-w-0">
@@ -627,7 +627,7 @@ function BookingActions({
 
   return (
     <p
-      className="w-full rounded-xl border border-dashed border-orange-200 py-2 text-center text-xs font-medium text-muted-foreground"
+      className="w-full rounded-xl border border-dashed border-brand-200 py-2 text-center text-xs font-medium text-muted-foreground"
     >
       No action needed
     </p>
@@ -640,7 +640,7 @@ function BookingsSkeleton() {
       {Array.from({ length: 3 }).map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-2xl border border-orange-100 bg-card shadow-sm transition hover:border-orange-200 hover:shadow-md"
+          className="overflow-hidden rounded-2xl border border-brand-100 bg-card shadow-sm transition hover:border-brand-200 hover:shadow-md"
         >
           <div className="flex flex-col lg:flex-row">
             <div className="flex-1 space-y-5 p-5 sm:p-6 lg:p-6">
@@ -659,7 +659,7 @@ function BookingsSkeleton() {
               </div>
             </div>
             <div
-              className="flex flex-col gap-4 border-t border-dashed border-orange-200 p-5 sm:p-6 lg:w-72 lg:border-l lg:border-t-0"
+              className="flex flex-col gap-4 border-t border-dashed border-brand-200 p-5 sm:p-6 lg:w-72 lg:border-l lg:border-t-0"
             >
               <Skeleton className="h-5 w-2/3" />
               <Skeleton className="h-6 w-24 rounded-full" />
@@ -676,10 +676,10 @@ function BookingsSkeleton() {
 function FilteredEmptyState({ label }: { label: string }) {
   return (
     <div
-      className="rounded-2xl border border-dashed border-orange-200 bg-card p-8 text-center shadow-sm"
+      className="rounded-2xl border border-dashed border-brand-200 bg-card p-8 text-center shadow-sm"
     >
       <span
-        className="flex size-11 items-center justify-center rounded-2xl bg-orange-50 text-orange-500"
+        className="flex size-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-500"
       >
         <Inbox className="size-5" />
       </span>
@@ -696,10 +696,10 @@ function FilteredEmptyState({ label }: { label: string }) {
 function BookingsEmptyState() {
   return (
     <div
-      className="rounded-3xl border border-dashed border-orange-200 bg-card p-10 text-center shadow-sm"
+      className="rounded-3xl border border-dashed border-brand-200 bg-card p-10 text-center shadow-sm"
     >
       <span
-        className="flex size-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500"
+        className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-500"
       >
         <CalendarCheck className="size-6" />
       </span>
@@ -750,7 +750,7 @@ function ErrorState({
         type="button"
         variant="outline"
         onClick={onRetry}
-        className="mt-5 rounded-xl border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+        className="mt-5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
       >
         <RefreshCw className="size-4" />
         Try again

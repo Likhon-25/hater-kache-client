@@ -97,7 +97,7 @@ export function FeaturedServices() {
 
           <Link
             href="/services"
-            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-orange-700"
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-brand-700"
           >
             Browse all services
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -110,16 +110,16 @@ export function FeaturedServices() {
             {Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="h-[380px] animate-pulse rounded-3xl border border-orange-100 bg-card"
+                className="h-[380px] animate-pulse rounded-3xl border border-brand-100 bg-card"
               />
             ))}
           </div>
         ) : hasError ? (
-          <p className="mt-8 rounded-2xl border border-orange-100 bg-card p-6 text-center text-sm text-muted-foreground">
+          <p className="mt-8 rounded-2xl border border-brand-100 bg-card p-6 text-center text-sm text-muted-foreground">
             Could not load services right now. Please refresh the page.
           </p>
         ) : services.length === 0 ? (
-          <p className="mt-8 rounded-2xl border border-orange-100 bg-card p-6 text-center text-sm text-muted-foreground">
+          <p className="mt-8 rounded-2xl border border-brand-100 bg-card p-6 text-center text-sm text-muted-foreground">
             No services available yet. Check back soon!
           </p>
         ) : (
@@ -127,7 +127,7 @@ export function FeaturedServices() {
             {services.map((service) => (
               <article
                 key={service._id}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-orange-100 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-200/40"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-100 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-200/40"
               >
                 <div className="relative">
                   <ServiceImage
@@ -137,7 +137,7 @@ export function FeaturedServices() {
                     imageClassName="transition-transform duration-500 group-hover:scale-105"
                   />
 
-                  <span className="absolute left-3 top-3 inline-flex items-center rounded-full border border-white/70 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-orange-700 shadow-sm backdrop-blur">
+                  <span className="absolute left-3 top-3 inline-flex items-center rounded-full border border-white/70 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-brand-700 shadow-sm backdrop-blur">
                     {service.category}
                   </span>
 
@@ -156,7 +156,7 @@ export function FeaturedServices() {
                   </h3>
 
                   <div className="flex items-center gap-2">
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-orange-100 text-[11px] font-bold text-orange-700">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[11px] font-bold text-brand-700">
                       {getInitial(service.technicianName)}
                     </span>
                     <p className="min-w-0 truncate text-xs font-medium text-foreground/80">
@@ -165,7 +165,7 @@ export function FeaturedServices() {
                     <BadgeCheck className="size-4 shrink-0 text-emerald-600" />
                   </div>
 
-                  <div className="mt-auto flex items-end justify-between gap-3 border-t border-orange-100 pt-3">
+                  <div className="mt-auto flex items-end justify-between gap-3 border-t border-brand-100 pt-3">
                     <div>
                       <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                         Starting from
@@ -179,7 +179,7 @@ export function FeaturedServices() {
                       href={`/services/${service._id}`}
                       className={cn(
                         buttonVariants({ variant: "outline", size: "sm" }),
-                        "group/btn gap-1.5 rounded-xl border-orange-200 bg-orange-50/70 text-orange-700 hover:bg-orange-100 hover:text-orange-800"
+                        "group/btn gap-1.5 rounded-xl border-brand-200 bg-brand-50/70 text-brand-700 hover:bg-brand-100 hover:text-brand-800"
                       )}
                     >
                       View Details

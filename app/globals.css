@@ -3,34 +3,65 @@
 @import "shadcn/tailwind.css";
 
 :root {
-  --background: #fff7f0;
-  --foreground: #292524;
+  /* Ghost White */
+  --background: #fefffa;
+  /* Cool Gray */
+  --foreground: #404147;
   --card: #ffffff;
-  --card-foreground: #292524;
+  --card-foreground: #404147;
   --popover: #ffffff;
-  --popover-foreground: #292524;
-  --primary: #f97316;
-  --primary-foreground: #ffffff;
-  --secondary: #fce4d6;
-  --secondary-foreground: #292524;
-  --muted: #fce4d6;
-  --muted-foreground: #78716c;
-  --accent: #fce4d6;
-  --accent-foreground: #292524;
+  --popover-foreground: #404147;
+  /* Freezing Blue */
+  --primary: #054861;
+  --primary-foreground: #fefffa;
+  --secondary: #e3eef2;
+  --secondary-foreground: #404147;
+  --muted: #edf2f4;
+  --muted-foreground: #62646b;
+  --accent: #e3eef2;
+  --accent-foreground: #404147;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #fce4d6;
-  --input: #fce4d6;
-  --ring: #f97316;
+  --border: #d9e5ea;
+  --input: #c9d8df;
+  --ring: #054861;
   --radius: 0.75rem;
-  --sidebar: #fffaf4;
-  --sidebar-foreground: #292524;
-  --sidebar-primary: #f97316;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ffedd5;
-  --sidebar-accent-foreground: #9a3412;
-  --sidebar-border: #fde7d6;
-  --sidebar-ring: #f97316;
+  --sidebar: #f4f9fa;
+  --sidebar-foreground: #404147;
+  --sidebar-primary: #054861;
+  --sidebar-primary-foreground: #fefffa;
+  --sidebar-accent: #e3eef2;
+  --sidebar-accent-foreground: #054861;
+  --sidebar-border: #d9e5ea;
+  --sidebar-ring: #054861;
+}
+
+@theme {
+  /* Freezing Blue scale (brand-700 = #054861) */
+  --color-brand-50: #f0f7fa;
+  --color-brand-100: #ddecf2;
+  --color-brand-200: #bcd9e5;
+  --color-brand-300: #8abfd3;
+  --color-brand-400: #529fbc;
+  --color-brand-500: #2684a4;
+  --color-brand-600: #106c8c;
+  --color-brand-700: #054861;
+  --color-brand-800: #063b50;
+  --color-brand-900: #063141;
+  --color-brand-950: #03202b;
+
+  /* Cool Gray scale (cool-700 = #404147) */
+  --color-cool-50: #f6f6f7;
+  --color-cool-100: #ececee;
+  --color-cool-200: #d9dadd;
+  --color-cool-300: #b9bbc0;
+  --color-cool-400: #95979e;
+  --color-cool-500: #777980;
+  --color-cool-600: #5b5d64;
+  --color-cool-700: #404147;
+  --color-cool-800: #323338;
+  --color-cool-900: #26272b;
+  --color-cool-950: #1b1c1f;
 }
 
 @theme inline {

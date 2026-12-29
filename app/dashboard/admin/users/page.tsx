@@ -182,7 +182,7 @@ export default function AdminUsersPage() {
                 "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition",
                 isActive
                   ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                  : "border-orange-100 bg-card text-muted-foreground hover:border-orange-200 hover:text-foreground"
+                  : "border-brand-100 bg-card text-muted-foreground hover:border-brand-200 hover:text-foreground"
               )}
             >
               {tab.label}
@@ -191,7 +191,7 @@ export default function AdminUsersPage() {
                   "rounded-full px-1.5 text-[11px] font-bold",
                   isActive
                     ? "bg-white/25 text-primary-foreground"
-                    : "bg-orange-50 text-orange-600"
+                    : "bg-brand-50 text-brand-600"
                 )}
               >
                 {isLoading ? "–" : countFor(tab.id)}
@@ -201,10 +201,10 @@ export default function AdminUsersPage() {
         })}
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-orange-100 bg-card shadow-sm">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-brand-100 bg-card shadow-sm">
         <Table className="min-w-[820px]">
           <TableHeader>
-            <TableRow className="border-orange-100 bg-orange-50/50 hover:bg-orange-50/50">
+            <TableRow className="border-brand-100 bg-brand-50/50 hover:bg-brand-50/50">
               <TableHead className="pl-5 sm:pl-6">User</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>Area</TableHead>
@@ -215,16 +215,16 @@ export default function AdminUsersPage() {
 
           <TableBody>
             {isLoading ? (
-              <TableRow className="border-orange-100 hover:bg-transparent">
+              <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={5} className="py-12 text-center">
-                  <Loader2 className="mx-auto size-5 animate-spin text-orange-500" />
+                  <Loader2 className="mx-auto size-5 animate-spin text-brand-500" />
                   <p className="mt-2 text-xs text-muted-foreground">
                     Loading users...
                   </p>
                 </TableCell>
               </TableRow>
             ) : hasError ? (
-              <TableRow className="border-orange-100 hover:bg-transparent">
+              <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={5} className="py-12 text-center">
                   <p className="text-sm font-semibold text-foreground">
                     Could not load users
@@ -237,7 +237,7 @@ export default function AdminUsersPage() {
                     variant="outline"
                     size="sm"
                     onClick={handleRetry}
-                    className="mt-4 gap-1.5 rounded-xl border-orange-200 text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+                    className="mt-4 gap-1.5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                   >
                     <RefreshCw className="size-3.5" />
                     Try again
@@ -245,7 +245,7 @@ export default function AdminUsersPage() {
                 </TableCell>
               </TableRow>
             ) : visibleUsers.length === 0 ? (
-              <TableRow className="border-orange-100 hover:bg-transparent">
+              <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={5} className="py-12 text-center">
                   <p className="text-sm font-semibold text-foreground">
                     No {activeTab.label.toLowerCase()} found
@@ -264,7 +264,7 @@ export default function AdminUsersPage() {
                 return (
                   <TableRow
                     key={user._id}
-                    className="border-orange-100 hover:bg-orange-50/40"
+                    className="border-brand-100 hover:bg-brand-50/40"
                   >
                     <TableCell className="py-3 pl-5 sm:pl-6">
                       <div className="flex items-center gap-3">
@@ -276,7 +276,7 @@ export default function AdminUsersPage() {
                             className="size-9 shrink-0 rounded-full object-cover"
                           />
                         ) : (
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-700">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">
                             {initialOf(user)}
                           </span>
                         )}
@@ -319,14 +319,14 @@ export default function AdminUsersPage() {
                             )
                           }
                           aria-label={`Role for ${user.name || user.email}`}
-                          className="h-9 w-36 rounded-xl border-orange-200 bg-white text-sm"
+                          className="h-9 w-36 rounded-xl border-brand-200 bg-white text-sm"
                         >
                           <option value="customer">Customer</option>
                           <option value="technician">Technician</option>
                           <option value="admin">Admin</option>
                         </Select>
                         {isSaving ? (
-                          <Loader2 className="size-4 animate-spin text-orange-500" />
+                          <Loader2 className="size-4 animate-spin text-brand-500" />
                         ) : null}
                       </div>
                     </TableCell>

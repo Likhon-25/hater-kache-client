@@ -58,7 +58,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const fieldClass =
-  "h-11 rounded-xl border-orange-100 bg-orange-50/30 text-sm focus-visible:border-orange-300 focus-visible:ring-orange-200";
+  "h-11 rounded-xl border-brand-100 bg-brand-50/30 text-sm focus-visible:border-brand-300 focus-visible:ring-brand-200";
 
 const approvalStyles: Record<
   ApprovalStatus,
@@ -202,7 +202,7 @@ export default function MyServicesPage() {
       label: "Total services",
       value: services.length,
       icon: ListChecks,
-      iconClass: "bg-orange-50 text-orange-600",
+      iconClass: "bg-brand-50 text-brand-600",
     },
     {
       label: "Pending approval",
@@ -232,7 +232,7 @@ export default function MyServicesPage() {
           <Card
             key={stat.label}
             size="sm"
-            className="rounded-2xl border border-orange-100 shadow-sm ring-0"
+            className="rounded-2xl border border-brand-100 shadow-sm ring-0"
           >
             <CardContent className="flex items-center gap-3">
               <span
@@ -268,7 +268,7 @@ export default function MyServicesPage() {
           href="/dashboard/technician/add-service"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "h-9 shrink-0 gap-1.5 rounded-xl border-orange-200 bg-white px-3 text-sm text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+            "h-9 shrink-0 gap-1.5 rounded-xl border-brand-200 bg-white px-3 text-sm text-brand-700 hover:bg-brand-50 hover:text-brand-800"
           )}
         >
           <PlusCircle className="size-4" />
@@ -278,15 +278,15 @@ export default function MyServicesPage() {
 
       <div className="mt-5">
         {isLoading ? (
-          <div className="rounded-2xl border border-orange-100 bg-card py-12 text-center shadow-sm">
-            <Loader2 className="mx-auto size-5 animate-spin text-orange-500" />
+          <div className="rounded-2xl border border-brand-100 bg-card py-12 text-center shadow-sm">
+            <Loader2 className="mx-auto size-5 animate-spin text-brand-500" />
             <p className="mt-2 text-xs text-muted-foreground">
               Loading your services...
             </p>
           </div>
         ) : services.length === 0 ? (
-          <div className="rounded-2xl border border-orange-100 bg-card px-6 py-12 text-center shadow-sm">
-            <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+          <div className="rounded-2xl border border-brand-100 bg-card px-6 py-12 text-center shadow-sm">
+            <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">
               <Wrench className="size-5" />
             </span>
             <p className="mt-3 text-sm font-semibold text-foreground">
@@ -424,7 +424,7 @@ function ServiceCard({
   const modeIcon = service.serviceMode === "Home Visit" ? Home : Store;
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-orange-100 bg-card shadow-sm transition-all hover:border-orange-200 hover:shadow-md group">
+    <article className="overflow-hidden rounded-2xl border border-brand-100 bg-card shadow-sm transition-all hover:border-brand-200 hover:shadow-md group">
       <div className="flex flex-col lg:flex-row">
         {/* Left: service details */}
         <div className="min-w-0 flex-1 p-5 sm:p-6">
@@ -441,7 +441,7 @@ function ServiceCard({
                 <h2 className="truncate text-base font-bold text-foreground sm:text-lg">
                   {service.title}
                 </h2>
-                <span className="rounded-full border border-orange-100 bg-orange-50 px-2 py-0.5 text-[11px] font-semibold text-orange-600">
+                <span className="rounded-full border border-brand-100 bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-600">
                   {service.category}
                 </span>
               </div>
@@ -481,7 +481,7 @@ function ServiceCard({
         </div>
 
         {/* Right: summary panel */}
-        <aside className="flex flex-col gap-4 border-t border-dashed border-orange-200 bg-orange-50/20 p-5 sm:p-6 lg:w-72 lg:shrink-0 lg:border-l lg:border-t-0">
+        <aside className="flex flex-col gap-4 border-t border-dashed border-brand-200 bg-brand-50/20 p-5 sm:p-6 lg:w-72 lg:shrink-0 lg:border-l lg:border-t-0">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
               <Hash className="size-3.5" />
@@ -516,10 +516,10 @@ function ServiceCard({
             </div>
           </div>
 
-          <div className="space-y-2 border-t border-dashed border-orange-200 pt-3">
+          <div className="space-y-2 border-t border-dashed border-brand-200 pt-3">
             <div className="flex items-center justify-between text-sm">
               <span className="flex items-center gap-1.5 text-muted-foreground">
-                <DollarSign className="size-3.5 text-orange-500" />
+                <DollarSign className="size-3.5 text-brand-500" />
                 Base price
               </span>
               <span className="text-base font-bold text-primary">
@@ -533,7 +533,7 @@ function ServiceCard({
               type="button"
               variant="outline"
               onClick={onEdit}
-              className="flex-1 gap-2 rounded-xl border-orange-200 bg-card text-orange-700 hover:bg-orange-50 hover:text-orange-800"
+              className="flex-1 gap-2 rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800"
             >
               <Pencil className="size-4" />
               Edit
@@ -567,7 +567,7 @@ function MetaRow({
 }) {
   return (
     <div className={cn("flex items-start gap-2.5", className)}>
-      <span className="mt-0.5 flex size-8 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
+      <span className="mt-0.5 flex size-8 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
         <Icon className="size-4" />
       </span>
       <div className="min-w-0">
@@ -788,10 +788,10 @@ function EditServiceDialog({
               ].map((mode) => (
                 <label
                   key={mode.value}
-                  className="flex cursor-pointer items-center gap-3 rounded-xl border border-orange-100 bg-orange-50/30 px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-orange-50 has-[:checked]:border-orange-300 has-[:checked]:bg-orange-50"
+                  className="flex cursor-pointer items-center gap-3 rounded-xl border border-brand-100 bg-brand-50/30 px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-brand-50 has-[:checked]:border-brand-300 has-[:checked]:bg-brand-50"
                 >
                   <RadioGroupItem value={mode.value} />
-                  <mode.icon className="size-4 text-orange-500" />
+                  <mode.icon className="size-4 text-brand-500" />
                   {mode.value}
                 </label>
               ))}
@@ -805,13 +805,13 @@ function EditServiceDialog({
               name="description"
               defaultValue={service.description}
               required
-              className="min-h-28 rounded-xl border-orange-100 bg-orange-50/30 focus-visible:border-orange-300 focus-visible:ring-orange-200"
+              className="min-h-28 rounded-xl border-brand-100 bg-brand-50/30 focus-visible:border-brand-300 focus-visible:ring-brand-200"
             />
           </div>
 
           <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="edit-image">
-              <ImageIcon className="size-3.5 text-orange-500" />
+              <ImageIcon className="size-3.5 text-brand-500" />
               Service image
             </Label>
             <Input
@@ -820,14 +820,14 @@ function EditServiceDialog({
               type="file"
               accept="image/*"
               onChange={handleImageChange}
-              className="h-auto cursor-pointer rounded-xl border-orange-100 bg-orange-50/30 p-2 text-sm file:mr-3 file:rounded-lg file:bg-orange-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-orange-700 hover:file:bg-orange-200 focus-visible:border-orange-300 focus-visible:ring-orange-200"
+              className="h-auto cursor-pointer rounded-xl border-brand-100 bg-brand-50/30 p-2 text-sm file:mr-3 file:rounded-lg file:bg-brand-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-brand-700 hover:file:bg-brand-200 focus-visible:border-brand-300 focus-visible:ring-brand-200"
             />
             <p className="text-xs text-muted-foreground">
               Choose a new image to replace the current one, or keep the
               existing image.
             </p>
 
-            <div className="mt-2 overflow-hidden rounded-xl border border-orange-100 bg-white p-2">
+            <div className="mt-2 overflow-hidden rounded-xl border border-brand-100 bg-white p-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imagePreview || service.serviceImage}

@@ -50,7 +50,7 @@ export function Footer() {
   if (pathname.startsWith("/dashboard")) return null;
 
   return (
-    <footer className="border-t border-white/10 bg-[#1C1917] text-white/70">
+    <footer className="border-t border-white/10 bg-cool-950 text-white/70">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr]">
           {/* Brand */}
@@ -72,7 +72,7 @@ export function Footer() {
 
             <Link
               href="/services"
-              className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-400 transition-colors hover:text-orange-300"
+              className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-400 transition-colors hover:text-brand-300"
             >
               Book a repair
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -115,7 +115,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="transition-colors hover:text-orange-300"
+                    className="transition-colors hover:text-brand-300"
                   >
                     {link.label}
                   </Link>
@@ -132,7 +132,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="transition-colors hover:text-orange-300"
+                    className="transition-colors hover:text-brand-300"
                   >
                     {link.label}
                   </Link>
@@ -146,20 +146,20 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-white">Get in touch</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 size-4 shrink-0 text-orange-400" />
+                <Mail className="mt-0.5 size-4 shrink-0 text-brand-400" />
                 <a
                   href="mailto:support@haterkache.app"
-                  className="transition-colors hover:text-orange-300"
+                  className="transition-colors hover:text-brand-300"
                 >
                   support@haterkache.app
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-orange-400" />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-brand-400" />
                 <span>Dhaka, Bangladesh</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 size-4 shrink-0 text-orange-400" />
+                <Clock className="mt-0.5 size-4 shrink-0 text-brand-400" />
                 <span>Sat–Thu · 9:00am – 9:00pm</span>
               </li>
             </ul>

@@ -58,16 +58,16 @@ export function DashboardHeader() {
   const roleLabel = roleLabels[user?.role || "customer"] || "Customer";
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-orange-100 bg-background/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-      <SidebarTrigger className="text-stone-500 hover:bg-orange-50 hover:text-orange-600" />
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-brand-100 bg-background/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+      <SidebarTrigger className="text-cool-500 hover:bg-brand-50 hover:text-brand-600" />
 
-      <div className="hidden h-5 w-px bg-orange-100 sm:block" />
+      <div className="hidden h-5 w-px bg-brand-100 sm:block" />
 
       <div className="flex min-w-0 items-center gap-2 text-sm">
         <span className="hidden font-medium text-muted-foreground sm:inline">
           {page.section}
         </span>
-        <ChevronRight className="hidden size-3.5 text-stone-300 sm:inline" />
+        <ChevronRight className="hidden size-3.5 text-cool-300 sm:inline" />
         <span className="truncate font-semibold text-foreground">
           {page.title}
         </span>
@@ -79,14 +79,14 @@ export function DashboardHeader() {
             openOnHover
             delay={100}
             aria-label="Open profile menu"
-            className="flex items-center gap-2 rounded-xl border border-orange-100 bg-white py-1.5 pl-1.5 pr-3 shadow-sm transition-colors outline-none hover:border-orange-200 hover:bg-orange-50/50 focus-visible:ring-2 focus-visible:ring-orange-300"
+            className="flex items-center gap-2 rounded-xl border border-brand-100 bg-white py-1.5 pl-1.5 pr-3 shadow-sm transition-colors outline-none hover:border-brand-200 hover:bg-brand-50/50 focus-visible:ring-2 focus-visible:ring-brand-300"
           >
             <Avatar size="sm">
               <AvatarImage
                 src={user?.image ?? undefined}
                 alt={user?.name || ""}
               />
-              <AvatarFallback className="bg-orange-100 text-orange-700">
+              <AvatarFallback className="bg-brand-100 text-brand-700">
                 {user?.name?.charAt(0).toUpperCase() || (
                   <UserRound className="size-3.5" />
                 )}
@@ -110,7 +110,7 @@ export function DashboardHeader() {
               <p className="mt-0.5 truncate text-xs text-muted-foreground">
                 {user?.email || "Sign in to view your account"}
               </p>
-              <span className="mt-2 inline-block rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-medium text-orange-700">
+              <span className="mt-2 inline-block rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-medium text-brand-700">
                 {roleLabel}
               </span>
             </div>
