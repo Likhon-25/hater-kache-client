@@ -1,25 +1,19 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
-  BadgeCheck,
-  CheckCircle2,
-  Laptop,
+  ArrowUpRight,
   Search,
   ShieldCheck,
-  Smartphone,
-  Star,
-  Wallet,
-  Wind,
   Wrench,
 } from "lucide-react";
 
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 
 export function Hero() {
   const router = useRouter();
@@ -38,42 +32,60 @@ export function Hero() {
     <section className="relative isolate overflow-hidden">
       {/* Soft background decoration */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-24 -top-24 size-[28rem] rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute -bottom-32 -left-24 size-[24rem] rounded-full bg-accent/70 blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,var(--color-border)_1px,transparent_0)] [background-size:24px_24px] opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]" />
+        <div className="absolute -right-24 -top-32 size-[36rem] rounded-full bg-primary/15 blur-3xl" />
+        <div className="absolute -bottom-40 -left-28 size-[26rem] rounded-full bg-amber-200/60 blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,var(--color-border)_1px,transparent_0)] [background-size:24px_24px] opacity-45 [mask-image:radial-gradient(ellipse_at_center,black,transparent_74%)]" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8 lg:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:px-8 lg:pb-24 lg:pt-20">
         {/* Copy */}
         <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/80 px-3 py-1.5 text-xs font-medium text-primary shadow-sm backdrop-blur">
-            <BadgeCheck className="size-4" />
-            Verified technicians · Pay after service
-          </div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-orange-100 bg-card/85 py-1 pl-1 pr-3.5 text-xs font-semibold text-foreground/80 shadow-sm shadow-orange-900/5 backdrop-blur">
+            <span className="flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <ShieldCheck className="size-3.5" />
+            </span>
+            Verified pros · Pay after service
+          </span>
 
-          <h1 className="mt-5 text-balance text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Broken Device? Get It{" "}
-            <span className="text-primary">Fixed</span> by Verified Technicians
+          <h1 className="mt-6 text-balance text-[2.25rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.4rem] xl:text-6xl">
+            Broken things?{" "}
+            <span className="relative inline-block whitespace-nowrap text-primary">
+              Consider it fixed.
+              <svg
+                aria-hidden
+                viewBox="0 0 200 12"
+                preserveAspectRatio="none"
+                fill="none"
+                className="absolute -bottom-1.5 left-0 h-2.5 w-full text-primary/60 sm:-bottom-2.5 sm:h-3.5"
+              >
+                <path
+                  d="M4 8.5C48 4 118 2.5 196 5.8"
+                  stroke="currentColor"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
-            Book trusted local experts for smartphones, laptops, ACs and home
-            appliances — with transparent pricing and payment only after the job
-            is done.
+          <p className="mx-auto mt-5 max-w-lg text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
+            Book verified local technicians for AC, appliances, laptops and
+            phones — and pay only when the job is done.
           </p>
 
           {/* Service search */}
           <form
             onSubmit={handleSearch}
+            role="search"
             className="mx-auto mt-8 w-full max-w-xl lg:mx-0"
           >
-            <div className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-2 shadow-xl shadow-primary/5 sm:flex-row sm:items-center">
-              <div className="flex flex-1 items-center gap-2 px-2">
+            <div className="flex flex-col gap-2 rounded-[1.6rem] border border-orange-100 bg-card p-2 shadow-xl shadow-orange-900/10 transition-[border-color,box-shadow] focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10 sm:flex-row sm:items-center sm:rounded-full">
+              <div className="flex flex-1 items-center gap-2.5 px-3">
                 <Search className="size-5 shrink-0 text-primary" />
                 <Input
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="What needs fixing? e.g. AC servicing"
+                  placeholder="What needs fixing?"
                   aria-label="Search repair services"
                   className="h-11 border-0 bg-transparent px-0 text-base shadow-none focus-visible:border-transparent focus-visible:ring-0 md:text-base dark:bg-transparent"
                 />
@@ -81,46 +93,26 @@ export function Hero() {
               <Button
                 type="submit"
                 size="lg"
-                className="h-11 shrink-0 rounded-xl px-6 text-sm font-semibold"
+                className="h-12 shrink-0 gap-2 rounded-2xl px-7 text-sm font-semibold shadow-md shadow-primary/25 sm:rounded-full"
               >
                 Search
+                <ArrowRight className="size-4" />
               </Button>
             </div>
           </form>
 
-          <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+          <div className="mt-5 flex justify-center lg:justify-start">
             <Link
               href="/services"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-10 gap-2 rounded-xl border-primary/20 bg-card/70 px-4 hover:bg-accent"
-              )}
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-foreground/70 transition-colors hover:text-primary"
             >
-              Browse all services
-              <ArrowRight className="size-4" />
+              Or browse all services
+              <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-            <span className="text-xs text-muted-foreground">
-              Popular: AC · Laptop · TV · Washing Machine
-            </span>
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-foreground/70 lg:justify-start">
-            <span className="flex items-center gap-2">
-              <ShieldCheck className="size-4 text-primary" />
-              Verified pros
-            </span>
-            <span className="flex items-center gap-2">
-              <Wallet className="size-4 text-primary" />
-              Pay after service
-            </span>
-            <span className="flex items-center gap-2">
-              <Star className="size-4 fill-primary text-primary" />
-              4.9 customer rating
-            </span>
           </div>
         </div>
 
-        {/* Illustration */}
+        {/* Photo collage */}
         <HeroVisual />
       </div>
     </section>
@@ -129,131 +121,96 @@ export function Hero() {
 
 function HeroVisual() {
   return (
-    <div
-      aria-hidden
-      className="relative mx-auto w-full max-w-[520px]"
-    >
+    <div className="relative mx-auto w-full max-w-[540px]">
       <div className="relative aspect-square">
-        {/* Backdrop */}
+        {/* Warm backdrop block behind the main photo */}
         <div
           aria-hidden
-          className="absolute inset-[3%] rounded-full border border-dashed border-primary/20"
+          className="absolute right-0 top-[7%] h-[76%] w-[80%] rotate-3 rounded-[2.75rem] bg-gradient-to-br from-primary via-orange-400 to-amber-300 shadow-xl shadow-orange-300/50"
         />
+
+        {/* Dotted ring */}
         <div
           aria-hidden
-          className="absolute inset-[8%] rounded-full bg-gradient-to-br from-accent via-[#FFF0E4] to-card shadow-inner"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-[8%] rounded-full border border-white/70"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-[18%] bottom-[6%] h-6 rounded-full bg-primary/10 blur-xl"
+          className="absolute -left-2 top-0 size-28 rounded-full border-2 border-dashed border-primary/30 sm:-left-3 sm:size-36"
         />
 
-        {/* Phone mockup */}
-        <div className="absolute left-1/2 top-1/2 w-[44%] -translate-x-1/2 -translate-y-1/2 -rotate-6">
-          <div className="rounded-[2.2rem] border-[6px] border-foreground bg-foreground p-1 shadow-2xl shadow-primary/25">
-            <div className="overflow-hidden rounded-[1.7rem] bg-card">
-              <div className="flex justify-center pb-1 pt-2">
-                <span className="h-1.5 w-12 rounded-full bg-foreground/15" />
-              </div>
+        {/* Sparkles */}
+        <Sparkle className="absolute -top-2 right-[3%] size-8 animate-[hero-float_5s_ease-in-out_infinite] text-primary motion-reduce:animate-none sm:size-10" />
+        <Sparkle className="absolute bottom-[4%] right-[1%] size-5 animate-[hero-float_6s_ease-in-out_1s_infinite] text-amber-400 motion-reduce:animate-none" />
 
-              <div className="bg-gradient-to-br from-primary to-[#FB923C] px-4 pb-6 pt-4 text-primary-foreground">
-                <span className="flex size-9 items-center justify-center rounded-xl bg-white/20">
-                  <Wrench className="size-5" />
-                </span>
-                <p className="mt-3 text-sm font-bold">Hater Kache</p>
-                <p className="text-[10px] text-primary-foreground/80">
-                  Repair, simplified.
-                </p>
-              </div>
-
-              <div className="space-y-2.5 p-3">
-                <div className="rounded-xl border border-border bg-background p-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="flex size-8 items-center justify-center rounded-lg bg-accent text-primary">
-                      <Wind className="size-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-[10px] font-semibold text-foreground">
-                        AC Servicing
-                      </p>
-                      <p className="text-[8px] text-muted-foreground">
-                        Home visit · Today
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-foreground">
-                      $49
-                    </span>
-                    <span className="rounded-full bg-accent px-1.5 py-0.5 text-[7px] font-semibold text-primary">
-                      Verified
-                    </span>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="mb-1 flex justify-between text-[8px] text-muted-foreground">
-                    <span>Progress</span>
-                    <span>In progress</span>
-                  </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-accent">
-                    <div className="h-full w-2/3 rounded-full bg-primary" />
-                  </div>
-                </div>
-
-                <div className="rounded-lg bg-primary py-2 text-center text-[9px] font-semibold text-primary-foreground">
-                  Book Service
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* Main photo */}
+        <div className="absolute right-0 top-[4%] aspect-[5/4] w-[85%] overflow-hidden rounded-[2rem] border-[6px] border-white bg-card shadow-2xl shadow-orange-900/25 ring-1 ring-black/5">
+          <Image
+            src="/auth/repair-technician-laundry.jpg"
+            alt="A verified technician repairing a washing machine during a home visit"
+            fill
+            preload
+            unoptimized
+            sizes="(min-width: 1024px) 460px, (min-width: 640px) 520px, 88vw"
+            className="object-cover object-[42%_50%]"
+          />
+          {/* Light warm wash so the photo sits nicely in the palette */}
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-tr from-orange-500/15 via-transparent to-white/10"
+          />
         </div>
 
-        {/* Verified technician card */}
-        <div className="absolute left-0 top-[10%] flex items-center gap-2 rounded-2xl border border-border bg-card/95 px-3 py-2 shadow-lg shadow-primary/10 backdrop-blur sm:-left-2">
-          <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <BadgeCheck className="size-4" />
+        {/* Secondary photo (public-domain U.S. Air Force HVAC photo via Wikimedia Commons) */}
+        <div className="absolute bottom-[1%] left-0 aspect-square w-[43%] -rotate-3 overflow-hidden rounded-[1.8rem] border-[6px] border-white bg-card shadow-2xl shadow-orange-900/20 ring-1 ring-black/5">
+          <Image
+            src="/hero/ac-service.jpg"
+            alt="A technician checking AC pressure with service gauges"
+            fill
+            loading="eager"
+            unoptimized
+            sizes="(min-width: 1024px) 230px, 45vw"
+            className="object-cover object-[62%_42%]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-t from-orange-950/35 via-transparent to-transparent"
+          />
+        </div>
+
+        {/* Rotating trust stamp */}
+        <div className="absolute left-[4%] top-[8%] z-10 flex size-24 animate-[hero-float_7s_ease-in-out_infinite] items-center justify-center rounded-full border border-orange-100 bg-card shadow-xl shadow-orange-900/15 motion-reduce:animate-none sm:left-[6%] sm:top-[9%] sm:size-28">
+          <svg
+            aria-hidden
+            viewBox="0 0 100 100"
+            className="absolute inset-0 size-full animate-[hero-spin_24s_linear_infinite] text-foreground/70 motion-reduce:animate-none"
+          >
+            <defs>
+              <path
+                id="hero-stamp-path"
+                d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+              />
+            </defs>
+            <text fontSize="7.2" fontWeight="700" letterSpacing="1.35" fill="currentColor">
+              <textPath href="#hero-stamp-path" startOffset="0">
+                VERIFIED PROS • PAY AFTER SERVICE •
+              </textPath>
+            </text>
+          </svg>
+          <span className="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md shadow-primary/30 sm:size-12">
+            <Wrench className="size-5" />
           </span>
-          <div className="leading-tight">
-            <p className="text-[10px] font-semibold text-foreground">
-              Verified Technician
-            </p>
-            <p className="text-[8px] text-muted-foreground">
-              ID &amp; skills checked
-            </p>
-          </div>
-        </div>
-
-        {/* Completed job card */}
-        <div className="absolute bottom-[8%] right-0 flex items-center gap-2 rounded-2xl border border-border bg-card/95 px-3 py-2 shadow-lg shadow-primary/10 backdrop-blur sm:-right-2">
-          <span className="flex size-8 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
-            <CheckCircle2 className="size-4" />
-          </span>
-          <div className="leading-tight">
-            <p className="text-[10px] font-semibold text-foreground">
-              Job completed
-            </p>
-            <p className="text-[8px] text-muted-foreground">
-              Paid after service
-            </p>
-          </div>
-        </div>
-
-        {/* Floating category chips */}
-        <div className="absolute right-[5%] top-[7%] flex size-12 items-center justify-center rounded-2xl border border-border bg-card shadow-lg shadow-primary/10">
-          <Wind className="size-5 text-primary" />
-        </div>
-        <div className="absolute bottom-[10%] left-[4%] flex size-12 items-center justify-center rounded-2xl border border-border bg-card shadow-lg shadow-primary/10">
-          <Smartphone className="size-5 text-primary" />
-        </div>
-        <div className="absolute right-[1%] top-[47%] flex size-10 items-center justify-center rounded-xl border border-border bg-card shadow-lg shadow-primary/10">
-          <Laptop className="size-4 text-primary" />
         </div>
       </div>
     </div>
+  );
+}
+
+function Sparkle({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+    >
+      <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" />
+    </svg>
   );
 }
