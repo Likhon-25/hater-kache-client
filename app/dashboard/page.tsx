@@ -27,6 +27,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useSession } from "@/lib/auth-client";
 import { updateProfile } from "@/lib/actions/profile";
 import { cn } from "@/lib/utils";
+import { MAX_UPLOAD_LABEL, uploadImage } from "@/lib/upload-image";
 
 type ProfileUser = {
   name?: string | null;
@@ -145,21 +146,8 @@ export default function ProfilePage() {
       let finalImageUrl = imageUrl;
 
       if (imageFile) {
-        const formData = new FormData();
-        formData.append("image", imageFile);
-
-        const uploadRes = await fetch("/api/upload", {
-          method: "POST",
-          body: formData,
-        });
-
-        const uploadData = await uploadRes.json().catch(() => null);
-
-        if (!uploadRes.ok || !uploadData || uploadData.error) {
-          throw new Error(uploadData?.error || "Image upload failed.");
-        }
-
-        finalImageUrl = uploadData.url;
+        const uploaded = await uploadImage(imageFile);
+        finalImageUrl = uploaded.url;
       }
 
       await updateProfile({
@@ -276,7 +264,7 @@ export default function ProfilePage() {
           <p className="mt-3 text-xs text-muted-foreground">
             {imagePreview
               ? "New photo selected. Click Save Changes to upload and update your profile."
-              : "Supported formats: JPG, PNG, WebP (max 5MB)."}
+              : `Supported formats: JPG, PNG, WebP (max ${MAX_UPLOAD_LABEL}; larger photos are compressed automatically).`}
           </p>
         </div>
 

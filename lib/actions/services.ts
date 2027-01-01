@@ -1,4 +1,5 @@
 import { apiRequest } from "@/lib/api";
+import { uploadImage } from "@/lib/upload-image";
 
 const BASE_URL =
   (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000").replace(
@@ -170,25 +171,5 @@ export function deleteService(id: string) {
 }
 
 export async function uploadServiceImage(image: File) {
-  const formData = new FormData();
-  formData.append("image", image);
-
-  let res: Response;
-
-  try {
-    res = await fetch("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
-  } catch {
-    throw new Error("Could not upload the image. Please try again.");
-  }
-
-  const data = await res.json().catch(() => null);
-
-  if (!res.ok) {
-    throw new Error(data?.error || "Image upload failed.");
-  }
-
-  return data as { url: string; displayUrl: string };
+  return uploadImage(image);
 }

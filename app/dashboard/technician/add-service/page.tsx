@@ -37,6 +37,7 @@ import { DashboardPageHeader } from "@/components/dashboard/dashboard-ui";
 import { useSession } from "@/lib/auth-client";
 import { getCategories } from "@/lib/actions/categories";
 import { createService, type ServicePayload } from "@/lib/actions/services";
+import { MAX_UPLOAD_LABEL, uploadImage } from "@/lib/upload-image";
 
 type SavedService = ServicePayload & {
   _id?: string;
@@ -105,19 +106,8 @@ export default function AddServicePage() {
 
     try {
       // Upload the image through our server route so the ImgBB key stays private.
-      const uploadFormData = new FormData();
-      uploadFormData.append("image", imageFile);
-
-      const uploadResponse = await fetch("/api/upload", {
-        method: "POST",
-        body: uploadFormData,
-      });
-
-      const uploadResult = await uploadResponse.json();
-
-      if (!uploadResponse.ok) {
-        throw new Error(uploadResult.error || "Image upload failed.");
-      }
+      // Large photos are compressed in the browser to stay under the upload limit.
+      const uploaded = await uploadImage(imageFile);
 
       const service: ServicePayload = {
         title: String(formData.get("title") || ""),
@@ -127,7 +117,7 @@ export default function AddServicePage() {
         estimatedDuration: String(formData.get("estimatedDuration") || ""),
         serviceMode: String(formData.get("serviceMode") || ""),
         serviceArea: String(formData.get("serviceArea") || ""),
-        serviceImage: uploadResult.url,
+        serviceImage: uploaded.url,
         technicianName: user?.name || "",
         technicianEmail: user?.email || "",
         approvalStatus: "pending",
@@ -352,7 +342,8 @@ export default function AddServicePage() {
                   className="h-auto cursor-pointer rounded-xl border-brand-100 bg-brand-50/30 p-2 text-sm file:mr-3 file:rounded-lg file:bg-brand-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-brand-700 hover:file:bg-brand-200 focus-visible:border-brand-300 focus-visible:ring-brand-200"
                 />
                 <p className="text-xs text-muted-foreground">
-                  The image is uploaded to ImgBB. Maximum size: 5 MB.
+                  The image is uploaded to ImgBB. Maximum size: {MAX_UPLOAD_LABEL}.
+                  Larger photos are compressed automatically.
                 </p>
 
                 {imagePreview ? (
