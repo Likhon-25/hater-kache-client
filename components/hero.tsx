@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Anek_Bangla } from "next/font/google";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,13 +13,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-
-// Bengali display font scoped to the hero only, so the rest of the site keeps
-// its existing Inter typography.
-const anekBangla = Anek_Bangla({
-  subsets: ["bengali", "latin"],
-  display: "swap",
-});
+import { anekBangla } from "@/lib/fonts";
 
 // Quick links to the default service categories. Labels are Bengali, while
 // the query value matches the category names stored in the database.

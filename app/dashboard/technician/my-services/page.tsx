@@ -45,6 +45,13 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-ui";
 import { ServiceImage } from "@/components/services/service-image";
+import {
+  APPROVAL_STATUS_LABELS,
+  SERVICE_MODES,
+  categoryLabel,
+  serviceModeLabel,
+  translateMessage,
+} from "@/lib/i18n";
 import { useSession } from "@/lib/auth-client";
 import { getCategories } from "@/lib/actions/categories";
 import {
@@ -65,15 +72,15 @@ const approvalStyles: Record<
   { label: string; className: string }
 > = {
   pending: {
-    label: "Pending",
+    label: APPROVAL_STATUS_LABELS.pending,
     className: "border-amber-200 bg-amber-50 text-amber-700",
   },
   approved: {
-    label: "Approved",
+    label: APPROVAL_STATUS_LABELS.approved,
     className: "border-emerald-200 bg-emerald-50 text-emerald-700",
   },
   rejected: {
-    label: "Rejected",
+    label: APPROVAL_STATUS_LABELS.rejected,
     className: "border-rose-200 bg-rose-50 text-rose-700",
   },
 };
@@ -113,9 +120,10 @@ export default function MyServicesPage() {
       } catch (error) {
         if (!cancelled) {
           toast.error(
-            error instanceof Error
-              ? error.message
-              : "Could not load your services."
+            translateMessage(
+              error instanceof Error ? error.message : undefined,
+              "আপনার সার্ভিসগুলো লোড করা যায়নি।"
+            )
           );
         }
       } finally {
@@ -147,8 +155,8 @@ export default function MyServicesPage() {
       await updateService(service._id, { isAvailable: nextValue });
       toast.success(
         nextValue
-          ? "Service is now available."
-          : "Service is now unavailable and hidden from customers."
+          ? "সার্ভিসটি এখন উপলব্ধ।"
+          : "সার্ভিসটি এখন অনুপলব্ধ এবং গ্রাহকদের থেকে লুকানো।"
       );
     } catch (error) {
       // Put the switch back if saving failed.
@@ -160,9 +168,10 @@ export default function MyServicesPage() {
         )
       );
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Could not update availability."
+        translateMessage(
+          error instanceof Error ? error.message : undefined,
+          "উপলব্ধতা হালনাগাদ করা যায়নি।"
+        )
       );
     } finally {
       setTogglingId(null);
@@ -179,11 +188,14 @@ export default function MyServicesPage() {
       setServices((current) =>
         current.filter((service) => service._id !== deleteTarget._id)
       );
-      toast.success("Service deleted successfully.");
+      toast.success("সার্ভিসটি সফলভাবে মুছে ফেলা হয়েছে।");
       setDeleteTarget(null);
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Could not delete the service."
+        translateMessage(
+          error instanceof Error ? error.message : undefined,
+          "সার্ভিসটি মোছা যায়নি।"
+        )
       );
     } finally {
       setIsDeleting(false);
@@ -199,19 +211,19 @@ export default function MyServicesPage() {
 
   const stats = [
     {
-      label: "Total services",
+      label: "মোট সার্ভিস",
       value: services.length,
       icon: ListChecks,
       iconClass: "bg-brand-50 text-brand-600",
     },
     {
-      label: "Pending approval",
+      label: "অনুমোদনের অপেক্ষায়",
       value: pendingCount,
       icon: Clock,
       iconClass: "bg-amber-50 text-amber-600",
     },
     {
-      label: "Available now",
+      label: "এখন উপলব্ধ",
       value: availableCount,
       icon: ShieldCheck,
       iconClass: "bg-emerald-50 text-emerald-600",
@@ -221,9 +233,9 @@ export default function MyServicesPage() {
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Technician · My Services"
-        title="My Services"
-        description="Review the services you offer, edit their details, and control whether customers can book them."
+        eyebrow="টেকনিশিয়ান · আমার সার্ভিসসমূহ"
+        title="আমার সার্ভিসসমূহ"
+        description="আপনি যে সার্ভিসগুলো দিচ্ছেন তা দেখুন, বিবরণ সম্পাদনা করুন এবং গ্রাহকরা সেগুলো বুক করতে পারবে কি না তা নিয়ন্ত্রণ করুন।"
         icon={Wrench}
       />
 
@@ -257,10 +269,10 @@ export default function MyServicesPage() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-lg font-bold tracking-tight text-foreground">
-            Service listings
+            সার্ভিসের তালিকা
           </h2>
           <p className="mt-0.5 text-sm text-muted-foreground">
-            Saving an edit sends the service back to pending approval.
+            সম্পাদনা সংরক্ষণ করলে সার্ভিসটি আবার অনুমোদনের অপেক্ষায় চলে যাবে।
           </p>
         </div>
 
@@ -272,7 +284,7 @@ export default function MyServicesPage() {
           )}
         >
           <PlusCircle className="size-4" />
-          Add service
+          সার্ভিস যোগ করুন
         </Link>
       </div>
 
@@ -281,7 +293,7 @@ export default function MyServicesPage() {
           <div className="rounded-2xl border border-brand-100 bg-card py-12 text-center shadow-sm">
             <Loader2 className="mx-auto size-5 animate-spin text-brand-500" />
             <p className="mt-2 text-xs text-muted-foreground">
-              Loading your services...
+              আপনার সার্ভিসগুলো লোড হচ্ছে...
             </p>
           </div>
         ) : services.length === 0 ? (
@@ -291,13 +303,13 @@ export default function MyServicesPage() {
             </span>
             <p className="mt-3 text-sm font-semibold text-foreground">
               {technicianEmail
-                ? "No services added yet"
-                : "Sign in to see your services"}
+                ? "এখনো কোনো সার্ভিস যোগ করা হয়নি"
+                : "আপনার সার্ভিস দেখতে সাইন ইন করুন"}
             </p>
             <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
               {technicianEmail
-                ? "Add your first service and it will appear here after you submit it."
-                : "Sign in as a technician to manage the services you offer."}
+                ? "আপনার প্রথম সার্ভিস যোগ করুন, জমা দিলে সেটি এখানে দেখা যাবে।"
+                : "আপনি যে সার্ভিসগুলো দেন তা পরিচালনা করতে টেকনিশিয়ান হিসেবে সাইন ইন করুন।"}
             </p>
             {technicianEmail ? (
               <Link
@@ -308,7 +320,7 @@ export default function MyServicesPage() {
                 )}
               >
                 <PlusCircle className="size-3.5" />
-                Add your first service
+                আপনার প্রথম সার্ভিস যোগ করুন
               </Link>
             ) : null}
           </div>
@@ -329,9 +341,8 @@ export default function MyServicesPage() {
       </div>
 
       <p className="mt-4 text-xs text-muted-foreground">
-        Showing {services.length}{" "}
-        {services.length === 1 ? "service" : "services"} · Unavailable services
-        are hidden from customers.
+        {services.length}টি সার্ভিস দেখানো হচ্ছে · অনুপলব্ধ সার্ভিস গ্রাহকদের
+        থেকে লুকানো থাকে।
       </p>
 
       {editingService ? (
@@ -358,10 +369,10 @@ export default function MyServicesPage() {
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete this service?</DialogTitle>
+            <DialogTitle>এই সার্ভিসটি মুছে ফেলবেন?</DialogTitle>
             <DialogDescription>
               {deleteTarget
-                ? `"${deleteTarget.title}" will be permanently removed. This action cannot be undone.`
+                ? `"${deleteTarget.title}" স্থায়ীভাবে মুছে ফেলা হবে। এই কাজটি আর ফিরিয়ে আনা যাবে না।`
                 : ""}
             </DialogDescription>
           </DialogHeader>
@@ -373,7 +384,7 @@ export default function MyServicesPage() {
               onClick={() => setDeleteTarget(null)}
               disabled={isDeleting}
             >
-              Cancel
+              বাতিল
             </Button>
             <Button
               type="button"
@@ -386,7 +397,7 @@ export default function MyServicesPage() {
               ) : (
                 <Trash2 className="size-4" />
               )}
-              {isDeleting ? "Deleting..." : "Delete service"}
+              {isDeleting ? "মুছে ফেলা হচ্ছে..." : "সার্ভিস মুছে ফেলুন"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -442,14 +453,14 @@ function ServiceCard({
                   {service.title}
                 </h2>
                 <span className="rounded-full border border-brand-100 bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-600">
-                  {service.category}
+                  {categoryLabel(service.category)}
                 </span>
               </div>
               <p className="mt-1 truncate text-sm font-medium text-foreground">
-                {service.serviceMode}
+                {serviceModeLabel(service.serviceMode)}
               </p>
               <p className="mt-1 truncate text-xs text-muted-foreground">
-                {service.serviceArea || "Area not specified"}
+                {service.serviceArea || "এলাকা উল্লেখ করা হয়নি"}
               </p>
             </div>
           </div>
@@ -457,17 +468,17 @@ function ServiceCard({
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <MetaRow
               icon={Clock}
-              label="Estimated duration"
+              label="আনুমানিক সময়"
               value={service.estimatedDuration || "—"}
             />
             <MetaRow
               icon={modeIcon}
-              label="Service mode"
-              value={service.serviceMode}
+              label="সার্ভিসের ধরন"
+              value={serviceModeLabel(service.serviceMode)}
             />
             <MetaRow
               icon={MapPin}
-              label="Service area"
+              label="সার্ভিস এলাকা"
               value={service.serviceArea || "—"}
               className="sm:col-span-2"
             />
@@ -494,14 +505,14 @@ function ServiceCard({
 
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-muted-foreground">
-              Availability
+              উপলব্ধতা
             </span>
             <div className="flex items-center gap-2">
               <Switch
                 checked={service.isAvailable}
                 disabled={isToggling}
                 onCheckedChange={onToggle}
-                aria-label={`Toggle availability for ${service.title}`}
+                aria-label={`${service.title}-এর উপলব্ধতা পরিবর্তন করুন`}
               />
               <span
                 className={cn(
@@ -511,7 +522,7 @@ function ServiceCard({
                     : "text-muted-foreground"
                 )}
               >
-                {service.isAvailable ? "Available" : "Hidden"}
+                {service.isAvailable ? "উপলব্ধ" : "লুকানো"}
               </span>
             </div>
           </div>
@@ -520,7 +531,7 @@ function ServiceCard({
             <div className="flex items-center justify-between text-sm">
               <span className="flex items-center gap-1.5 text-muted-foreground">
                 <DollarSign className="size-3.5 text-brand-500" />
-                Base price
+                বেস মূল্য
               </span>
               <span className="text-base font-bold text-primary">
                 {formatMoney(service.basePrice)}
@@ -536,7 +547,7 @@ function ServiceCard({
               className="flex-1 gap-2 rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800"
             >
               <Pencil className="size-4" />
-              Edit
+              সম্পাদনা করুন
             </Button>
             <Button
               type="button"
@@ -545,7 +556,7 @@ function ServiceCard({
               className="flex-1 gap-2 rounded-xl border-rose-200 bg-card text-rose-700 hover:bg-rose-50 hover:text-rose-800"
             >
               <Trash2 className="size-4" />
-              Delete
+              মুছুন
             </Button>
           </div>
         </aside>
@@ -648,7 +659,7 @@ function EditServiceDialog({
     const basePrice = Number(formData.get("basePrice"));
 
     if (!basePrice || basePrice <= 0) {
-      toast.error("Base price must be a positive number.");
+      toast.error("বেস মূল্য অবশ্যই একটি ধনাত্মক সংখ্যা হতে হবে।");
       return;
     }
 
@@ -679,12 +690,15 @@ function EditServiceDialog({
       await updateService(service._id, payload);
       onSaved({ ...service, ...payload });
       toast.success(
-        "Service updated. It is waiting for admin approval again."
+        "সার্ভিস হালনাগাদ করা হয়েছে। এটি আবার অ্যাডমিন অনুমোদনের অপেক্ষায় আছে।"
       );
       onClose();
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Could not update the service."
+        translateMessage(
+          error instanceof Error ? error.message : undefined,
+          "সার্ভিসটি হালনাগাদ করা যায়নি।"
+        )
       );
     } finally {
       setIsSaving(false);
@@ -700,9 +714,9 @@ function EditServiceDialog({
     >
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Edit service</DialogTitle>
+          <DialogTitle>সার্ভিস সম্পাদনা করুন</DialogTitle>
           <DialogDescription>
-            Saving changes will send this service back to pending approval.
+            পরিবর্তন সংরক্ষণ করলে এই সার্ভিসটি আবার অনুমোদনের অপেক্ষায় চলে যাবে।
           </DialogDescription>
         </DialogHeader>
 
@@ -712,7 +726,7 @@ function EditServiceDialog({
           className="grid gap-4 sm:grid-cols-2"
         >
           <div className="space-y-2 sm:col-span-2">
-            <Label htmlFor="edit-title">Title</Label>
+            <Label htmlFor="edit-title">শিরোনাম</Label>
             <Input
               id="edit-title"
               name="title"
@@ -723,7 +737,7 @@ function EditServiceDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="edit-category">Category</Label>
+            <Label htmlFor="edit-category">ক্যাটাগরি</Label>
             <Select
               id="edit-category"
               name="category"
@@ -732,14 +746,14 @@ function EditServiceDialog({
             >
               {categoryOptions.map((category) => (
                 <option key={category} value={category}>
-                  {category}
+                  {categoryLabel(category)}
                 </option>
               ))}
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="edit-price">Base price (USD)</Label>
+            <Label htmlFor="edit-price">বেস মূল্য (USD)</Label>
             <Input
               id="edit-price"
               name="basePrice"
@@ -753,7 +767,7 @@ function EditServiceDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="edit-duration">Estimated duration</Label>
+            <Label htmlFor="edit-duration">আনুমানিক সময়</Label>
             <Input
               id="edit-duration"
               name="estimatedDuration"
@@ -764,7 +778,7 @@ function EditServiceDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="edit-area">Service area</Label>
+            <Label htmlFor="edit-area">সার্ভিস এলাকা</Label>
             <Input
               id="edit-area"
               name="serviceArea"
@@ -775,31 +789,31 @@ function EditServiceDialog({
           </div>
 
           <div className="space-y-3 sm:col-span-2">
-            <Label>Service mode</Label>
+            <Label>সার্ভিসের ধরন</Label>
             <RadioGroup
               name="serviceMode"
               defaultValue={service.serviceMode}
               required
               className="grid gap-2 sm:grid-cols-2"
             >
-              {[
-                { value: "Home Visit", icon: Home },
-                { value: "Shop Drop-off", icon: Store },
-              ].map((mode) => (
-                <label
-                  key={mode.value}
-                  className="flex cursor-pointer items-center gap-3 rounded-xl border border-brand-100 bg-brand-50/30 px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-brand-50 has-[:checked]:border-brand-300 has-[:checked]:bg-brand-50"
-                >
-                  <RadioGroupItem value={mode.value} />
-                  <mode.icon className="size-4 text-brand-500" />
-                  {mode.value}
-                </label>
-              ))}
+              {SERVICE_MODES.map((mode) => {
+                const ModeIcon = mode.value === "Shop Drop-off" ? Store : Home;
+                return (
+                  <label
+                    key={mode.value}
+                    className="flex cursor-pointer items-center gap-3 rounded-xl border border-brand-100 bg-brand-50/30 px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-brand-50 has-[:checked]:border-brand-300 has-[:checked]:bg-brand-50"
+                  >
+                    <RadioGroupItem value={mode.value} />
+                    <ModeIcon className="size-4 text-brand-500" />
+                    {mode.label}
+                  </label>
+                );
+              })}
             </RadioGroup>
           </div>
 
           <div className="space-y-2 sm:col-span-2">
-            <Label htmlFor="edit-description">Description</Label>
+            <Label htmlFor="edit-description">বিবরণ</Label>
             <Textarea
               id="edit-description"
               name="description"
@@ -812,26 +826,39 @@ function EditServiceDialog({
           <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="edit-image">
               <ImageIcon className="size-3.5 text-brand-500" />
-              Service image
+              সার্ভিসের ছবি
             </Label>
-            <Input
-              id="edit-image"
-              name="image"
-              type="file"
-              accept="image/*"
-              onChange={handleImageChange}
-              className="h-auto cursor-pointer rounded-xl border-brand-100 bg-brand-50/30 p-2 text-sm file:mr-3 file:rounded-lg file:bg-brand-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-brand-700 hover:file:bg-brand-200 focus-visible:border-brand-300 focus-visible:ring-brand-200"
-            />
+            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-100 bg-brand-50/30 p-2">
+              <label
+                htmlFor="edit-image"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand-100 px-3 py-1.5 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-200 focus-within:ring-2 focus-within:ring-brand-300"
+              >
+                <ImageIcon className="size-3.5" />
+                নতুন ছবি বেছে নিন
+                <input
+                  id="edit-image"
+                  name="image"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageChange}
+                  className="sr-only"
+                />
+              </label>
+              <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+                {imageFile
+                  ? imageFile.name
+                  : "নতুন ছবি নির্বাচন করা হয়নি"}
+              </span>
+            </div>
             <p className="text-xs text-muted-foreground">
-              Choose a new image to replace the current one, or keep the
-              existing image.
+              বর্তমান ছবির জায়গায় নতুন ছবি বেছে নিন, অথবা আগের ছবিটিই রেখে দিন।
             </p>
 
             <div className="mt-2 overflow-hidden rounded-xl border border-brand-100 bg-white p-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imagePreview || service.serviceImage}
-                alt={`${service.title} preview`}
+                alt={`${service.title}-এর প্রিভিউ`}
                 className="h-40 w-full rounded-lg object-cover"
               />
             </div>
@@ -844,7 +871,7 @@ function EditServiceDialog({
               onClick={onClose}
               disabled={isSaving}
             >
-              Cancel
+              বাতিল
             </Button>
             <Button type="submit" disabled={isSaving}>
               {isSaving ? (
@@ -852,7 +879,7 @@ function EditServiceDialog({
               ) : (
                 <Upload className="size-4" />
               )}
-              {isSaving ? "Saving..." : "Save changes"}
+              {isSaving ? "সংরক্ষণ করা হচ্ছে..." : "পরিবর্তন সংরক্ষণ করুন"}
             </Button>
           </DialogFooter>
         </form>

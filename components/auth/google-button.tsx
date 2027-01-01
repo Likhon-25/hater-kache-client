@@ -5,13 +5,14 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
+import { translateMessage } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 
 // Google sign-in / sign-up button. Better Auth redirects the browser to
 // Google, and back to callbackURL afterwards. New Google accounts are
 // created automatically with the customer role.
 export function GoogleButton({
-  label = "Continue with Google",
+  label = "Google দিয়ে চালিয়ে যান",
 }: {
   label?: string;
 }) {
@@ -26,7 +27,9 @@ export function GoogleButton({
     });
 
     if (error) {
-      toast.error(error.message || "Could not continue with Google.");
+      toast.error(
+        translateMessage(error.message, "Google দিয়ে চালিয়ে যাওয়া যায়নি।")
+      );
       setIsLoading(false);
     }
   }
@@ -62,7 +65,7 @@ export function GoogleButton({
           />
         </svg>
       )}
-      {isLoading ? "Redirecting to Google..." : label}
+      {isLoading ? "Google-এ রিডাইরেক্ট করা হচ্ছে..." : label}
     </Button>
   );
 }

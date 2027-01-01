@@ -64,7 +64,7 @@ function DialogContent({
             className="absolute top-3 right-3 inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <X className="size-4" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">বন্ধ করুন</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>

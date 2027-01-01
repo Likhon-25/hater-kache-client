@@ -22,6 +22,7 @@ import {
 import { toast } from "sonner";
 
 import { authClient, useSession } from "@/lib/auth-client";
+import { translateMessage } from "@/lib/i18n";
 import { GoogleButton } from "@/components/auth/google-button";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -60,14 +61,14 @@ const roleOptions: {
 }[] = [
   {
     value: "customer",
-    title: "Customer",
-    description: "I need a repair",
+    title: "গ্রাহক",
+    description: "আমার মেরামত প্রয়োজন",
     icon: UserRound,
   },
   {
     value: "technician",
-    title: "Technician",
-    description: "I offer repair services",
+    title: "টেকনিশিয়ান",
+    description: "আমি মেরামত সেবা দিই",
     icon: Wrench,
   },
 ];
@@ -76,13 +77,13 @@ function validateSignUp(values: SignUpValues): SignUpErrors {
   const errors: SignUpErrors = {};
 
   if (!values.name.trim()) {
-    errors.name = "Please enter your full name.";
+    errors.name = "অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।";
   }
 
   if (!values.email.trim()) {
-    errors.email = "Please enter your email address.";
+    errors.email = "অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।";
   } else if (!emailPattern.test(values.email.trim())) {
-    errors.email = "Enter a valid email address.";
+    errors.email = "সঠিক ইমেইল ঠিকানা লিখুন।";
   }
 
   const passwordIsValid =
@@ -91,9 +92,9 @@ function validateSignUp(values: SignUpValues): SignUpErrors {
     /[a-z]/.test(values.password);
 
   if (!values.password) {
-    errors.password = "Please enter a password.";
+    errors.password = "অনুগ্রহ করে একটি পাসওয়ার্ড লিখুন।";
   } else if (!passwordIsValid) {
-    errors.password = "Your password does not meet all the requirements below.";
+    errors.password = "আপনার পাসওয়ার্ড নিচের সব শর্ত পূরণ করছে না।";
   }
 
   return errors;
@@ -161,8 +162,13 @@ export function SignUpForm({
           password: values.password,
           role: values.role,
         });
-      } catch {
-        toast.error("Something went wrong. Please try again.");
+      } catch (error) {
+        toast.error(
+          translateMessage(
+            error instanceof Error ? error.message : undefined,
+            "কিছু একটা সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+          )
+        );
       } finally {
         setIsSubmitting(false);
       }
@@ -179,7 +185,10 @@ export function SignUpForm({
 
       if (error) {
         toast.error(
-          error.message || "Could not create your account. Please try again."
+          translateMessage(
+            error.message,
+            "আপনার অ্যাকাউন্ট তৈরি করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+          )
         );
         setIsSubmitting(false);
         return;
@@ -188,14 +197,19 @@ export function SignUpForm({
       console.log("Sign Up Response:", data);
       console.log("Response Token:", data?.token);
 
-      toast.success("Account created! Welcome to Hater Kache.");
+      toast.success("অ্যাকাউন্ট তৈরি হয়েছে! হাতের কাছে-এ স্বাগতম।");
 
       // Redirect to home until dashboard pages are created.
       window.setTimeout(() => {
         router.push("/");
       }, 700);
-    } catch {
-      toast.error("Something went wrong. Please try again.");
+    } catch (error) {
+      toast.error(
+        translateMessage(
+          error instanceof Error ? error.message : undefined,
+          "কিছু একটা সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+        )
+      );
       setIsSubmitting(false);
     }
   }
@@ -205,23 +219,23 @@ export function SignUpForm({
       <CardHeader className="gap-2 px-6 pb-5 pt-7 sm:px-8 sm:pt-8">
         <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-primary">
           <Sparkles className="size-3.5" />
-          Get started
+          শুরু করুন
         </span>
         <CardTitle className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Create your account
+          আপনার অ্যাকাউন্ট তৈরি করুন
         </CardTitle>
         <CardDescription className="text-sm leading-relaxed">
-          Join as a customer or technician — it only takes a minute.
+          গ্রাহক বা টেকনিশিয়ান হিসেবে যোগ দিন — মাত্র এক মিনিট লাগে।
         </CardDescription>
       </CardHeader>
 
       <CardContent className="px-6 pb-6 sm:px-8 sm:pb-8">
-        <GoogleButton label="Sign up with Google" />
+        <GoogleButton label="Google দিয়ে সাইন আপ করুন" />
 
         <div className="my-5 flex items-center gap-3" aria-hidden="true">
           <span className="h-px flex-1 bg-border" />
           <span className="text-xs font-medium text-muted-foreground">
-            or continue with email
+            অথবা ইমেইল দিয়ে চালিয়ে যান
           </span>
           <span className="h-px flex-1 bg-border" />
         </div>
@@ -229,13 +243,13 @@ export function SignUpForm({
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div className="space-y-1.5">
             <Label htmlFor="name" className="text-sm font-medium">
-              Full name
+              পূর্ণ নাম
             </Label>
             <Input
               id="name"
               name="name"
               autoComplete="name"
-              placeholder="e.g. Rafi Ahmed"
+              placeholder="যেমন: রাফি আহমেদ"
               value={values.name}
               onChange={(event) => updateField("name", event.target.value)}
               aria-invalid={Boolean(errors.name)}
@@ -252,7 +266,7 @@ export function SignUpForm({
 
           <div className="space-y-1.5">
             <Label htmlFor="email" className="text-sm font-medium">
-              Email address
+              ইমেইল ঠিকানা
             </Label>
             <Input
               id="email"
@@ -276,7 +290,7 @@ export function SignUpForm({
 
           <div className="space-y-1.5">
             <Label htmlFor="password" className="text-sm font-medium">
-              Password
+              পাসওয়ার্ড
             </Label>
             <div className="relative">
               <Input
@@ -284,7 +298,7 @@ export function SignUpForm({
                 name="password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="new-password"
-                placeholder="Create a password"
+                placeholder="একটি পাসওয়ার্ড তৈরি করুন"
                 value={values.password}
                 onChange={(event) => updateField("password", event.target.value)}
                 aria-invalid={Boolean(errors.password)}
@@ -296,7 +310,7 @@ export function SignUpForm({
                 type="button"
                 onClick={() => setShowPassword((current) => !current)}
                 className="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান"}
               >
                 {showPassword ? (
                   <EyeOff className="size-4" />
@@ -310,17 +324,17 @@ export function SignUpForm({
               <PasswordRule
                 met={passwordChecks.length}
                 active={values.password.length > 0}
-                label="At least 6 characters"
+                label="কমপক্ষে ৬ অক্ষর"
               />
               <PasswordRule
                 met={passwordChecks.uppercase}
                 active={values.password.length > 0}
-                label="One uppercase letter"
+                label="অন্তত একটি বড় হাতের ইংরেজি অক্ষর"
               />
               <PasswordRule
                 met={passwordChecks.lowercase}
                 active={values.password.length > 0}
-                label="One lowercase letter"
+                label="অন্তত একটি ছোট হাতের ইংরেজি অক্ষর"
               />
             </ul>
 
@@ -332,7 +346,7 @@ export function SignUpForm({
           </div>
 
           <div className="space-y-2">
-            <Label>I want to join as</Label>
+            <Label>আমি কী হিসেবে যোগ দিতে চাই</Label>
             <RadioGroup
               value={values.role}
               onValueChange={(value) => updateRole(value as Role)}
@@ -384,10 +398,10 @@ export function SignUpForm({
             {isSubmitting ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
-                Creating account...
+                অ্যাকাউন্ট তৈরি হচ্ছে...
               </>
             ) : (
-              "Create account"
+              "অ্যাকাউন্ট তৈরি করুন"
             )}
           </Button>
         </form>
@@ -395,12 +409,12 @@ export function SignUpForm({
 
       <CardFooter className="justify-center border-t border-border bg-muted/40 px-6 py-4 sm:px-8">
         <p className="text-sm text-muted-foreground">
-          Already have an account?{" "}
+          আগে থেকেই অ্যাকাউন্ট আছে?{" "}
           <Link
             href="/sign-in"
             className="font-semibold text-primary hover:underline"
           >
-            Sign in
+            সাইন ইন করুন
           </Link>
         </p>
       </CardFooter>

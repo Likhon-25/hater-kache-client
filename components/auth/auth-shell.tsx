@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ShieldCheck, Star, Wrench } from "lucide-react";
 
+import { BRAND_NAME } from "@/lib/i18n";
+
 const trustPoints = [
-  "Verified technicians",
-  "Transparent, upfront pricing",
-  "Pay after completion",
+  "যাচাইকৃত টেকনিশিয়ান",
+  "স্বচ্ছ, আগেই জানানো মূল্য",
+  "কাজ শেষে পেমেন্ট",
 ];
 
 export function AuthShell({ children }: { children: ReactNode }) {
@@ -23,7 +25,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
         <aside className="relative hidden overflow-hidden rounded-[2rem] bg-cool-950 p-10 text-white ring-1 ring-inset ring-white/10 lg:flex lg:flex-col">
           <Image
             src="/auth/repair-technician-laundry.jpg"
-            alt="Professional technician repairing a home appliance"
+            alt="পেশাদার টেকনিশিয়ান একটি ঘরের যন্ত্রপাতি মেরামত করছেন"
             fill
             preload
             unoptimized
@@ -51,22 +53,22 @@ export function AuthShell({ children }: { children: ReactNode }) {
               <Wrench className="size-5" />
             </span>
             <span className="text-xl font-bold tracking-tight drop-shadow">
-              Hater Kache
+              {BRAND_NAME}
             </span>
           </Link>
 
           <div className="relative mt-14">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3 py-1 text-xs font-medium text-white/90 shadow-sm backdrop-blur">
               <ShieldCheck className="size-3.5 text-brand-300" />
-              Trusted repair marketplace
+              বিশ্বস্ত মেরামত মার্কেটপ্লেস
             </span>
             <h2 className="mt-5 max-w-sm text-3xl font-bold leading-tight tracking-tight drop-shadow-lg xl:text-4xl">
-              Repairs you can trust, from{" "}
-              <span className="text-brand-300">verified pros.</span>
+              যাদের উপর ভরসা করা যায়,{" "}
+              <span className="text-brand-300">যাচাইকৃত পেশাদারদের</span> হাতে।
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85 drop-shadow xl:text-base">
-              Book skilled technicians for your devices and home appliances.
-              Track every step and pay only after the job is done.
+              আপনার ডিভাইস ও ঘরের যন্ত্রপাতির জন্য দক্ষ টেকনিশিয়ান বুক করুন।
+              প্রতিটি ধাপ অনুসরণ করুন এবং কাজ শেষ হলেই পেমেন্ট করুন।
             </p>
 
             <ul className="mt-8 space-y-3 text-sm drop-shadow">
@@ -89,11 +91,11 @@ export function AuthShell({ children }: { children: ReactNode }) {
                 ))}
               </div>
               <p className="mt-3 text-sm leading-relaxed text-white/90">
-                “Hater Kache made getting my AC repaired effortless. The technician
-                was on time and the price was clear from the start.”
+                “হাতের কাছে 덕분에 এসি মেরামত করানো একদম সহজ হয়ে গেছে। টেকনিশিয়ান
+                সময়মতো এসেছিলেন আর শুরুতেই মূল্য স্পষ্ট জানিয়ে দিয়েছিলেন।”
               </p>
               <p className="mt-3 text-xs font-medium text-white/70">
-                Ayesha R. · Dhaka
+                আয়েশা আর. · ঢাকা
               </p>
             </div>
           </div>

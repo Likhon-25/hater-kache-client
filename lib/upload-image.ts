@@ -6,8 +6,10 @@
 // browser first, and any non-JSON error response is turned into a readable
 // message instead of a JSON parse error.
 
+import { translateMessage } from "@/lib/i18n";
+
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
-export const MAX_UPLOAD_LABEL = "4 MB";
+export const MAX_UPLOAD_LABEL = "৪ MB";
 
 const MAX_DIMENSION = 2560;
 const JPEG_QUALITIES = [0.88, 0.78, 0.68, 0.58];
@@ -21,7 +23,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error("Could not read the selected image."));
+    img.onerror = () => reject(new Error("নির্বাচিত ছবিটি পড়া যায়নি।"));
     img.src = src;
   });
 }
@@ -86,14 +88,14 @@ async function compressImage(file: File): Promise<File> {
 
 export async function uploadImage(file: File): Promise<UploadedImage> {
   if (!file.type.startsWith("image/")) {
-    throw new Error("Only image files are allowed.");
+    throw new Error("শুধু ছবির ফাইল আপলোড করা যাবে।");
   }
 
   const uploadFile = file.size > MAX_UPLOAD_BYTES ? await compressImage(file) : file;
 
   if (uploadFile.size > MAX_UPLOAD_BYTES) {
     throw new Error(
-      `Image is too large. Please choose an image smaller than ${MAX_UPLOAD_LABEL}.`
+      `ছবিটি খুব বড়। ${MAX_UPLOAD_LABEL}-এর চেয়ে ছোট একটি ছবি বেছে নিন।`
     );
   }
 
@@ -109,7 +111,7 @@ export async function uploadImage(file: File): Promise<UploadedImage> {
     });
   } catch {
     throw new Error(
-      "Could not upload the image. Please check your connection and try again."
+      "ছবি আপলোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"
     );
   }
 
@@ -125,19 +127,19 @@ export async function uploadImage(file: File): Promise<UploadedImage> {
   }
 
   if (!response.ok) {
-    if (data?.error) throw new Error(data.error);
+    if (data?.error) throw new Error(translateMessage(data.error));
 
     if (response.status === 413) {
       throw new Error(
-        `Image is too large. Please choose an image smaller than ${MAX_UPLOAD_LABEL}.`
+        `ছবিটি খুব বড়। ${MAX_UPLOAD_LABEL}-এর চেয়ে ছোট একটি ছবি বেছে নিন।`
       );
     }
 
-    throw new Error("Image upload failed. Please try again.");
+    throw new Error("ছবি আপলোড করা যায়নি। আবার চেষ্টা করুন।");
   }
 
   if (!data?.url) {
-    throw new Error("Image upload failed. Please try again.");
+    throw new Error("ছবি আপলোড করা যায়নি। আবার চেষ্টা করুন।");
   }
 
   return { url: data.url, displayUrl: data.displayUrl };

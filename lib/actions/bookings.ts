@@ -1,7 +1,11 @@
 import { apiRequest, authFetch } from "@/lib/api";
+import {
+  DUPLICATE_BOOKING_MESSAGE,
+  NETWORK_ERROR_MESSAGE,
+  translateMessage,
+} from "@/lib/i18n";
 
-export const DUPLICATE_BOOKING_MESSAGE =
-  "You already have an active request for this service";
+export { DUPLICATE_BOOKING_MESSAGE };
 
 export type BookingStatus =
   | "requested"
@@ -80,8 +84,8 @@ export async function createBooking(
       code: "error",
       message:
         error instanceof Error
-          ? error.message
-          : "Could not reach the server. Please make sure the backend is running.",
+          ? translateMessage(error.message, NETWORK_ERROR_MESSAGE)
+          : NETWORK_ERROR_MESSAGE,
     };
   }
 
@@ -95,7 +99,7 @@ export async function createBooking(
     return {
       ok: false,
       code: "error",
-      message: "Please sign in as a customer to request a repair.",
+      message: "রিপেয়ার রিকোয়েস্ট পাঠাতে অনুগ্রহ করে গ্রাহক হিসেবে সাইন ইন করুন।",
     };
   }
 
@@ -106,7 +110,10 @@ export async function createBooking(
   return {
     ok: false,
     code: "error",
-    message: data?.message || "Could not send your request. Please try again.",
+    message: translateMessage(
+      data?.message,
+      "আপনার রিকোয়েস্ট পাঠানো যায়নি। আবার চেষ্টা করুন।"
+    ),
   };
 }
 

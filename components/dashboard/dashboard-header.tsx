@@ -14,36 +14,31 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useSession } from "@/lib/auth-client";
+import { ROLE_LABELS } from "@/lib/i18n";
 
 const pageDetails: Record<string, { section: string; title: string }> = {
-  "/dashboard": { section: "Account", title: "Update profile" },
-  "/dashboard/customer": { section: "Customer", title: "Overview" },
-  "/dashboard/customer/bookings": { section: "Customer", title: "My bookings" },
-  "/dashboard/customer/payments": { section: "Customer", title: "Payments" },
-  "/dashboard/technician": { section: "Technician", title: "Overview" },
+  "/dashboard": { section: "অ্যাকাউন্ট", title: "প্রোফাইল আপডেট" },
+  "/dashboard/customer": { section: "গ্রাহক", title: "সারসংক্ষেপ" },
+  "/dashboard/customer/bookings": { section: "গ্রাহক", title: "আমার বুকিং" },
+  "/dashboard/customer/payments": { section: "গ্রাহক", title: "পেমেন্টসমূহ" },
+  "/dashboard/technician": { section: "টেকনিশিয়ান", title: "সারসংক্ষেপ" },
   "/dashboard/technician/add-service": {
-    section: "Technician",
-    title: "Add service",
+    section: "টেকনিশিয়ান",
+    title: "সার্ভিস যোগ করুন",
   },
   "/dashboard/technician/my-services": {
-    section: "Technician",
-    title: "My services",
+    section: "টেকনিশিয়ান",
+    title: "আমার সার্ভিসসমূহ",
   },
   "/dashboard/technician/requests": {
-    section: "Technician",
-    title: "Service requests",
+    section: "টেকনিশিয়ান",
+    title: "সার্ভিসের রিকোয়েস্ট",
   },
-  "/dashboard/admin": { section: "Admin", title: "Overview" },
-  "/dashboard/admin/users": { section: "Admin", title: "User management" },
-  "/dashboard/admin/services": { section: "Admin", title: "Service management" },
-  "/dashboard/admin/bookings": { section: "Admin", title: "Booking management" },
-  "/dashboard/admin/transactions": { section: "Admin", title: "Transactions" },
-};
-
-const roleLabels: Record<string, string> = {
-  customer: "Customer",
-  technician: "Technician",
-  admin: "Admin",
+  "/dashboard/admin": { section: "অ্যাডমিন", title: "সারসংক্ষেপ" },
+  "/dashboard/admin/users": { section: "অ্যাডমিন", title: "ব্যবহারকারী ব্যবস্থাপনা" },
+  "/dashboard/admin/services": { section: "অ্যাডমিন", title: "সার্ভিস ব্যবস্থাপনা" },
+  "/dashboard/admin/bookings": { section: "অ্যাডমিন", title: "বুকিং ব্যবস্থাপনা" },
+  "/dashboard/admin/transactions": { section: "অ্যাডমিন", title: "লেনদেন" },
 };
 
 export function DashboardHeader() {
@@ -52,10 +47,10 @@ export function DashboardHeader() {
 
   const user = session?.user;
   const page = pageDetails[pathname] || {
-    section: "Workspace",
-    title: "Dashboard",
+    section: "ওয়ার্কস্পেস",
+    title: "ড্যাশবোর্ড",
   };
-  const roleLabel = roleLabels[user?.role || "customer"] || "Customer";
+  const roleLabel = ROLE_LABELS[user?.role || "customer"] || ROLE_LABELS.customer;
 
   return (
     <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-brand-100 bg-background/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
@@ -78,7 +73,7 @@ export function DashboardHeader() {
           <DropdownMenuTrigger
             openOnHover
             delay={100}
-            aria-label="Open profile menu"
+            aria-label="প্রোফাইল মেনু খুলুন"
             className="flex items-center gap-2 rounded-xl border border-brand-100 bg-white py-1.5 pl-1.5 pr-3 shadow-sm transition-colors outline-none hover:border-brand-200 hover:bg-brand-50/50 focus-visible:ring-2 focus-visible:ring-brand-300"
           >
             <Avatar size="sm">
@@ -94,7 +89,7 @@ export function DashboardHeader() {
             </Avatar>
             <span className="hidden min-w-0 sm:block">
               <span className="block max-w-32 truncate text-xs font-semibold text-foreground">
-                {user?.name || "Guest user"}
+                {user?.name || "অতিথি ব্যবহারকারী"}
               </span>
               <span className="block text-[10px] text-muted-foreground">
                 {roleLabel}
@@ -105,10 +100,10 @@ export function DashboardHeader() {
           <DropdownMenuContent align="end" className="w-64">
             <div className="px-2 py-1.5">
               <p className="truncate text-sm font-semibold text-foreground">
-                {user?.name || "Guest user"}
+                {user?.name || "অতিথি ব্যবহারকারী"}
               </p>
               <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                {user?.email || "Sign in to view your account"}
+                {user?.email || "আপনার অ্যাকাউন্ট দেখতে সাইন ইন করুন"}
               </p>
               <span className="mt-2 inline-block rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-medium text-brand-700">
                 {roleLabel}
@@ -117,7 +112,7 @@ export function DashboardHeader() {
             <DropdownMenuSeparator />
             <DropdownMenuItem render={<Link href="/dashboard" />}>
               <UserRound />
-              Update Profile
+              প্রোফাইল আপডেট
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

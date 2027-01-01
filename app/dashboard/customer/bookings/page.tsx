@@ -42,33 +42,40 @@ import {
   type PaymentStatus,
 } from "@/lib/actions/bookings";
 import { cn } from "@/lib/utils";
+import {
+  BOOKING_STATUS_LABELS,
+  DATE_LOCALE,
+  PAYMENT_STATUS_LABELS,
+  categoryLabel,
+  translateMessage,
+} from "@/lib/i18n";
 
 const statusStyles: Record<
   BookingStatus,
   { label: string; className: string }
 > = {
   requested: {
-    label: "Requested",
+    label: BOOKING_STATUS_LABELS.requested,
     className: "border-brand-200 bg-brand-50 text-brand-700",
   },
   accepted: {
-    label: "Accepted",
+    label: BOOKING_STATUS_LABELS.accepted,
     className: "border-purple-200 bg-purple-50 text-purple-700",
   },
   "in-progress": {
-    label: "In Progress",
+    label: BOOKING_STATUS_LABELS["in-progress"],
     className: "border-amber-200 bg-amber-50 text-amber-700",
   },
   completed: {
-    label: "Completed",
+    label: BOOKING_STATUS_LABELS.completed,
     className: "border-emerald-200 bg-emerald-50 text-emerald-700",
   },
   rejected: {
-    label: "Rejected",
+    label: BOOKING_STATUS_LABELS.rejected,
     className: "border-rose-200 bg-rose-50 text-rose-700",
   },
   cancelled: {
-    label: "Cancelled",
+    label: BOOKING_STATUS_LABELS.cancelled,
     className: "border-cool-200 bg-cool-100 text-cool-600",
   },
 };
@@ -78,21 +85,21 @@ const paymentStyles: Record<
   { label: string; className: string }
 > = {
   unpaid: {
-    label: "Unpaid",
+    label: PAYMENT_STATUS_LABELS.unpaid,
     className: "border-rose-200 bg-rose-50 text-rose-700",
   },
   paid: {
-    label: "Paid",
+    label: PAYMENT_STATUS_LABELS.paid,
     className: "border-emerald-200 bg-emerald-50 text-emerald-700",
   },
 };
 
 const filterTabs = [
-  { id: "all", label: "All" },
-  { id: "active", label: "Active" },
-  { id: "to-pay", label: "To pay" },
-  { id: "paid", label: "Paid" },
-  { id: "closed", label: "Closed" },
+  { id: "all", label: "সব" },
+  { id: "active", label: "সক্রিয়" },
+  { id: "to-pay", label: "পরিশোধযোগ্য" },
+  { id: "paid", label: "পরিশোধিত" },
+  { id: "closed", label: "বন্ধ" },
 ] as const;
 
 type FilterId = (typeof filterTabs)[number]["id"];
@@ -129,7 +136,7 @@ function formatDate(value: string) {
     return "—";
   }
 
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString(DATE_LOCALE, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -190,8 +197,8 @@ export default function CustomerBookingsPage() {
         if (!cancelled) {
           setError(
             loadError instanceof Error
-              ? loadError.message
-              : "Could not load your bookings."
+              ? translateMessage(loadError.message, "আপনার বুকিং লোড করা যায়নি।")
+              : "আপনার বুকিং লোড করা যায়নি।"
           );
         }
       } finally {
@@ -228,13 +235,16 @@ export default function CustomerBookingsPage() {
             : booking
         )
       );
-      toast.success("Booking cancelled.");
+      toast.success("রিকোয়েস্ট বাতিল করা হয়েছে।");
       setCancelTarget(null);
     } catch (cancelError) {
       toast.error(
         cancelError instanceof Error
-          ? cancelError.message
-          : "Could not cancel the booking."
+          ? translateMessage(
+              cancelError.message,
+              "রিকোয়েস্ট বাতিল করা যায়নি। আবার চেষ্টা করুন।"
+            )
+          : "রিকোয়েস্ট বাতিল করা যায়নি। আবার চেষ্টা করুন।"
       );
     } finally {
       setIsCancelling(false);
@@ -254,8 +264,11 @@ export default function CustomerBookingsPage() {
     } catch (payError) {
       toast.error(
         payError instanceof Error
-          ? payError.message
-          : "Could not start the payment."
+          ? translateMessage(
+              payError.message,
+              "পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।"
+            )
+          : "পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।"
       );
       setPayingId(null);
     }
@@ -275,14 +288,14 @@ export default function CustomerBookingsPage() {
     <div>
       <header>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-          Customer · Bookings
+          গ্রাহক · বুকিং
         </p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          My bookings
+          আমার বুকিং
         </h1>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-          Every repair request you have sent, with its live status, price, and
-          payment state in one place.
+          আপনার পাঠানো প্রতিটি মেরামতের রিকোয়েস্ট, এর চলমান অবস্থা, মূল্য ও
+          পেমেন্টের তথ্য এক জায়গায়।
         </p>
       </header>
 
@@ -329,7 +342,7 @@ export default function CustomerBookingsPage() {
           className="shrink-0 self-start rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800 sm:self-auto"
         >
           <RefreshCw className={cn("size-3.5", isLoading && "animate-spin")} />
-          Refresh
+          রিফ্রেশ
         </Button>
       </div>
 
@@ -365,13 +378,13 @@ export default function CustomerBookingsPage() {
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Cancel this request?</DialogTitle>
+            <DialogTitle>এই রিকোয়েস্টটি বাতিল করবেন?</DialogTitle>
             <DialogDescription>
-              Your request for{" "}
               <span className="font-semibold text-foreground">
                 {cancelTarget?.serviceTitle}
               </span>{" "}
-              will be marked as cancelled. This cannot be undone.
+              সার্ভিসের জন্য আপনার রিকোয়েস্টটি বাতিল হিসেবে চিহ্নিত হবে এবং
+              টেকনিশিয়ান আর আসবেন না। এই কাজটি ফিরিয়ে আনা যাবে না।
             </DialogDescription>
           </DialogHeader>
 
@@ -383,7 +396,7 @@ export default function CustomerBookingsPage() {
               disabled={isCancelling}
               className="border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
             >
-              Keep request
+              রিকোয়েস্ট রাখুন
             </Button>
             <Button
               type="button"
@@ -396,7 +409,7 @@ export default function CustomerBookingsPage() {
               ) : (
                 <Ban className="size-4" />
               )}
-              {isCancelling ? "Cancelling..." : "Yes, cancel"}
+              {isCancelling ? "বাতিল করা হচ্ছে..." : "রিকোয়েস্ট বাতিল করুন"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -438,7 +451,7 @@ function BookingCard({
                 </h2>
                 {booking.category ? (
                   <span className="rounded-full border border-brand-100 bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-600">
-                    {booking.category}
+                    {categoryLabel(booking.category)}
                   </span>
                 ) : null}
               </div>
@@ -454,17 +467,17 @@ function BookingCard({
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <MetaRow
               icon={CalendarClock}
-              label="Requested on"
+              label="রিকোয়েস্টের তারিখ"
               value={formatDate(booking.createdAt)}
             />
             <MetaRow
               icon={CalendarDays}
-              label="Preferred date"
+              label="পছন্দের তারিখ"
               value={formatDate(booking.preferredDate)}
             />
             <MetaRow
               icon={MapPin}
-              label="Location"
+              label="ঠিকানা"
               value={booking.address || "—"}
               className="sm:col-span-2"
             />
@@ -493,13 +506,13 @@ function BookingCard({
 
           <div className="space-y-2 border-t border-dashed border-brand-200 pt-3">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">Starting price</span>
+              <span className="text-muted-foreground">বেস মূল্য</span>
               <span className="font-medium text-foreground">
                 {formatMoney(booking.basePrice)}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">Final amount</span>
+              <span className="text-sm text-muted-foreground">চূড়ান্ত মূল্য</span>
               <span className="text-base font-bold text-primary">
                 {formatMoney(booking.finalAmount)}
               </span>
@@ -591,7 +604,7 @@ function BookingActions({
         className="w-full gap-2 rounded-xl border-rose-200 bg-card text-rose-700 hover:bg-rose-50 hover:text-rose-800"
       >
         <Ban className="size-4" />
-        Cancel request
+        রিকোয়েস্ট বাতিল করুন
       </Button>
     );
   }
@@ -609,7 +622,7 @@ function BookingActions({
         ) : (
           <CreditCard className="size-4" />
         )}
-        {isPaying ? "Redirecting to Stripe..." : "Pay now"}
+        {isPaying ? "Stripe-এ পাঠানো হচ্ছে..." : "এখন পেমেন্ট করুন"}
       </Button>
     );
   }
@@ -620,7 +633,7 @@ function BookingActions({
         className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 py-2 text-sm font-semibold text-emerald-700"
       >
         <CheckCircle2 className="size-4" />
-        Paid
+        পরিশোধিত
       </div>
     );
   }
@@ -629,7 +642,7 @@ function BookingActions({
     <p
       className="w-full rounded-xl border border-dashed border-brand-200 py-2 text-center text-xs font-medium text-muted-foreground"
     >
-      No action needed
+      কোনো পদক্ষেপের প্রয়োজন নেই
     </p>
   );
 }
@@ -679,15 +692,15 @@ function FilteredEmptyState({ label }: { label: string }) {
       className="rounded-2xl border border-dashed border-brand-200 bg-card p-8 text-center shadow-sm"
     >
       <span
-        className="flex size-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-500"
+        className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-500"
       >
         <Inbox className="size-5" />
       </span>
       <h2 className="mt-3 text-sm font-semibold text-foreground">
-        No {label} bookings
+        &ldquo;{label}&rdquo; বুকিং পাওয়া যায়নি
       </h2>
-      <p className="mt-1 max-w-md text-sm text-muted-foreground">
-        Try another filter to see the rest of your repair requests.
+      <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+        আপনার বাকি মেরামতের রিকোয়েস্টগুলো দেখতে অন্য ফিল্টার বেছে নিন।
       </p>
     </div>
   );
@@ -699,16 +712,16 @@ function BookingsEmptyState() {
       className="rounded-3xl border border-dashed border-brand-200 bg-card p-10 text-center shadow-sm"
     >
       <span
-        className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-500"
+        className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-500"
       >
         <CalendarCheck className="size-6" />
       </span>
       <h2 className="mt-3 text-sm font-semibold text-foreground">
-        No bookings yet
+        এখনো কোনো বুকিং নেই
       </h2>
-      <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
-        When you request a repair, it will appear here with its live status and
-        payment state.
+      <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
+        আপনি মেরামতের রিকোয়েস্ট করলে সেটি এখানে তার চলমান অবস্থা ও পেমেন্টের
+        তথ্যসহ দেখা যাবে।
       </p>
       <Link
         href="/services"
@@ -718,7 +731,7 @@ function BookingsEmptyState() {
         )}
       >
         <Wrench className="size-4" />
-        Browse services
+        সার্ভিসগুলো দেখুন
       </Link>
     </div>
   );
@@ -741,7 +754,7 @@ function ErrorState({
         <TriangleAlert className="size-6" />
       </span>
       <h2 className="mt-4 text-sm font-semibold text-foreground">
-        Could not load your bookings
+        আপনার বুকিং লোড করা যায়নি
       </h2>
       <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
         {message}
@@ -753,7 +766,7 @@ function ErrorState({
         className="mt-5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
       >
         <RefreshCw className="size-4" />
-        Try again
+        আবার চেষ্টা করুন
       </Button>
     </div>
   );

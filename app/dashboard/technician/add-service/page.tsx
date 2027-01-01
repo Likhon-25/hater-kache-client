@@ -34,6 +34,13 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-ui";
+import {
+  APPROVAL_STATUS_LABELS,
+  SERVICE_MODES,
+  categoryLabel,
+  serviceModeLabel,
+  translateMessage,
+} from "@/lib/i18n";
 import { useSession } from "@/lib/auth-client";
 import { getCategories } from "@/lib/actions/categories";
 import { createService, type ServicePayload } from "@/lib/actions/services";
@@ -93,12 +100,12 @@ export default function AddServicePage() {
     const basePrice = Number(formData.get("basePrice"));
 
     if (!imageFile) {
-      toast.error("Please choose a service image.");
+      toast.error("অনুগ্রহ করে সার্ভিসের একটি ছবি বেছে নিন।");
       return;
     }
 
     if (!basePrice || basePrice <= 0) {
-      toast.error("Base price must be a positive number.");
+      toast.error("বেস মূল্য অবশ্যই একটি ধনাত্মক সংখ্যা হতে হবে।");
       return;
     }
 
@@ -131,7 +138,7 @@ export default function AddServicePage() {
 
       setSavedService({ ...service, _id: result.insertedId });
       toast.success(
-        "Service submitted. It is waiting for admin approval."
+        "সার্ভিস যোগ করা হয়েছে। এটি এখন অ্যাডমিন অনুমোদনের অপেক্ষায় আছে।"
       );
 
       // Clear the form for the next service.
@@ -144,9 +151,10 @@ export default function AddServicePage() {
       setImagePreview(null);
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again."
+        translateMessage(
+          error instanceof Error ? error.message : undefined,
+          "কিছু একটা সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+        )
       );
     } finally {
       setIsSubmitting(false);
@@ -156,9 +164,9 @@ export default function AddServicePage() {
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Technician · Add Service"
-        title="Add a service"
-        description="Create a repair service for customers. New services stay pending until an admin approves them."
+        eyebrow="টেকনিশিয়ান · সার্ভিস যোগ করুন"
+        title="নতুন সার্ভিস যোগ করুন"
+        description="গ্রাহকদের জন্য একটি রিপেয়ার সার্ভিস তৈরি করুন। অ্যাডমিন অনুমোদন না করা পর্যন্ত নতুন সার্ভিস অপেক্ষমাণ থাকে।"
         icon={PlusCircle}
       />
 
@@ -169,10 +177,10 @@ export default function AddServicePage() {
               <span className="flex size-8 items-center justify-center rounded-lg bg-brand-100 text-brand-600">
                 <Wrench className="size-4" />
               </span>
-              Service details
+              সার্ভিসের বিবরণ
             </CardTitle>
             <CardDescription>
-              Fill in the form below. All fields are required.
+              নিচের ফর্মটি পূরণ করুন। সব ঘর আবশ্যক।
             </CardDescription>
           </CardHeader>
 
@@ -180,23 +188,23 @@ export default function AddServicePage() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="rounded-2xl border border-brand-100 bg-brand-50/40 p-4">
                 <p className="text-sm font-semibold text-foreground">
-                  Technician
+                  টেকনিশিয়ান
                 </p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  These details come from your account.
+                  এই তথ্যগুলো আপনার অ্যাকাউন্ট থেকে নেওয়া হয়েছে।
                 </p>
 
                 <div className="mt-3 grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="technician-name">
                       <UserRound className="size-3.5 text-brand-500" />
-                      Full name
+                      পূর্ণ নাম
                     </Label>
                     <Input
                       id="technician-name"
                       name="technicianName"
                       value={user?.name || ""}
-                      placeholder={isPending ? "Loading..." : "Not signed in"}
+                      placeholder={isPending ? "লোড হচ্ছে..." : "সাইন ইন করা হয়নি"}
                       readOnly
                       className={`${fieldClass} bg-white/70 text-muted-foreground`}
                     />
@@ -205,14 +213,14 @@ export default function AddServicePage() {
                   <div className="space-y-2">
                     <Label htmlFor="technician-email">
                       <Mail className="size-3.5 text-brand-500" />
-                      Email
+                      ইমেইল
                     </Label>
                     <Input
                       id="technician-email"
                       name="technicianEmail"
                       type="email"
                       value={user?.email || ""}
-                      placeholder={isPending ? "Loading..." : "Not signed in"}
+                      placeholder={isPending ? "লোড হচ্ছে..." : "সাইন ইন করা হয়নি"}
                       readOnly
                       className={`${fieldClass} bg-white/70 text-muted-foreground`}
                     />
@@ -221,11 +229,11 @@ export default function AddServicePage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="service-title">Title</Label>
+                <Label htmlFor="service-title">শিরোনাম</Label>
                 <Input
                   id="service-title"
                   name="title"
-                  placeholder="e.g. AC deep cleaning"
+                  placeholder="যেমন: এসির গভীর পরিষ্কার"
                   required
                   className={fieldClass}
                 />
@@ -233,7 +241,7 @@ export default function AddServicePage() {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="service-category">Category</Label>
+                  <Label htmlFor="service-category">ক্যাটাগরি</Label>
                   <Select
                     id="service-category"
                     name="category"
@@ -241,18 +249,18 @@ export default function AddServicePage() {
                     required
                   >
                     <option value="" disabled>
-                      Select a category
+                      ক্যাটাগরি বেছে নিন
                     </option>
                     {categories.map((category) => (
                       <option key={category} value={category}>
-                        {category}
+                        {categoryLabel(category)}
                       </option>
                     ))}
                   </Select>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="service-price">Base price (USD)</Label>
+                  <Label htmlFor="service-price">বেস মূল্য (USD)</Label>
                   <Input
                     id="service-price"
                     name="basePrice"
@@ -269,23 +277,23 @@ export default function AddServicePage() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="service-duration">
-                    Estimated duration
+                    আনুমানিক সময়
                   </Label>
                   <Input
                     id="service-duration"
                     name="estimatedDuration"
-                    placeholder="e.g. 1–2 hours"
+                    placeholder="যেমন: ১–২ ঘণ্টা"
                     required
                     className={fieldClass}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="service-area">Service area</Label>
+                  <Label htmlFor="service-area">সার্ভিস এলাকা</Label>
                   <Input
                     id="service-area"
                     name="serviceArea"
-                    placeholder="e.g. Gulshan, Banani"
+                    placeholder="যেমন: গুলশান, বনানী"
                     required
                     className={fieldClass}
                   />
@@ -293,35 +301,35 @@ export default function AddServicePage() {
               </div>
 
               <div className="space-y-3">
-                <Label>Service mode</Label>
+                <Label>সার্ভিসের ধরন</Label>
                 <RadioGroup
                   name="serviceMode"
                   defaultValue="Home Visit"
                   required
                   className="grid gap-2 sm:grid-cols-2"
                 >
-                  {[
-                    { value: "Home Visit", icon: Home },
-                    { value: "Shop Drop-off", icon: Store },
-                  ].map((mode) => (
-                    <label
-                      key={mode.value}
-                      className="flex cursor-pointer items-center gap-3 rounded-xl border border-brand-100 bg-brand-50/30 px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-brand-50 has-[:checked]:border-brand-300 has-[:checked]:bg-brand-50"
-                    >
-                      <RadioGroupItem value={mode.value} />
-                      <mode.icon className="size-4 text-brand-500" />
-                      {mode.value}
-                    </label>
-                  ))}
+                  {SERVICE_MODES.map((mode) => {
+                    const ModeIcon = mode.value === "Shop Drop-off" ? Store : Home;
+                    return (
+                      <label
+                        key={mode.value}
+                        className="flex cursor-pointer items-center gap-3 rounded-xl border border-brand-100 bg-brand-50/30 px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-brand-50 has-[:checked]:border-brand-300 has-[:checked]:bg-brand-50"
+                      >
+                        <RadioGroupItem value={mode.value} />
+                        <ModeIcon className="size-4 text-brand-500" />
+                        {mode.label}
+                      </label>
+                    );
+                  })}
                 </RadioGroup>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="service-description">Description</Label>
+                <Label htmlFor="service-description">বিবরণ</Label>
                 <Textarea
                   id="service-description"
                   name="description"
-                  placeholder="Describe what is included in this service."
+                  placeholder="এই সার্ভিসে কী কী অন্তর্ভুক্ত আছে তা বর্ণনা করুন।"
                   required
                   className="min-h-32 rounded-xl border-brand-100 bg-brand-50/30 focus-visible:border-brand-300 focus-visible:ring-brand-200"
                 />
@@ -330,20 +338,33 @@ export default function AddServicePage() {
               <div className="space-y-2">
                 <Label htmlFor="service-image">
                   <ImageIcon className="size-3.5 text-brand-500" />
-                  Service image
+                  সার্ভিসের ছবি
                 </Label>
-                <Input
-                  id="service-image"
-                  name="image"
-                  type="file"
-                  accept="image/*"
-                  required
-                  onChange={handleImageChange}
-                  className="h-auto cursor-pointer rounded-xl border-brand-100 bg-brand-50/30 p-2 text-sm file:mr-3 file:rounded-lg file:bg-brand-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-brand-700 hover:file:bg-brand-200 focus-visible:border-brand-300 focus-visible:ring-brand-200"
-                />
+                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-100 bg-brand-50/30 p-2">
+                  <label
+                    htmlFor="service-image"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand-100 px-3 py-1.5 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-200 focus-within:ring-2 focus-within:ring-brand-300"
+                  >
+                    <ImageIcon className="size-3.5" />
+                    ছবি বেছে নিন
+                    <input
+                      id="service-image"
+                      name="image"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageChange}
+                      className="sr-only"
+                    />
+                  </label>
+                  <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+                    {imageFile
+                      ? imageFile.name
+                      : "কোনো ছবি নির্বাচন করা হয়নি"}
+                  </span>
+                </div>
                 <p className="text-xs text-muted-foreground">
-                  The image is uploaded to ImgBB. Maximum size: {MAX_UPLOAD_LABEL}.
-                  Larger photos are compressed automatically.
+                  ছবিটি ImgBB-তে আপলোড করা হয়। সর্বোচ্চ আকার: {MAX_UPLOAD_LABEL}।
+                  বড় ছবি স্বয়ংক্রিয়ভাবে ছোট করে নেওয়া হয়।
                 </p>
 
                 {imagePreview ? (
@@ -351,7 +372,7 @@ export default function AddServicePage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={imagePreview}
-                      alt="Selected service preview"
+                      alt="নির্বাচিত সার্ভিসের প্রিভিউ"
                       className="h-44 w-full rounded-lg object-cover"
                     />
                     <p className="mt-2 truncate px-1 text-xs text-muted-foreground">
@@ -373,7 +394,7 @@ export default function AddServicePage() {
                   ) : (
                     <Upload className="size-4" />
                   )}
-                  {isSubmitting ? "Submitting..." : "Submit service"}
+                  {isSubmitting ? "জমা দেওয়া হচ্ছে..." : "সার্ভিস যোগ করুন"}
                 </Button>
                 <Button
                   type="reset"
@@ -389,7 +410,7 @@ export default function AddServicePage() {
                   }}
                   className="h-11 rounded-xl border-brand-200 bg-white px-5"
                 >
-                  Clear form
+                  ফর্ম খালি করুন
                 </Button>
               </div>
             </form>
@@ -398,9 +419,9 @@ export default function AddServicePage() {
 
         <Card className="h-fit rounded-3xl border border-brand-100 bg-card shadow-sm ring-0 xl:sticky xl:top-24">
           <CardHeader>
-            <CardTitle className="text-base">Submitted service</CardTitle>
+            <CardTitle className="text-base">জমা দেওয়া সার্ভিস</CardTitle>
             <CardDescription>
-              Your service details will appear here after you submit.
+              জমা দেওয়ার পর আপনার সার্ভিসের বিবরণ এখানে দেখা যাবে।
             </CardDescription>
           </CardHeader>
 
@@ -410,9 +431,9 @@ export default function AddServicePage() {
                 <div className="flex items-start gap-2 rounded-2xl bg-emerald-50 p-3 text-emerald-700">
                   <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
                   <div>
-                    <p className="text-xs font-semibold">Service submitted</p>
+                    <p className="text-xs font-semibold">সার্ভিস জমা দেওয়া হয়েছে</p>
                     <p className="mt-0.5 text-[11px] text-emerald-700/80">
-                      It is waiting for admin approval.
+                      এটি অ্যাডমিন অনুমোদনের অপেক্ষায় আছে।
                     </p>
                   </div>
                 </div>
@@ -420,11 +441,11 @@ export default function AddServicePage() {
                 <div className="flex flex-wrap gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">
                     <Clock className="size-3" />
-                    Pending approval
+                    {APPROVAL_STATUS_LABELS.pending}
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
                     <ShieldCheck className="size-3" />
-                    Available
+                    উপলব্ধ
                   </span>
                 </div>
 
@@ -441,14 +462,14 @@ export default function AddServicePage() {
                       {savedService.title}
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {savedService.category}
+                      {categoryLabel(savedService.category)}
                     </p>
 
                     <div className="mt-4 space-y-3 text-xs">
                       <div className="flex items-center justify-between gap-3">
                         <span className="flex items-center gap-1.5 text-muted-foreground">
                           <DollarSign className="size-3.5 text-brand-500" />
-                          Base price
+                          বেস মূল্য
                         </span>
                         <span className="font-semibold text-foreground">
                           ${savedService.basePrice}
@@ -457,7 +478,7 @@ export default function AddServicePage() {
                       <div className="flex items-center justify-between gap-3">
                         <span className="flex items-center gap-1.5 text-muted-foreground">
                           <Clock className="size-3.5 text-brand-500" />
-                          Duration
+                          সময়কাল
                         </span>
                         <span className="font-semibold text-foreground">
                           {savedService.estimatedDuration}
@@ -470,16 +491,16 @@ export default function AddServicePage() {
                           ) : (
                             <Home className="size-3.5 text-brand-500" />
                           )}
-                          Service mode
+                          সার্ভিসের ধরন
                         </span>
                         <span className="font-semibold text-foreground">
-                          {savedService.serviceMode}
+                          {serviceModeLabel(savedService.serviceMode)}
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-3">
                         <span className="flex items-center gap-1.5 text-muted-foreground">
                           <MapPin className="size-3.5 text-brand-500" />
-                          Service area
+                          সার্ভিস এলাকা
                         </span>
                         <span className="max-w-40 text-right font-semibold text-foreground">
                           {savedService.serviceArea}
@@ -490,8 +511,8 @@ export default function AddServicePage() {
                 </div>
 
                 <p className="text-[11px] leading-relaxed text-muted-foreground">
-                  Saved to the Hater Kache services collection. An admin can review
-                  it before it becomes visible to customers.
+                  হাতের কাছে-এর সার্ভিস তালিকায় সংরক্ষণ করা হয়েছে। গ্রাহকদের কাছে
+                  প্রকাশের আগে একজন অ্যাডমিন এটি যাচাই করতে পারেন।
                 </p>
               </div>
             ) : (
@@ -500,11 +521,10 @@ export default function AddServicePage() {
                   <ListChecks className="size-5" />
                 </span>
                 <p className="mt-3 text-sm font-semibold text-foreground">
-                  No service submitted yet
+                  এখনো কোনো সার্ভিস জমা দেওয়া হয়নি
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Complete the form and submit it to see the saved service
-                  here.
+                  ফর্মটি পূরণ করে জমা দিলে সংরক্ষিত সার্ভিস এখানে দেখা যাবে।
                 </p>
               </div>
             )}

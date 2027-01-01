@@ -28,6 +28,7 @@ import {
   createBooking,
   DUPLICATE_BOOKING_MESSAGE,
 } from "@/lib/actions/bookings";
+import { translateMessage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const fieldClass =
@@ -61,26 +62,26 @@ function validate(values: FormValues, earliestDate: string): FormErrors {
 
   const phone = values.phone.trim();
   if (!phone) {
-    errors.phone = "Please enter your phone number.";
+    errors.phone = "ফোন নম্বর আবশ্যক।";
   } else if (phone.replace(/\D/g, "").length < 6) {
-    errors.phone = "Enter a valid phone number.";
+    errors.phone = "সঠিক ফোন নম্বর লিখুন।";
   }
 
   if (!values.address.trim()) {
-    errors.address = "Please enter the service address.";
+    errors.address = "সার্ভিসের ঠিকানা আবশ্যক।";
   }
 
   if (!values.preferredDate) {
-    errors.preferredDate = "Please choose a preferred date.";
+    errors.preferredDate = "পছন্দের তারিখ নির্বাচন করুন।";
   } else if (values.preferredDate < earliestDate) {
-    errors.preferredDate = "Preferred date must be today or later.";
+    errors.preferredDate = "পছন্দের তারিখ আজ বা ভবিষ্যতের হতে হবে।";
   }
 
   const problem = values.problemDescription.trim();
   if (!problem) {
-    errors.problemDescription = "Please describe the problem.";
+    errors.problemDescription = "সমস্যার বিবরণ লিখুন।";
   } else if (problem.length < 20) {
-    errors.problemDescription = "Please write at least 20 characters.";
+    errors.problemDescription = "সমস্যার বিবরণ কমপক্ষে ২০ অক্ষরের হতে হবে।";
   }
 
   return errors;
@@ -165,23 +166,27 @@ export function RequestRepairButton({
         toast.error(
           result.code === "duplicate"
             ? DUPLICATE_BOOKING_MESSAGE
-            : result.message
+            : translateMessage(
+                result.message,
+                "রিকোয়েস্ট পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+              )
         );
         return;
       }
 
       setSubmitted(true);
-      toast.success("Repair request sent successfully!", {
+      toast.success("রিপেয়ার রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!", {
         action: {
-          label: "My Bookings",
+          label: "আমার বুকিংসমূহ",
           onClick: () => router.push("/dashboard/customer/bookings"),
         },
       });
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Could not send your request. Please try again."
+        translateMessage(
+          error instanceof Error ? error.message : undefined,
+          "আপনার রিকোয়েস্ট পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+        )
       );
     } finally {
       setIsSubmitting(false);
@@ -199,7 +204,7 @@ export function RequestRepairButton({
         className="h-11 w-full gap-2 rounded-xl text-sm font-semibold"
       >
         <Wrench className="size-4" />
-        Request Repair
+        রিপেয়ার রিকোয়েস্ট করুন
       </Button>
 
       <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -210,11 +215,12 @@ export function RequestRepairButton({
                 <CheckCircle2 className="size-7" />
               </span>
               <DialogTitle className="mt-4 text-lg">
-                Request sent successfully
+                রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে
               </DialogTitle>
               <DialogDescription className="mt-1.5 max-w-sm">
-                Your repair request for {serviceTitle} has been sent to{" "}
-                {technicianName}. You can track its status in My Bookings.
+                {serviceTitle}-এর জন্য আপনার রিপেয়ার রিকোয়েস্ট{" "}
+                {technicianName}-এর কাছে পাঠানো হয়েছে। আপনি &ldquo;আমার
+                বুকিংসমূহ&rdquo;-এ এর অবস্থা দেখতে পারবেন।
               </DialogDescription>
 
               <div className="mt-6 flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
@@ -226,7 +232,7 @@ export function RequestRepairButton({
                     "h-11 gap-2 rounded-xl px-5 text-sm font-semibold"
                   )}
                 >
-                  Go to My Bookings
+                  আমার বুকিংসমূহে যান
                 </Link>
                 <Button
                   type="button"
@@ -234,17 +240,17 @@ export function RequestRepairButton({
                   onClick={() => setOpen(false)}
                   className="h-11 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                 >
-                  Close
+                  বন্ধ করুন
                 </Button>
               </div>
             </div>
           ) : (
             <>
               <DialogHeader>
-                <DialogTitle>Request a repair</DialogTitle>
+                <DialogTitle>রিপেয়ার রিকোয়েস্ট পাঠান</DialogTitle>
                 <DialogDescription>
-                  Send a request for {serviceTitle}. The technician will review
-                  it and get back to you.
+                  {serviceTitle}-এর জন্য একটি রিকোয়েস্ট পাঠান। টেকনিশিয়ান এটি
+                  পর্যালোচনা করে আপনার সাথে যোগাযোগ করবেন।
                 </DialogDescription>
               </DialogHeader>
 
@@ -254,7 +260,7 @@ export function RequestRepairButton({
                 className="grid gap-4 sm:grid-cols-2"
               >
                 <div className="space-y-2">
-                  <Label htmlFor="request-name">Name</Label>
+                  <Label htmlFor="request-name">পূর্ণ নাম</Label>
                   <Input
                     id="request-name"
                     value={customerName}
@@ -268,7 +274,7 @@ export function RequestRepairButton({
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="request-email">Email</Label>
+                  <Label htmlFor="request-email">ইমেইল</Label>
                   <Input
                     id="request-email"
                     type="email"
@@ -283,12 +289,12 @@ export function RequestRepairButton({
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="request-phone">Phone</Label>
+                  <Label htmlFor="request-phone">ফোন নম্বর</Label>
                   <Input
                     id="request-phone"
                     name="phone"
                     type="tel"
-                    placeholder="e.g. 01712345678"
+                    placeholder="যেমন: 01712345678"
                     value={values.phone}
                     onChange={(event) => updateField("phone", event.target.value)}
                     aria-invalid={Boolean(errors.phone)}
@@ -308,7 +314,7 @@ export function RequestRepairButton({
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="request-date">Preferred date</Label>
+                  <Label htmlFor="request-date">পছন্দের তারিখ</Label>
                   <Input
                     id="request-date"
                     name="preferredDate"
@@ -335,11 +341,11 @@ export function RequestRepairButton({
                 </div>
 
                 <div className="space-y-2 sm:col-span-2">
-                  <Label htmlFor="request-address">Address</Label>
+                  <Label htmlFor="request-address">সার্ভিসের ঠিকানা</Label>
                   <Input
                     id="request-address"
                     name="address"
-                    placeholder="House, road, area, city"
+                    placeholder="বাড়ি, রোড, এলাকা, শহর"
                     value={values.address}
                     onChange={(event) =>
                       updateField("address", event.target.value)
@@ -361,11 +367,11 @@ export function RequestRepairButton({
                 </div>
 
                 <div className="space-y-2 sm:col-span-2">
-                  <Label htmlFor="request-problem">Problem description</Label>
+                  <Label htmlFor="request-problem">সমস্যার বিবরণ</Label>
                   <Textarea
                     id="request-problem"
                     name="problemDescription"
-                    placeholder="Describe what is wrong with your device..."
+                    placeholder="আপনার ডিভাইসে কী সমস্যা হচ্ছে তা লিখুন..."
                     value={values.problemDescription}
                     onChange={(event) =>
                       updateField("problemDescription", event.target.value)
@@ -395,14 +401,14 @@ export function RequestRepairButton({
                           : "text-muted-foreground"
                       )}
                     >
-                      {problemLength}/20 characters minimum
+                      ন্যূনতম ২০ অক্ষর — লেখা হয়েছে {problemLength}টি
                     </p>
                   )}
                 </div>
 
                 <div className="flex items-center gap-2 text-xs text-muted-foreground sm:col-span-2">
                   <CalendarDays className="size-3.5 shrink-0 text-primary" />
-                  Preferred date must be today or a future date.
+                  পছন্দের তারিখ আজ বা ভবিষ্যতের দিনের হতে হবে।
                 </div>
 
                 <DialogFooter className="sm:col-span-2">
@@ -413,7 +419,7 @@ export function RequestRepairButton({
                     disabled={isSubmitting}
                     className="border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                   >
-                    Cancel
+                    বাতিল
                   </Button>
                   <Button
                     type="submit"
@@ -425,7 +431,7 @@ export function RequestRepairButton({
                     ) : (
                       <Send className="size-4" />
                     )}
-                    {isSubmitting ? "Sending..." : "Send request"}
+                    {isSubmitting ? "পাঠানো হচ্ছে..." : "রিকোয়েস্ট পাঠান"}
                   </Button>
                 </DialogFooter>
               </form>

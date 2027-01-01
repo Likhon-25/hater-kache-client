@@ -144,7 +144,7 @@ export function EmptyState({
         {description}
       </p>
       <span className="mt-5 inline-flex items-center rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[11px] font-semibold text-brand-700">
-        Route ready
+        রুট প্রস্তুত
       </span>
     </div>
   );

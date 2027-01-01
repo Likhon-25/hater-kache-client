@@ -7,6 +7,7 @@ import { Eye, EyeOff, Loader2, LogIn } from "lucide-react";
 import { toast } from "sonner";
 
 import { authClient, useSession } from "@/lib/auth-client";
+import { BRAND_NAME, translateMessage } from "@/lib/i18n";
 import { GoogleButton } from "@/components/auth/google-button";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,13 +36,13 @@ function validateSignIn(values: SignInValues): SignInErrors {
   const errors: SignInErrors = {};
 
   if (!values.email.trim()) {
-    errors.email = "Please enter your email address.";
+    errors.email = "অনুগ্রহ করে আপনার ইমেইল ঠিকানা লিখুন।";
   } else if (!emailPattern.test(values.email.trim())) {
-    errors.email = "Enter a valid email address.";
+    errors.email = "সঠিক ইমেইল ঠিকানা লিখুন।";
   }
 
   if (!values.password) {
-    errors.password = "Please enter your password.";
+    errors.password = "অনুগ্রহ করে আপনার পাসওয়ার্ড লিখুন।";
   }
 
   return errors;
@@ -103,8 +104,13 @@ export function SignInForm({
           email: values.email.trim(),
           password: values.password,
         });
-      } catch {
-        toast.error("Something went wrong. Please try again.");
+      } catch (error) {
+        toast.error(
+          translateMessage(
+            error instanceof Error ? error.message : undefined,
+            "কিছু একটা সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+          )
+        );
       } finally {
         setIsSubmitting(false);
       }
@@ -118,19 +124,26 @@ export function SignInForm({
       });
 
       if (error) {
-        toast.error(error.message || "Invalid email or password.");
+        toast.error(
+          translateMessage(error.message, "ইমেইল বা পাসওয়ার্ড সঠিক নয়।")
+        );
         setIsSubmitting(false);
         return;
       }
 
       console.log("Sign In Response:", data);
-      toast.success("Welcome back!");
+      toast.success("আবারও স্বাগতম!");
 
       window.setTimeout(() => {
         router.push("/");
       }, 600);
-    } catch {
-      toast.error("Something went wrong. Please try again.");
+    } catch (error) {
+      toast.error(
+        translateMessage(
+          error instanceof Error ? error.message : undefined,
+          "কিছু একটা সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+        )
+      );
       setIsSubmitting(false);
     }
   }
@@ -140,23 +153,23 @@ export function SignInForm({
       <CardHeader className="gap-2 px-6 pb-5 pt-7 sm:px-8 sm:pt-8">
         <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-primary">
           <LogIn className="size-3.5" />
-          Welcome back
+          আবারও স্বাগতম!
         </span>
         <CardTitle className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Sign in to Hater Kache
+          {BRAND_NAME}-এ সাইন ইন করুন
         </CardTitle>
         <CardDescription className="text-sm leading-relaxed">
-          Manage your repairs, bookings and payments in one place.
+          আপনার মেরামত, বুকিং ও পেমেন্ট এক জায়গায় পরিচালনা করুন।
         </CardDescription>
       </CardHeader>
 
       <CardContent className="px-6 pb-6 sm:px-8 sm:pb-8">
-        <GoogleButton label="Continue with Google" />
+        <GoogleButton label="Google দিয়ে চালিয়ে যান" />
 
         <div className="my-5 flex items-center gap-3" aria-hidden="true">
           <span className="h-px flex-1 bg-border" />
           <span className="text-xs font-medium text-muted-foreground">
-            or continue with email
+            অথবা ইমেইল দিয়ে চালিয়ে যান
           </span>
           <span className="h-px flex-1 bg-border" />
         </div>
@@ -164,7 +177,7 @@ export function SignInForm({
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div className="space-y-1.5">
             <Label htmlFor="email" className="text-sm font-medium">
-              Email address
+              ইমেইল ঠিকানা
             </Label>
             <Input
               id="email"
@@ -188,7 +201,7 @@ export function SignInForm({
 
           <div className="space-y-1.5">
             <Label htmlFor="password" className="text-sm font-medium">
-              Password
+              পাসওয়ার্ড
             </Label>
             <div className="relative">
               <Input
@@ -196,7 +209,7 @@ export function SignInForm({
                 name="password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
-                placeholder="Enter your password"
+                placeholder="আপনার পাসওয়ার্ড লিখুন"
                 value={values.password}
                 onChange={(event) => updateField("password", event.target.value)}
                 aria-invalid={Boolean(errors.password)}
@@ -210,7 +223,7 @@ export function SignInForm({
                 type="button"
                 onClick={() => setShowPassword((current) => !current)}
                 className="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান"}
               >
                 {showPassword ? (
                   <EyeOff className="size-4" />
@@ -238,10 +251,10 @@ export function SignInForm({
             {isSubmitting ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
-                Signing in...
+                সাইন ইন হচ্ছে...
               </>
             ) : (
-              "Sign in"
+              "সাইন ইন করুন"
             )}
           </Button>
         </form>
@@ -249,12 +262,12 @@ export function SignInForm({
 
       <CardFooter className="justify-center border-t border-border bg-muted/40 px-6 py-4 sm:px-8">
         <p className="text-sm text-muted-foreground">
-          New to Hater Kache?{" "}
+          {BRAND_NAME}-এ নতুন?{" "}
           <Link
             href="/sign-up"
             className="font-semibold text-primary hover:underline"
           >
-            Create an account
+            অ্যাকাউন্ট তৈরি করুন
           </Link>
         </p>
       </CardFooter>

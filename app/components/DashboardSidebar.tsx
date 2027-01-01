@@ -42,61 +42,61 @@ type MenuItem = {
 
 const menuItemsByRole: Record<DashboardRole, MenuItem[]> = {
   customer: [
-    { name: "Dashboard", url: "/dashboard/customer", icon: LayoutDashboard },
+    { name: "ড্যাশবোর্ড", url: "/dashboard/customer", icon: LayoutDashboard },
     {
-      name: "My Bookings",
+      name: "আমার বুকিং",
       url: "/dashboard/customer/bookings",
       icon: CalendarCheck,
     },
-    { name: "Payments", url: "/dashboard/customer/payments", icon: CreditCard },
-    { name: "Update profile", url: "/dashboard", icon: UserRound },
+    { name: "পেমেন্টসমূহ", url: "/dashboard/customer/payments", icon: CreditCard },
+    { name: "প্রোফাইল আপডেট", url: "/dashboard", icon: UserRound },
   ],
   technician: [
     {
-      name: "Dashboard",
+      name: "ড্যাশবোর্ড",
       url: "/dashboard/technician",
       icon: LayoutDashboard,
     },
     {
-      name: "Add Service",
+      name: "সার্ভিস যোগ করুন",
       url: "/dashboard/technician/add-service",
       icon: PlusCircle,
     },
     {
-      name: "My Services",
+      name: "আমার সার্ভিসসমূহ",
       url: "/dashboard/technician/my-services",
       icon: Wrench,
     },
     {
-      name: "Service Requests",
+      name: "সার্ভিস রিকোয়েস্ট",
       url: "/dashboard/technician/requests",
       icon: Inbox,
     },
-    { name: "Update profile", url: "/dashboard", icon: UserRound },
+    { name: "প্রোফাইল আপডেট", url: "/dashboard", icon: UserRound },
   ],
   admin: [
-    { name: "Dashboard", url: "/dashboard/admin", icon: LayoutDashboard },
-    { name: "User Management", url: "/dashboard/admin/users", icon: UsersRound },
-    { name: "Service Management", url: "/dashboard/admin/services", icon: Wrench },
-    { name: "Categories", url: "/dashboard/admin/categories", icon: Tags },
+    { name: "ড্যাশবোর্ড", url: "/dashboard/admin", icon: LayoutDashboard },
+    { name: "ব্যবহারকারী ব্যবস্থাপনা", url: "/dashboard/admin/users", icon: UsersRound },
+    { name: "সার্ভিস ব্যবস্থাপনা", url: "/dashboard/admin/services", icon: Wrench },
+    { name: "ক্যাটাগরি", url: "/dashboard/admin/categories", icon: Tags },
     {
-      name: "Booking Management",
+      name: "বুকিং ব্যবস্থাপনা",
       url: "/dashboard/admin/bookings",
       icon: CalendarCheck,
     },
     {
-      name: "Transactions",
+      name: "লেনদেন",
       url: "/dashboard/admin/transactions",
       icon: ReceiptText,
     },
-    { name: "Update profile", url: "/dashboard", icon: UserRound },
+    { name: "প্রোফাইল আপডেট", url: "/dashboard", icon: UserRound },
   ],
 };
 
 const roleLabels: Record<DashboardRole, string> = {
-  customer: "Customer",
-  technician: "Technician",
-  admin: "Admin",
+  customer: "গ্রাহক",
+  technician: "টেকনিশিয়ান",
+  admin: "অ্যাডমিন",
 };
 
 export function DashboardSidebar() {
@@ -122,7 +122,7 @@ export function DashboardSidebar() {
       <SidebarHeader className="px-3 pb-2 pt-4">
         <Link
           href="/"
-          aria-label="Back to Hater Kache home"
+          aria-label="হাতের কাছে হোমপেজে ফিরে যান"
           className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
@@ -130,10 +130,10 @@ export function DashboardSidebar() {
           </span>
           <span className="min-w-0 group-data-[collapsible=icon]:hidden">
             <span className="block text-base font-bold tracking-tight text-foreground">
-              Hater Kache
+              হাতের কাছে
             </span>
             <span className="block text-[11px] font-medium text-muted-foreground">
-              {roleLabels[role]} panel
+              {roleLabels[role]} প্যানেল
             </span>
           </span>
         </Link>
@@ -171,12 +171,12 @@ export function DashboardSidebar() {
         <SidebarMenu className="gap-1">
           <SidebarMenuItem>
             <SidebarMenuButton
-              render={<Link href="/" title="Back to site" />}
-              tooltip="Back to site"
+              render={<Link href="/" title="সাইটে ফিরে যান" />}
+              tooltip="সাইটে ফিরে যান"
               className="h-9 rounded-xl px-3 text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground"
             >
               <ChevronLeft className="size-4 shrink-0" />
-              <span>Back to site</span>
+              <span>সাইটে ফিরে যান</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
@@ -185,20 +185,20 @@ export function DashboardSidebar() {
               <SidebarMenuButton
                 type="button"
                 onClick={handleSignOut}
-                tooltip="Sign out"
+                tooltip="সাইন আউট"
                 className="h-9 rounded-xl px-3 text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground"
               >
                 <LogOut className="size-4 shrink-0" />
-                <span>Sign out</span>
+                <span>সাইন আউট</span>
               </SidebarMenuButton>
             ) : (
               <SidebarMenuButton
-                render={<Link href="/sign-in" title="Sign in" />}
-                tooltip="Sign in"
+                render={<Link href="/sign-in" title="সাইন ইন" />}
+                tooltip="সাইন ইন"
                 className="h-9 rounded-xl px-3 text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground"
               >
                 <UserRound className="size-4 shrink-0" />
-                <span>Sign in</span>
+                <span>সাইন ইন</span>
               </SidebarMenuButton>
             )}
           </SidebarMenuItem>

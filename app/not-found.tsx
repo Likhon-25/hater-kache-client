@@ -18,16 +18,16 @@ export default function NotFound() {
         </span>
 
         <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-primary">
-          404 — Not found
+          404 — খুঁজে পাওয়া যায়নি
         </p>
 
         <h1 className="mt-2 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          We couldn&apos;t find that page
+          পেজটি খুঁজে পাওয়া যায়নি
         </h1>
 
         <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-          The service you are looking for may have been removed, is waiting for
-          admin approval, or is currently unavailable.
+          আপনি যে সার্ভিসটি খুঁজছেন সেটি সরিয়ে ফেলা হয়েছে, অ্যাডমিনের অনুমোদনের
+          অপেক্ষায় আছে, বা এখনো পাওয়া যাচ্ছে না।
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -35,7 +35,7 @@ export default function NotFound() {
             href="/services"
             className={cn(buttonVariants(), "h-11 rounded-xl px-5")}
           >
-            Browse services
+            সার্ভিসসমূহ দেখুন
           </Link>
           <Link
             href="/"
@@ -44,7 +44,7 @@ export default function NotFound() {
               "h-11 rounded-xl border-brand-200 bg-card px-5 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
             )}
           >
-            Back to home
+            হোমে ফিরুন
           </Link>
         </div>
       </div>

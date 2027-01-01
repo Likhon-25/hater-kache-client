@@ -21,6 +21,11 @@ import { RequestRepairButton } from "@/components/services/request-repair-button
 import { ServiceImage } from "@/components/services/service-image";
 import { getServiceById } from "@/lib/actions/services";
 import { auth } from "@/lib/auth";
+import {
+  BRAND_NAME,
+  categoryLabel,
+  serviceModeLabel,
+} from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export const instant = false;
@@ -44,7 +49,7 @@ export default async function ServiceDetailsPage({
 
   const ModeIcon = service.serviceMode === "Shop Drop-off" ? Store : Home;
   const technicianName = getTechnicianName(service.technicianName);
-  const technicianBio = `A trusted Hater Kache technician serving ${service.serviceArea}. Specialises in ${service.category.toLowerCase()} services with transparent pricing and admin-approved listings.`;
+  const technicianBio = `একজন বিশ্বস্ত হাতের কাছে টেকনিশিয়ান, যিনি ${service.serviceArea} এলাকায় সেবা দেন। স্বচ্ছ মূল্য ও অ্যাডমিন-অনুমোদিত তালিকাসহ ${categoryLabel(service.category)} সার্ভিসে বিশেষজ্ঞ।`;
 
   // Repair requests are for customers only. Technicians and admins see the
   // button disabled, and logged-out visitors are sent to sign in first.
@@ -68,18 +73,18 @@ export default async function ServiceDetailsPage({
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         {/* Breadcrumb */}
         <nav
-          aria-label="Breadcrumb"
+          aria-label="ব্রেডক্রাম্ব"
           className="flex items-center gap-1.5 text-xs text-muted-foreground"
         >
           <Link href="/" className="transition-colors hover:text-primary">
-            Home
+            হোম
           </Link>
           <span aria-hidden>/</span>
           <Link
             href="/services"
             className="transition-colors hover:text-primary"
           >
-            Services
+            সার্ভিসসমূহ
           </Link>
           <span aria-hidden>/</span>
           <span className="max-w-48 truncate font-medium text-foreground sm:max-w-xs">
@@ -98,7 +103,7 @@ export default async function ServiceDetailsPage({
             />
 
             <Badge className="absolute left-4 top-4 border-white/70 bg-white/90 text-brand-700 shadow-sm backdrop-blur hover:bg-white/90">
-              {service.category}
+              {categoryLabel(service.category)}
             </Badge>
           </div>
 
@@ -110,14 +115,14 @@ export default async function ServiceDetailsPage({
                 className="border-emerald-200 bg-emerald-50 text-emerald-700"
               >
                 <BadgeCheck />
-                Approved &amp; available
+                অনুমোদিত ও উপলব্ধ
               </Badge>
               <Badge
                 variant="outline"
                 className="border-brand-200 bg-brand-50 text-brand-700"
               >
                 <ModeIcon className="size-3" />
-                {service.serviceMode}
+                {serviceModeLabel(service.serviceMode)}
               </Badge>
             </div>
 
@@ -144,13 +149,13 @@ export default async function ServiceDetailsPage({
             <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-brand-100 bg-brand-50/60 p-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                  Starting price
+                  শুরুর মূল্য
                 </p>
                 <p className="text-2xl font-extrabold leading-tight text-primary">
                   ${service.basePrice}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Final price may vary after inspection.
+                  পরীক্ষা করার পর চূড়ান্ত মূল্য ভিন্ন হতে পারে।
                 </p>
               </div>
               <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-card text-primary shadow-sm">
@@ -177,11 +182,11 @@ export default async function ServiceDetailsPage({
                     className="h-11 w-full gap-2 rounded-xl text-sm font-semibold"
                   >
                     <Wrench className="size-4" />
-                    Request Repair
+                    রিপেয়ার রিকোয়েস্ট করুন
                   </Button>
                   <p className="flex items-center justify-center gap-1.5 text-center text-xs font-medium text-muted-foreground">
                     <Info className="size-3.5 shrink-0" />
-                    Only customers can request a repair.
+                    শুধু গ্রাহকরাই রিপেয়ার রিকোয়েস্ট করতে পারবেন।
                   </p>
                 </div>
               ) : (
@@ -193,7 +198,7 @@ export default async function ServiceDetailsPage({
                   )}
                 >
                   <Wrench className="size-4" />
-                  Request Repair
+                  রিপেয়ার রিকোয়েস্ট করুন
                 </Link>
               )}
             </div>
@@ -207,7 +212,7 @@ export default async function ServiceDetailsPage({
                 )}
               >
                 <ArrowLeft className="size-4" />
-                Back to all services
+                সার্ভিসসমূহে ফিরে যান
               </Link>
             </div>
           </div>
@@ -217,27 +222,27 @@ export default async function ServiceDetailsPage({
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           <div className="rounded-3xl border border-brand-100 bg-card p-5 shadow-sm sm:p-6 lg:col-span-2">
             <h2 className="text-base font-bold text-foreground">
-              Service details
+              সার্ভিসের বিবরণ
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <DetailItem
                 icon={ModeIcon}
-                label="Service mode"
-                value={service.serviceMode}
+                label="সার্ভিসের ধরন"
+                value={serviceModeLabel(service.serviceMode)}
               />
               <DetailItem
                 icon={MapPin}
-                label="Service area"
+                label="সার্ভিস এলাকা"
                 value={service.serviceArea}
               />
               <DetailItem
                 icon={Clock}
-                label="Estimated duration"
+                label="আনুমানিক সময়"
                 value={service.estimatedDuration}
               />
               <DetailItem
                 icon={DollarSign}
-                label="Starting price"
+                label="শুরুর মূল্য"
                 value={`$${service.basePrice}`}
               />
             </div>
@@ -246,7 +251,7 @@ export default async function ServiceDetailsPage({
           {/* Technician summary */}
           <div className="rounded-3xl border border-brand-100 bg-card p-5 shadow-sm sm:p-6">
             <h2 className="text-base font-bold text-foreground">
-              Your technician
+              আপনার টেকনিশিয়ান
             </h2>
 
             <div className="mt-4 flex items-center gap-3">
@@ -267,7 +272,7 @@ export default async function ServiceDetailsPage({
                   {technicianName}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Hater Kache technician
+                  হাতের কাছে টেকনিশিয়ান
                 </p>
               </div>
             </div>
@@ -275,11 +280,11 @@ export default async function ServiceDetailsPage({
             <div className="mt-4 space-y-2 text-xs text-muted-foreground">
               <p className="flex items-center gap-1.5">
                 <MapPin className="size-3.5 shrink-0 text-primary" />
-                Serves {service.serviceArea}
+                {service.serviceArea} এলাকায় সেবা দেন
               </p>
               <p className="flex items-center gap-1.5">
                 <ShieldCheck className="size-3.5 shrink-0 text-primary" />
-                Admin-approved service
+                অ্যাডমিন-অনুমোদিত সার্ভিস
               </p>
             </div>
 
@@ -323,7 +328,7 @@ function getTechnicianName(name: string) {
   const value = name.trim();
 
   if (!value) {
-    return "Hater Kache Technician";
+    return `${BRAND_NAME} টেকনিশিয়ান`;
   }
 
   return value.charAt(0).toUpperCase() + value.slice(1);

@@ -25,33 +25,38 @@ import {
   type BookingStatus,
 } from "@/lib/actions/bookings";
 import { cn } from "@/lib/utils";
+import {
+  BOOKING_STATUS_LABELS,
+  BRAND_NAME,
+  categoryLabel,
+} from "@/lib/i18n";
 
 const statusStyles: Record<
   BookingStatus,
   { label: string; className: string }
 > = {
   requested: {
-    label: "Requested",
+    label: BOOKING_STATUS_LABELS.requested,
     className: "border-brand-200 bg-brand-50 text-brand-700",
   },
   accepted: {
-    label: "Accepted",
+    label: BOOKING_STATUS_LABELS.accepted,
     className: "border-purple-200 bg-purple-50 text-purple-700",
   },
   "in-progress": {
-    label: "In Progress",
+    label: BOOKING_STATUS_LABELS["in-progress"],
     className: "border-amber-200 bg-amber-50 text-amber-700",
   },
   completed: {
-    label: "Completed",
+    label: BOOKING_STATUS_LABELS.completed,
     className: "border-emerald-200 bg-emerald-50 text-emerald-700",
   },
   rejected: {
-    label: "Rejected",
+    label: BOOKING_STATUS_LABELS.rejected,
     className: "border-rose-200 bg-rose-50 text-rose-700",
   },
   cancelled: {
-    label: "Cancelled",
+    label: BOOKING_STATUS_LABELS.cancelled,
     className: "border-cool-200 bg-cool-100 text-cool-600",
   },
 };
@@ -92,19 +97,19 @@ export default function AdminDashboard() {
         setHasStatsError(false);
       } else {
         setHasStatsError(true);
-        toast.error("Could not load dashboard stats.");
+        toast.error("ড্যাশবোর্ডের পরিসংখ্যান লোড করা যায়নি।");
       }
 
       if (servicesResult.status === "fulfilled") {
         setPendingServices(servicesResult.value);
       } else {
-        toast.error("Could not load services waiting for review.");
+        toast.error("পর্যালোচনার অপেক্ষায় থাকা সার্ভিসগুলো লোড করা যায়নি।");
       }
 
       if (bookingsResult.status === "fulfilled") {
         setBookings(bookingsResult.value);
       } else {
-        toast.error("Could not load latest bookings.");
+        toast.error("সাম্প্রতিক বুকিংগুলো লোড করা যায়নি।");
       }
 
       setIsLoading(false);
@@ -119,22 +124,22 @@ export default function AdminDashboard() {
 
   const statCards = [
     {
-      label: "Total Users",
+      label: "মোট ব্যবহারকারী",
       value: stats?.totalUsers,
       icon: UsersRound,
-      hint: "All customer and technician accounts",
+      hint: "সব গ্রাহক ও টেকনিশিয়ান অ্যাকাউন্ট",
     },
     {
-      label: "Total Technicians",
+      label: "মোট টেকনিশিয়ান",
       value: stats?.totalTechnicians,
       icon: HardHat,
-      hint: "Registered technicians on Hater Kache",
+      hint: `${BRAND_NAME}-এ নিবন্ধিত টেকনিশিয়ান`,
     },
     {
-      label: "Pending Services",
+      label: "অপেক্ষমাণ সার্ভিস",
       value: stats?.pendingServices,
       icon: Clock,
-      hint: "Services waiting for your approval",
+      hint: "আপনার অনুমোদনের অপেক্ষায় থাকা সার্ভিস",
     },
   ];
 
@@ -165,9 +170,9 @@ export default function AdminDashboard() {
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Admin dashboard"
-        title="Manage the Hater Kache marketplace."
-        description="A simple control centre for users, services, bookings, and transactions."
+        eyebrow="অ্যাডমিন ড্যাশবোর্ড"
+        title={`${BRAND_NAME} মার্কেটপ্লেস পরিচালনা করুন।`}
+        description="ব্যবহারকারী, সার্ভিস, বুকিং ও লেনদেনের জন্য একটি সহজ নিয়ন্ত্রণকেন্দ্র।"
         icon={ShieldCheck}
       />
 
@@ -176,17 +181,17 @@ export default function AdminDashboard() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold tracking-tight text-foreground sm:text-base">
-              Revenue
+              আয়ের সারসংক্ষেপ
             </h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Money collected from customers and paid out to technicians.
+              গ্রাহকদের কাছ থেকে আদায় করা এবং টেকনিশিয়ানদের পরিশোধ করা অর্থ।
             </p>
           </div>
           <Link
             href="/dashboard/admin/transactions"
             className="shrink-0 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 hover:underline"
           >
-            All transactions
+            সব লেনদেন
           </Link>
         </div>
 
@@ -206,7 +211,7 @@ export default function AdminDashboard() {
                 <CircleDollarSign className="size-4" />
               </span>
               <p className="text-xs font-semibold uppercase tracking-wide text-white/80">
-                Total revenue
+                মোট আয়
               </p>
             </div>
             <p className="relative mt-3 text-3xl font-bold tracking-tight">
@@ -214,25 +219,23 @@ export default function AdminDashboard() {
             </p>
             <p className="relative mt-1 text-xs text-white/80">
               {stats?.totalPayments
-                ? `From ${stats.totalPayments} ${
-                    stats.totalPayments === 1 ? "payment" : "payments"
-                  }`
-                : "No payments yet"}
+                ? `${stats.totalPayments}টি পেমেন্ট থেকে`
+                : "এখনো কোনো পেমেন্ট নেই"}
             </p>
           </div>
 
           <DashboardStatCard
-            label="Payments received"
+            label="প্রাপ্ত পেমেন্ট"
             value={paymentsValue}
             icon={ReceiptText}
-            hint="Completed customer payments"
+            hint="সম্পন্ন গ্রাহক পেমেন্ট"
           />
 
           <DashboardStatCard
-            label="Paying customers"
+            label="পেমেন্টকারী গ্রাহক"
             value={customersValue}
             icon={Wallet}
-            hint="Customers who have paid at least once"
+            hint="যারা অন্তত একবার পেমেন্ট করেছেন এমন গ্রাহক"
           />
         </div>
       </section>
@@ -260,24 +263,24 @@ export default function AdminDashboard() {
         <section className="rounded-2xl border border-brand-100 bg-card p-5 shadow-sm sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-base font-bold tracking-tight text-foreground sm:text-lg">
-              Services waiting for review
+              পর্যালোচনার অপেক্ষায় থাকা সার্ভিস
             </h2>
             <Link
               href="/dashboard/admin/services"
               className="shrink-0 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 hover:underline"
             >
-              Review services
+              সার্ভিস পর্যালোচনা করুন
             </Link>
           </div>
 
           <div className="mt-4 divide-y divide-brand-100">
             {isLoading ? (
               <p className="py-6 text-center text-sm text-muted-foreground">
-                Loading services...
+                সার্ভিসগুলো লোড হচ্ছে...
               </p>
             ) : latestPending.length === 0 ? (
               <p className="py-6 text-center text-sm text-muted-foreground">
-                No services are waiting for review.
+                পর্যালোচনার অপেক্ষায় কোনো সার্ভিস নেই।
               </p>
             ) : (
               latestPending.map((service) => (
@@ -290,7 +293,7 @@ export default function AdminDashboard() {
                       {service.title}
                     </p>
                     <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-sm">
-                      {service.technicianName}, {service.category}
+                      {service.technicianName}, {categoryLabel(service.category)}
                     </p>
                   </div>
                   <span className="shrink-0 text-sm font-semibold text-foreground sm:text-base">
@@ -306,24 +309,24 @@ export default function AdminDashboard() {
         <section className="rounded-2xl border border-brand-100 bg-card p-5 shadow-sm sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-base font-bold tracking-tight text-foreground sm:text-lg">
-              Latest bookings
+              সাম্প্রতিক বুকিং
             </h2>
             <Link
               href="/dashboard/admin/bookings"
               className="shrink-0 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 hover:underline"
             >
-              All bookings
+              সব বুকিং
             </Link>
           </div>
 
           <div className="mt-4 divide-y divide-brand-100">
             {isLoading ? (
               <p className="py-6 text-center text-sm text-muted-foreground">
-                Loading bookings...
+                বুকিংগুলো লোড হচ্ছে...
               </p>
             ) : latestBookings.length === 0 ? (
               <p className="py-6 text-center text-sm text-muted-foreground">
-                No bookings yet.
+                এখনো কোনো বুকিং নেই।
               </p>
             ) : (
               latestBookings.map((booking) => {
@@ -339,7 +342,7 @@ export default function AdminDashboard() {
                         {booking.serviceTitle}
                       </p>
                       <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-sm">
-                        {booking.customerName} with {booking.technicianName}
+                        {booking.customerName}-এর সঙ্গে {booking.technicianName}
                       </p>
                     </div>
                     <span

@@ -13,7 +13,7 @@ export async function getCategories() {
   });
 
   if (!response.ok) {
-    throw new Error("Could not load categories. Please try again.");
+    throw new Error("ক্যাটাগরিসমূহ লোড করা যায়নি। আবার চেষ্টা করুন।");
   }
 
   return (await response.json()) as Category[];

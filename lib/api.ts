@@ -1,5 +1,11 @@
 // Small helper that calls the Express API with the signed-in user's JWT.
 
+import {
+  NETWORK_ERROR_MESSAGE,
+  SESSION_EXPIRED_MESSAGE,
+  translateMessage,
+} from "@/lib/i18n";
+
 let token = "";
 let tokenExpiresAt = 0;
 
@@ -12,7 +18,7 @@ async function getToken(): Promise<string> {
   const res = await fetch("/api/auth/token", { cache: "no-store" });
 
   if (!res.ok) {
-    throw new Error("Your session has expired. Please sign in again.");
+    throw new Error(SESSION_EXPIRED_MESSAGE);
   }
 
   const data = await res.json();
@@ -67,24 +73,17 @@ export async function apiRequest<T>(
   try {
     response = await authFetch(path, options);
   } catch (error) {
-    if (
-      error instanceof Error &&
-      error.message.includes("Please sign in again")
-    ) {
+    if (error instanceof Error && error.message === SESSION_EXPIRED_MESSAGE) {
       throw error;
     }
 
-    throw new Error(
-      "Could not reach the server. Please make sure the backend is running."
-    );
+    throw new Error(NETWORK_ERROR_MESSAGE);
   }
 
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(
-      data?.message || "Something went wrong. Please try again."
-    );
+    throw new Error(translateMessage(data?.message));
   }
 
   return data as T;

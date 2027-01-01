@@ -24,6 +24,7 @@ import {
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-ui";
 import { getAllPayments, type Payment } from "@/lib/actions/bookings";
 import { cn } from "@/lib/utils";
+import { BRAND_NAME, DATE_LOCALE, translateMessage } from "@/lib/i18n";
 
 function formatMoney(value: number) {
   const amount = Number(value || 0);
@@ -41,7 +42,7 @@ function formatDate(value?: string) {
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return date.toLocaleDateString("en-GB", {
+  return date.toLocaleDateString(DATE_LOCALE, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -74,9 +75,10 @@ export default function AdminTransactionsPage() {
         if (!cancelled) {
           setHasError(true);
           toast.error(
-            error instanceof Error
-              ? error.message
-              : "Could not load transactions."
+            translateMessage(
+              error instanceof Error ? error.message : undefined,
+              "লেনদেনসমূহ লোড করা যায়নি।"
+            )
           );
         }
       } finally {
@@ -105,19 +107,19 @@ export default function AdminTransactionsPage() {
 
   const statCards = [
     {
-      label: "Total revenue",
+      label: "মোট আয়",
       value: formatMoney(totalRevenue),
       icon: CircleDollarSign,
       featured: true,
     },
     {
-      label: "Payments",
+      label: "পেমেন্টসমূহ",
       value: String(payments.length),
       icon: CreditCard,
       featured: false,
     },
     {
-      label: "Average job",
+      label: "গড় কাজ",
       value: formatMoney(averageJob),
       icon: TrendingUp,
       featured: false,
@@ -127,9 +129,9 @@ export default function AdminTransactionsPage() {
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Admin · Transactions"
-        title="Transactions"
-        description="Every payment received on Hater Kache. This is a read-only record of money collected from customers."
+        eyebrow="অ্যাডমিন · লেনদেন"
+        title="লেনদেন"
+        description={`${BRAND_NAME}-এ প্রাপ্ত প্রতিটি পেমেন্ট। গ্রাহকদের থেকে আদায় করা অর্থের একটি শুধু-পাঠ রেকর্ড।`}
         icon={ReceiptText}
       />
 
@@ -185,10 +187,10 @@ export default function AdminTransactionsPage() {
       <div className="mt-6 flex items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-bold tracking-tight text-foreground sm:text-base">
-            Payment history
+            পেমেন্টের ইতিহাস
           </h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            Newest payments first.
+            সর্বশেষ পেমেন্ট আগে।
           </p>
         </div>
 
@@ -201,7 +203,7 @@ export default function AdminTransactionsPage() {
           className="shrink-0 rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800"
         >
           <RefreshCw className={cn("size-3.5", isLoading && "animate-spin")} />
-          Refresh
+          রিফ্রেশ
         </Button>
       </div>
 
@@ -209,12 +211,12 @@ export default function AdminTransactionsPage() {
         <Table className="min-w-[980px]">
           <TableHeader>
             <TableRow className="border-brand-100 bg-brand-50/50 hover:bg-brand-50/50">
-              <TableHead className="pl-5 sm:pl-6">Customer</TableHead>
-              <TableHead>Technician</TableHead>
-              <TableHead>Service</TableHead>
-              <TableHead>Amount</TableHead>
-              <TableHead>Transaction ID</TableHead>
-              <TableHead className="pr-5 sm:pr-6">Date</TableHead>
+              <TableHead className="pl-5 sm:pl-6">গ্রাহক</TableHead>
+              <TableHead>টেকনিশিয়ান</TableHead>
+              <TableHead>সার্ভিস</TableHead>
+              <TableHead>পরিমাণ</TableHead>
+              <TableHead>ট্রানজেকশন আইডি</TableHead>
+              <TableHead className="pr-5 sm:pr-6">তারিখ</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -224,7 +226,7 @@ export default function AdminTransactionsPage() {
                 <TableCell colSpan={6} className="py-12 text-center">
                   <Loader2 className="mx-auto size-5 animate-spin text-brand-500" />
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Loading transactions...
+                    লেনদেন লোড হচ্ছে...
                   </p>
                 </TableCell>
               </TableRow>
@@ -232,10 +234,10 @@ export default function AdminTransactionsPage() {
               <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={6} className="py-12 text-center">
                   <p className="text-sm font-semibold text-foreground">
-                    Could not load transactions
+                    লেনদেনসমূহ লোড করা যায়নি
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Please check your connection and try again.
+                    আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।
                   </p>
                   <Button
                     type="button"
@@ -245,7 +247,7 @@ export default function AdminTransactionsPage() {
                     className="mt-4 gap-1.5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                   >
                     <RefreshCw className="size-3.5" />
-                    Try again
+                    আবার চেষ্টা করুন
                   </Button>
                 </TableCell>
               </TableRow>
@@ -256,10 +258,10 @@ export default function AdminTransactionsPage() {
                     <Inbox className="size-5" />
                   </span>
                   <p className="mt-3 text-sm font-semibold text-foreground">
-                    No payments yet
+                    এখনো কোনো লেনদেন নেই
                   </p>
                   <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
-                    Payments collected from completed bookings will appear here.
+                    সম্পন্ন বুকিং থেকে আদায় করা পেমেন্ট এখানে দেখা যাবে।
                   </p>
                 </TableCell>
               </TableRow>
@@ -274,7 +276,7 @@ export default function AdminTransactionsPage() {
                       className="max-w-[170px] truncate text-sm font-semibold text-foreground"
                       title={payment.customerName}
                     >
-                      {payment.customerName || "Unknown customer"}
+                      {payment.customerName || "অজানা গ্রাহক"}
                     </p>
                     <p
                       className="mt-0.5 max-w-[170px] truncate text-xs text-muted-foreground"
@@ -289,7 +291,7 @@ export default function AdminTransactionsPage() {
                       className="max-w-[160px] truncate text-sm font-medium text-foreground"
                       title={payment.technicianName}
                     >
-                      {payment.technicianName || "Unknown technician"}
+                      {payment.technicianName || "অজানা টেকনিশিয়ান"}
                     </p>
                     <p
                       className="mt-0.5 max-w-[160px] truncate text-xs text-muted-foreground"
@@ -332,9 +334,8 @@ export default function AdminTransactionsPage() {
       </div>
 
       <p className="mt-4 text-xs text-muted-foreground">
-        Showing {payments.length}{" "}
-        {payments.length === 1 ? "transaction" : "transactions"} · Read-only
-        record of payments collected through Stripe.
+        {payments.length}টি লেনদেন দেখানো হচ্ছে · Stripe-এর মাধ্যমে আদায় করা
+        পেমেন্টের শুধু-পাঠ রেকর্ড।
       </p>
     </div>
   );

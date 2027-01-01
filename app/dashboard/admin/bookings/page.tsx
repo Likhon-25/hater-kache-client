@@ -26,17 +26,24 @@ import {
   type PaymentStatus,
 } from "@/lib/actions/bookings";
 import { cn } from "@/lib/utils";
+import {
+  BOOKING_STATUS_LABELS,
+  categoryLabel,
+  DATE_LOCALE,
+  PAYMENT_STATUS_LABELS,
+  translateMessage,
+} from "@/lib/i18n";
 
 type StatusFilter = "all" | BookingStatus;
 
 const filterTabs: { id: StatusFilter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "requested", label: "Requested" },
-  { id: "accepted", label: "Accepted" },
-  { id: "in-progress", label: "In Progress" },
-  { id: "completed", label: "Completed" },
-  { id: "rejected", label: "Rejected" },
-  { id: "cancelled", label: "Cancelled" },
+  { id: "all", label: "সব" },
+  { id: "requested", label: "অপেক্ষমাণ" },
+  { id: "accepted", label: "গৃহীত" },
+  { id: "in-progress", label: "কাজ চলছে" },
+  { id: "completed", label: "সম্পন্ন" },
+  { id: "rejected", label: "প্রত্যাখ্যাত" },
+  { id: "cancelled", label: "বাতিল" },
 ];
 
 const statusStyles: Record<
@@ -44,32 +51,32 @@ const statusStyles: Record<
   { label: string; className: string; dot: string }
 > = {
   requested: {
-    label: "Requested",
+    label: BOOKING_STATUS_LABELS.requested,
     className: "border-brand-200 bg-brand-50 text-brand-700",
     dot: "bg-brand-500",
   },
   accepted: {
-    label: "Accepted",
+    label: BOOKING_STATUS_LABELS.accepted,
     className: "border-purple-200 bg-purple-50 text-purple-700",
     dot: "bg-purple-500",
   },
   "in-progress": {
-    label: "In Progress",
+    label: BOOKING_STATUS_LABELS["in-progress"],
     className: "border-amber-200 bg-amber-50 text-amber-700",
     dot: "bg-amber-500",
   },
   completed: {
-    label: "Completed",
+    label: BOOKING_STATUS_LABELS.completed,
     className: "border-emerald-200 bg-emerald-50 text-emerald-700",
     dot: "bg-emerald-500",
   },
   rejected: {
-    label: "Rejected",
+    label: BOOKING_STATUS_LABELS.rejected,
     className: "border-rose-200 bg-rose-50 text-rose-700",
     dot: "bg-rose-500",
   },
   cancelled: {
-    label: "Cancelled",
+    label: BOOKING_STATUS_LABELS.cancelled,
     className: "border-cool-200 bg-cool-100 text-cool-600",
     dot: "bg-cool-400",
   },
@@ -80,12 +87,12 @@ const paymentStyles: Record<
   { label: string; className: string; dot: string }
 > = {
   unpaid: {
-    label: "Unpaid",
+    label: PAYMENT_STATUS_LABELS.unpaid,
     className: "border-rose-200 bg-rose-50 text-rose-700",
     dot: "bg-rose-500",
   },
   paid: {
-    label: "Paid",
+    label: PAYMENT_STATUS_LABELS.paid,
     className: "border-emerald-200 bg-emerald-50 text-emerald-700",
     dot: "bg-emerald-500",
   },
@@ -98,7 +105,7 @@ function formatDate(value?: string) {
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return date.toLocaleDateString("en-GB", {
+  return date.toLocaleDateString(DATE_LOCALE, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -142,9 +149,10 @@ export default function AdminBookingsPage() {
         if (!cancelled) {
           setHasError(true);
           toast.error(
-            error instanceof Error
-              ? error.message
-              : "Could not load bookings."
+            translateMessage(
+              error instanceof Error ? error.message : undefined,
+              "বুকিংসমূহ লোড করা যায়নি।"
+            )
           );
         }
       } finally {
@@ -180,9 +188,9 @@ export default function AdminBookingsPage() {
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Admin · Bookings"
-        title="All bookings"
-        description="Every repair job on the platform. This is a read-only view, so bookings cannot be changed from here."
+        eyebrow="অ্যাডমিন · বুকিং"
+        title="সব বুকিং"
+        description="প্ল্যাটফর্মের সব মেরামত কাজ। এটি একটি শুধু-পাঠ উপস্থাপনা, তাই এখান থেকে বুকিং পরিবর্তন করা যায় না।"
         icon={CalendarCheck}
       />
 
@@ -229,7 +237,7 @@ export default function AdminBookingsPage() {
           className="shrink-0 self-start rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800 sm:self-auto"
         >
           <RefreshCw className={cn("size-3.5", isLoading && "animate-spin")} />
-          Refresh
+          রিফ্রেশ
         </Button>
       </div>
 
@@ -237,15 +245,15 @@ export default function AdminBookingsPage() {
         <Table className="min-w-[1040px]">
           <TableHeader>
             <TableRow className="border-brand-100 bg-brand-50/50 hover:bg-brand-50/50">
-              <TableHead className="pl-5 sm:pl-6">Ticket</TableHead>
-              <TableHead>Service</TableHead>
-              <TableHead>Customer</TableHead>
-              <TableHead>Technician</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Payment</TableHead>
+              <TableHead className="pl-5 sm:pl-6">টিকিট</TableHead>
+              <TableHead>সার্ভিস</TableHead>
+              <TableHead>গ্রাহক</TableHead>
+              <TableHead>টেকনিশিয়ান</TableHead>
+              <TableHead>তারিখ</TableHead>
+              <TableHead>অবস্থা</TableHead>
+              <TableHead>পেমেন্ট</TableHead>
               <TableHead className="pr-5 text-right sm:pr-6">
-                Amount
+                পরিমাণ
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -256,7 +264,7 @@ export default function AdminBookingsPage() {
                 <TableCell colSpan={8} className="py-12 text-center">
                   <Loader2 className="mx-auto size-5 animate-spin text-brand-500" />
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Loading bookings...
+                    বুকিংসমূহ লোড হচ্ছে...
                   </p>
                 </TableCell>
               </TableRow>
@@ -264,10 +272,10 @@ export default function AdminBookingsPage() {
               <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={8} className="py-12 text-center">
                   <p className="text-sm font-semibold text-foreground">
-                    Could not load bookings
+                    বুকিংসমূহ লোড করা যায়নি
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Please check your connection and try again.
+                    আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।
                   </p>
                   <Button
                     type="button"
@@ -277,7 +285,7 @@ export default function AdminBookingsPage() {
                     className="mt-4 gap-1.5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                   >
                     <RefreshCw className="size-3.5" />
-                    Try again
+                    আবার চেষ্টা করুন
                   </Button>
                 </TableCell>
               </TableRow>
@@ -289,13 +297,13 @@ export default function AdminBookingsPage() {
                   </span>
                   <p className="mt-3 text-sm font-semibold text-foreground">
                     {bookings.length === 0
-                      ? "No bookings yet"
-                      : `No ${activeTab.label.toLowerCase()} bookings`}
+                      ? "এখনো কোনো বুকিং নেই"
+                      : `"${activeTab.label}" অবস্থার কোনো বুকিং পাওয়া যায়নি`}
                   </p>
                   <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground">
                     {bookings.length === 0
-                      ? "Repair requests from customers will appear here."
-                      : "Try a different status filter to see other bookings."}
+                      ? "গ্রাহকদের মেরামতের রিকোয়েস্ট এখানে দেখা যাবে।"
+                      : "অন্য বুকিং দেখতে ভিন্ন অবস্থার ফিল্টার ব্যবহার করুন।"}
                   </p>
                 </TableCell>
               </TableRow>
@@ -321,7 +329,7 @@ export default function AdminBookingsPage() {
                         {booking.serviceTitle}
                       </p>
                       <p className="mt-0.5 max-w-[190px] truncate text-xs text-muted-foreground">
-                        {booking.category}
+                        {categoryLabel(booking.category)}
                       </p>
                     </TableCell>
 
@@ -399,10 +407,9 @@ export default function AdminBookingsPage() {
       </div>
 
       <p className="mt-4 text-xs text-muted-foreground">
-        Showing {visibleBookings.length}{" "}
-        {visibleBookings.length === 1 ? "booking" : "bookings"}
-        {filter === "all" ? "" : ` · ${activeTab.label.toLowerCase()}`} ·
-        Read-only — manage bookings from the customer and technician dashboards.
+        {visibleBookings.length}টি বুকিং দেখানো হচ্ছে
+        {filter === "all" ? "" : ` · ${activeTab.label}`} · শুধু পাঠ — গ্রাহক ও
+        টেকনিশিয়ানের ড্যাশবোর্ড থেকে বুকিং পরিচালনা করুন।
       </p>
     </div>
   );

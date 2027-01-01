@@ -8,6 +8,7 @@ import {
   type AuthFormData,
 } from "@/components/auth/sign-up-form";
 import { authClient } from "@/lib/auth-client";
+import { translateMessage } from "@/lib/i18n";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -24,12 +25,15 @@ export default function SignUpPage() {
 
     if (error) {
       toast.error(
-        error.message || "Could not create your account. Please try again."
+        translateMessage(
+          error.message,
+          "আপনার অ্যাকাউন্ট তৈরি করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+        )
       );
       return;
     }
 
-    toast.success("Account created! Welcome to Hater Kache.");
+    toast.success("অ্যাকাউন্ট তৈরি হয়েছে! হাতের কাছে-এ স্বাগতম।");
     window.setTimeout(() => {
       router.push("/");
     }, 700);

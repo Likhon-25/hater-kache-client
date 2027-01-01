@@ -28,21 +28,21 @@ export async function POST(request: Request) {
 
     if (!(image instanceof File) || image.size === 0) {
       return NextResponse.json(
-        { error: "Please choose an image to upload." },
+        { error: "আপলোড করার জন্য একটি ছবি বেছে নিন।" },
         { status: 400 }
       );
     }
 
     if (!image.type.startsWith("image/")) {
       return NextResponse.json(
-        { error: "Only image files are allowed." },
+        { error: "শুধু ছবির ফাইল আপলোড করা যাবে।" },
         { status: 400 }
       );
     }
 
     if (image.size > MAX_FILE_SIZE) {
       return NextResponse.json(
-        { error: "Image must be smaller than 4 MB." },
+        { error: "ছবিটি অবশ্যই ৪ MB-এর চেয়ে ছোট হতে হবে।" },
         { status: 400 }
       );
     }
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
 
     if (!apiKey) {
       return NextResponse.json(
-        { error: "ImgBB API key is not configured." },
+        { error: "ছবি আপলোড সেবা এখন কনফিগার করা নেই। অনুগ্রহ করে সাইট অ্যাডমিনের সাথে যোগাযোগ করুন।" },
         { status: 500 }
       );
     }
@@ -87,13 +87,16 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             error:
-              "Image upload is unavailable because the ImgBB API key is invalid. Please contact the site admin.",
+              "ছবি আপলোড করা যাচ্ছে না, কারণ আপলোড সেবার API কী-টি সঠিক নয়। অনুগ্রহ করে সাইট অ্যাডমিনের সাথে যোগাযোগ করুন।",
           },
           { status: 502 }
         );
       }
 
-      return NextResponse.json({ error: message }, { status: 502 });
+      return NextResponse.json(
+        { error: "ছবি আপলোড করার সময় একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।" },
+        { status: 502 }
+      );
     }
 
     return NextResponse.json({
@@ -103,7 +106,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[upload] Unexpected upload error:", error);
     return NextResponse.json(
-      { error: "Something went wrong while uploading the image." },
+      { error: "ছবি আপলোড করার সময় একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।" },
       { status: 500 }
     );
   }

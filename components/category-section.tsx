@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { getCategories, type Category } from "@/lib/actions/categories";
+import { categoryLabel } from "@/lib/i18n";
 
 type CategoryLook = {
   hint: string;
@@ -25,16 +26,16 @@ type CategoryLook = {
 // Nicer icons and hints for the default categories. Anything the admin adds
 // later simply falls back to a wrench icon and a short generic hint.
 const LOOKS: Record<string, CategoryLook> = {
-  "air conditioner": { hint: "Cooling & gas issues", icon: Wind },
-  refrigerator: { hint: "Not cooling or leaking", icon: Refrigerator },
-  "washing machine": { hint: "Spin, drain & noise", icon: WashingMachine },
-  "kitchen appliance": { hint: "Oven, microwave & more", icon: CookingPot },
-  electrical: { hint: "Wiring, sockets & lights", icon: Plug },
-  plumbing: { hint: "Taps, pipes & leaks", icon: Droplets },
+  "air conditioner": { hint: "ঠান্ডা না হওয়া ও গ্যাসের সমস্যা", icon: Wind },
+  refrigerator: { hint: "ঠান্ডা না হওয়া বা লিক করা", icon: Refrigerator },
+  "washing machine": { hint: "স্পিন, ড্রেন ও শব্দের সমস্যা", icon: WashingMachine },
+  "kitchen appliance": { hint: "ওভেন, মাইক্রোওয়েভ ও অন্যান্য", icon: CookingPot },
+  electrical: { hint: "ওয়্যারিং, সকেট ও লাইট", icon: Plug },
+  plumbing: { hint: "ট্যাপ, পাইপ ও লিক", icon: Droplets },
 };
 
 const FALLBACK_LOOK: CategoryLook = {
-  hint: "Verified technicians available",
+  hint: "যাচাইকৃত টেকনিশিয়ান উপলব্ধ",
   icon: Wrench,
 };
 
@@ -110,11 +111,11 @@ export function CategorySection() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Browse by category
+              ক্যাটাগরি অনুযায়ী খুঁজুন
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Pick what needs fixing and see admin-approved services from
-              verified technicians.
+              কী মেরামত করতে হবে বেছে নিন এবং যাচাইকৃত টেকনিশিয়ানদের অনুমোদিত
+              সার্ভিস দেখুন।
             </p>
           </div>
 
@@ -122,7 +123,7 @@ export function CategorySection() {
             href="/services"
             className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-brand-700"
           >
-            All services
+            সব সার্ভিস
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
@@ -133,7 +134,7 @@ export function CategorySection() {
             type="button"
             onClick={() => scrollTrack(-1)}
             disabled={!canPrev}
-            aria-label="Previous categories"
+            aria-label="আগের ক্যাটাগরিসমূহ"
             className="absolute -left-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-brand-100 bg-card text-foreground shadow-md transition-all hover:border-brand-200 hover:text-primary disabled:pointer-events-none disabled:opacity-30 sm:flex"
           >
             <ArrowLeft className="size-5" />
@@ -154,7 +155,7 @@ export function CategorySection() {
               ))
             ) : categories.length === 0 ? (
               <p className="w-full text-sm text-muted-foreground">
-                No categories yet. Please check back soon.
+                এখনো কোনো ক্যাটাগরি নেই। অনুগ্রহ করে কিছুক্ষণ পরে আবার দেখুন।
               </p>
             ) : (
               categories.map((category) => {
@@ -172,7 +173,7 @@ export function CategorySection() {
                       <Icon className="size-6" />
                     </span>
                     <span className="text-sm font-bold leading-tight text-foreground">
-                      {category.name}
+                      {categoryLabel(category.name)}
                     </span>
                     <span className="text-xs leading-snug text-muted-foreground">
                       {look.hint}
@@ -187,7 +188,7 @@ export function CategorySection() {
             type="button"
             onClick={() => scrollTrack(1)}
             disabled={!canNext}
-            aria-label="Next categories"
+            aria-label="পরের ক্যাটাগরিসমূহ"
             className="absolute -right-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-brand-100 bg-card text-foreground shadow-md transition-all hover:border-brand-200 hover:text-primary disabled:pointer-events-none disabled:opacity-30 sm:flex"
           >
             <ArrowRight className="size-5" />

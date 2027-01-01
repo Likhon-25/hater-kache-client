@@ -40,14 +40,21 @@ import {
   type Service,
 } from "@/lib/actions/services";
 import { cn } from "@/lib/utils";
+import {
+  APPROVAL_STATUS_LABELS,
+  categoryLabel,
+  DATE_LOCALE,
+  serviceModeLabel,
+  translateMessage,
+} from "@/lib/i18n";
 
 type ApprovalFilter = "all" | ApprovalStatus;
 
 const filterTabs: { id: ApprovalFilter; label: string }[] = [
-  { id: "pending", label: "Pending" },
-  { id: "approved", label: "Approved" },
-  { id: "rejected", label: "Rejected" },
-  { id: "all", label: "All" },
+  { id: "pending", label: "অপেক্ষমাণ" },
+  { id: "approved", label: "অনুমোদিত" },
+  { id: "rejected", label: "প্রত্যাখ্যাত" },
+  { id: "all", label: "সব" },
 ];
 
 const approvalStyles: Record<
@@ -55,17 +62,17 @@ const approvalStyles: Record<
   { label: string; badge: string; dot: string }
 > = {
   pending: {
-    label: "Pending",
+    label: APPROVAL_STATUS_LABELS.pending,
     badge: "border-amber-200 bg-amber-50 text-amber-700",
     dot: "bg-amber-500",
   },
   approved: {
-    label: "Approved",
+    label: APPROVAL_STATUS_LABELS.approved,
     badge: "border-emerald-200 bg-emerald-50 text-emerald-700",
     dot: "bg-emerald-500",
   },
   rejected: {
-    label: "Rejected",
+    label: APPROVAL_STATUS_LABELS.rejected,
     badge: "border-rose-200 bg-rose-50 text-rose-700",
     dot: "bg-rose-500",
   },
@@ -90,7 +97,7 @@ function formatDate(value?: string) {
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return date.toLocaleDateString("en-GB", {
+  return date.toLocaleDateString(DATE_LOCALE, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -137,9 +144,10 @@ export default function AdminServicesPage() {
         if (!cancelled) {
           setHasError(true);
           toast.error(
-            error instanceof Error
-              ? error.message
-              : "Could not load services."
+            translateMessage(
+              error instanceof Error ? error.message : undefined,
+              "সার্ভিসসমূহ লোড করা যায়নি।"
+            )
           );
         }
       } finally {
@@ -185,8 +193,8 @@ export default function AdminServicesPage() {
       await updateServiceApproval(service._id, nextStatus);
       toast.success(
         nextStatus === "approved"
-          ? `"${service.title}" is approved and now live for customers.`
-          : `"${service.title}" was rejected and hidden from customers.`
+          ? `"${service.title}" অনুমোদিত হয়েছে এবং এখন সবার জন্য প্রকাশ্যে আছে।`
+          : `"${service.title}" প্রত্যাখ্যাত হয়েছে এবং গ্রাহকদের থেকে লুকিয়ে রাখা হয়েছে।`
       );
       setRejectTarget(null);
     } catch (error) {
@@ -199,9 +207,10 @@ export default function AdminServicesPage() {
         )
       );
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Could not update the approval status."
+        translateMessage(
+          error instanceof Error ? error.message : undefined,
+          "অনুমোদনের অবস্থা আপডেট করা যায়নি।"
+        )
       );
     } finally {
       setSavingId(null);
@@ -235,25 +244,25 @@ export default function AdminServicesPage() {
 
   const stats = [
     {
-      label: "Total services",
+      label: "মোট সার্ভিস",
       value: services.length,
       icon: ListChecks,
       className: "bg-brand-50 text-brand-600",
     },
     {
-      label: "Pending review",
+      label: "পর্যালোচনার অপেক্ষায়",
       value: pendingCount,
       icon: Clock,
       className: "bg-amber-50 text-amber-600",
     },
     {
-      label: "Approved",
+      label: "অনুমোদিত",
       value: approvedCount,
       icon: CheckCircle2,
       className: "bg-emerald-50 text-emerald-600",
     },
     {
-      label: "Rejected",
+      label: "প্রত্যাখ্যাত",
       value: rejectedCount,
       icon: XCircle,
       className: "bg-rose-50 text-rose-600",
@@ -262,29 +271,29 @@ export default function AdminServicesPage() {
 
   const emptyCopy: Record<ApprovalFilter, { title: string; hint: string }> = {
     pending: {
-      title: "Nothing waiting for review",
-      hint: "Every submitted service has been reviewed. New submissions will appear here.",
+      title: "পর্যালোচনার অপেক্ষায় কিছু নেই",
+      hint: "জমা দেওয়া সব সার্ভিস পর্যালোচনা করা হয়েছে। নতুন জমা দেওয়া সার্ভিস এখানে দেখা যাবে।",
     },
     approved: {
-      title: "No approved services yet",
-      hint: "Approve a pending service and it will be listed for customers.",
+      title: "এখনো কোনো অনুমোদিত সার্ভিস নেই",
+      hint: "কোনো অপেক্ষমাণ সার্ভিস অনুমোদন করুন, সেটি গ্রাহকদের তালিকায় দেখা যাবে।",
     },
     rejected: {
-      title: "No rejected services",
-      hint: "Rejected services will appear here so you can review them again.",
+      title: "কোনো প্রত্যাখ্যাত সার্ভিস নেই",
+      hint: "প্রত্যাখ্যাত সার্ভিসগুলো এখানে দেখা যাবে, যাতে আপনি সেগুলো আবার পর্যালোচনা করতে পারেন।",
     },
     all: {
-      title: "No services yet",
-      hint: "Services added by technicians will appear here for approval.",
+      title: "এখনো কোনো সার্ভিস নেই",
+      hint: "টেকনিশিয়ানদের যোগ করা সার্ভিস অনুমোদনের জন্য এখানে দেখা যাবে।",
     },
   };
 
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Admin · Services"
-        title="Service approval"
-        description="Review every service technicians submit. Approved services go live for customers; rejected services stay hidden."
+        eyebrow="অ্যাডমিন · সার্ভিসসমূহ"
+        title="সার্ভিস অনুমোদন"
+        description="টেকনিশিয়ানদের জমা দেওয়া প্রতিটি সার্ভিস পর্যালোচনা করুন। অনুমোদিত সার্ভিস গ্রাহকদের জন্য প্রকাশ্যে আসে; প্রত্যাখ্যাত সার্ভিস লুকানো থাকে।"
         icon={ShieldCheck}
       />
 
@@ -352,23 +361,23 @@ export default function AdminServicesPage() {
 
         <p className="shrink-0 text-xs text-muted-foreground sm:text-right">
           {isLoading
-            ? "Loading services..."
-            : `${pendingCount} ${pendingCount === 1 ? "service" : "services"} waiting for review`}
+            ? "সার্ভিসসমূহ লোড হচ্ছে..."
+            : `${pendingCount}টি সার্ভিস পর্যালোচনার অপেক্ষায় আছে`}
         </p>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-brand-100 bg-card shadow-sm">
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-brand-100 bg-card shadow-sm">
         <Table className="min-w-[980px]">
           <TableHeader>
             <TableRow className="border-brand-100 bg-brand-50/50 hover:bg-brand-50/50">
-              <TableHead className="pl-5 sm:pl-6">Service</TableHead>
-              <TableHead>Technician</TableHead>
-              <TableHead>Area</TableHead>
-              <TableHead>Price</TableHead>
-              <TableHead>Submitted</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead className="pl-5 sm:pl-6">সার্ভিস</TableHead>
+              <TableHead>টেকনিশিয়ান</TableHead>
+              <TableHead>এলাকা</TableHead>
+              <TableHead>মূল্য</TableHead>
+              <TableHead>জমা দেওয়ার তারিখ</TableHead>
+              <TableHead>অবস্থা</TableHead>
               <TableHead className="pr-5 text-right sm:pr-6">
-                Actions
+                কাজ
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -379,7 +388,7 @@ export default function AdminServicesPage() {
                 <TableCell colSpan={7} className="py-12 text-center">
                   <Loader2 className="mx-auto size-5 animate-spin text-brand-500" />
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Loading services...
+                    সার্ভিসসমূহ লোড হচ্ছে...
                   </p>
                 </TableCell>
               </TableRow>
@@ -387,10 +396,10 @@ export default function AdminServicesPage() {
               <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={7} className="py-12 text-center">
                   <p className="text-sm font-semibold text-foreground">
-                    Could not load services
+                    সার্ভিসসমূহ লোড করা যায়নি
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Please check your connection and try again.
+                    আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।
                   </p>
                   <Button
                     type="button"
@@ -400,7 +409,7 @@ export default function AdminServicesPage() {
                     className="mt-4 gap-1.5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                   >
                     <RefreshCw className="size-3.5" />
-                    Try again
+                    আবার চেষ্টা করুন
                   </Button>
                 </TableCell>
               </TableRow>
@@ -445,17 +454,17 @@ export default function AdminServicesPage() {
                         />
                         <div className="min-w-0">
                           <p
-                            className="max-w-[220px] truncate text-sm font-semibold text-foreground"
+                            className="max-w-[170px] truncate text-sm font-semibold text-foreground"
                             title={service.title}
                           >
                             {service.title}
                           </p>
                           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                             <span className="rounded-full border border-brand-100 bg-brand-50 px-1.5 py-0.5 text-[10px] font-semibold text-brand-600">
-                              {service.category}
+                              {categoryLabel(service.category)}
                             </span>
                             <span className="truncate">
-                              {service.serviceMode}
+                              {serviceModeLabel(service.serviceMode)}
                             </span>
                           </p>
                         </div>
@@ -481,13 +490,13 @@ export default function AdminServicesPage() {
                         )}
                         <div className="min-w-0">
                           <p
-                            className="max-w-[170px] truncate text-sm font-medium text-foreground"
+                            className="max-w-[130px] truncate text-sm font-medium text-foreground"
                             title={service.technicianName}
                           >
-                            {service.technicianName || "Unknown"}
+                            {service.technicianName || "অজানা"}
                           </p>
                           <p
-                            className="max-w-[170px] truncate text-xs text-muted-foreground"
+                            className="max-w-[130px] truncate text-xs text-muted-foreground"
                             title={service.technicianEmail}
                           >
                             {service.technicianEmail}
@@ -497,11 +506,11 @@ export default function AdminServicesPage() {
                     </TableCell>
 
                     <TableCell>
-                      <span className="flex max-w-[160px] items-center gap-1.5 text-sm text-muted-foreground">
+                      <span className="flex max-w-[120px] items-center gap-1.5 text-sm text-muted-foreground">
                         <MapPin className="size-3.5 shrink-0 text-brand-400" />
                         <span
                           className="truncate"
-                          title={service.serviceArea || "Area not specified"}
+                          title={service.serviceArea || "এলাকা উল্লেখ করা হয়নি"}
                         >
                           {service.serviceArea || "—"}
                         </span>
@@ -534,7 +543,7 @@ export default function AdminServicesPage() {
                     </TableCell>
 
                     <TableCell className="pr-5 sm:pr-6">
-                      <div className="flex items-center justify-end gap-2">
+                      <div className="flex flex-wrap items-center justify-end gap-2">
                         {isSaving ? (
                           <Loader2 className="size-4 animate-spin text-brand-500" />
                         ) : (
@@ -550,7 +559,7 @@ export default function AdminServicesPage() {
                                 className="h-8 gap-1 rounded-lg bg-emerald-600 px-2.5 text-xs text-white shadow-sm hover:bg-emerald-700 disabled:opacity-50"
                               >
                                 <CheckCircle2 className="size-3.5" />
-                                Approve
+                                অনুমোদন করুন
                               </Button>
                             ) : null}
 
@@ -564,7 +573,7 @@ export default function AdminServicesPage() {
                                 className="h-8 gap-1 rounded-lg border-rose-200 px-2.5 text-xs text-rose-700 hover:bg-rose-50 hover:text-rose-800 disabled:opacity-50"
                               >
                                 <XCircle className="size-3.5" />
-                                Reject
+                                প্রত্যাখ্যান করুন
                               </Button>
                             ) : null}
                           </>
@@ -580,10 +589,9 @@ export default function AdminServicesPage() {
       </div>
 
       <p className="mt-4 text-xs text-muted-foreground">
-        Showing {visibleServices.length}{" "}
-        {visibleServices.length === 1 ? "service" : "services"}
-        {filter === "all" ? "" : ` · ${activeTab.label.toLowerCase()}`} ·
-        Technicians can edit a rejected service and resubmit it for review.
+        {visibleServices.length}টি সার্ভিস দেখানো হচ্ছে
+        {filter === "all" ? "" : ` · ${activeTab.label}`} · প্রত্যাখ্যাত সার্ভিস
+        টেকনিশিয়ান সম্পাদনা করে আবার পর্যালোচনার জন্য জমা দিতে পারে।
       </p>
 
       <Dialog
@@ -594,10 +602,10 @@ export default function AdminServicesPage() {
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Reject this service?</DialogTitle>
+            <DialogTitle>এই সার্ভিসটি প্রত্যাখ্যান করবেন?</DialogTitle>
             <DialogDescription>
               {rejectTarget
-                ? `"${rejectTarget.title}" will be hidden from customers. The technician can edit it and resubmit for review.`
+                ? `"${rejectTarget.title}" গ্রাহকদের থেকে লুকিয়ে রাখা হবে। টেকনিশিয়ান এটি সম্পাদনা করে আবার পর্যালোচনার জন্য জমা দিতে পারবেন।`
                 : ""}
             </DialogDescription>
           </DialogHeader>
@@ -609,7 +617,7 @@ export default function AdminServicesPage() {
               onClick={() => setRejectTarget(null)}
               disabled={Boolean(savingId)}
             >
-              Cancel
+              বাতিল
             </Button>
             <Button
               type="button"
@@ -624,7 +632,7 @@ export default function AdminServicesPage() {
               ) : (
                 <XCircle className="size-4" />
               )}
-              Reject service
+              সার্ভিস প্রত্যাখ্যান করুন
             </Button>
           </DialogFooter>
         </DialogContent>

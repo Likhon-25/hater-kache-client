@@ -23,21 +23,16 @@ import {
   type UserRole,
 } from "@/lib/actions/users";
 import { cn } from "@/lib/utils";
+import { DATE_LOCALE, roleLabel, translateMessage } from "@/lib/i18n";
 
 type RoleFilter = "all" | UserRole;
 
 const filterTabs: { id: RoleFilter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "customer", label: "Customers" },
-  { id: "technician", label: "Technicians" },
-  { id: "admin", label: "Admins" },
+  { id: "all", label: "সবাই" },
+  { id: "customer", label: "গ্রাহক" },
+  { id: "technician", label: "টেকনিশিয়ান" },
+  { id: "admin", label: "অ্যাডমিন" },
 ];
-
-const roleLabels: Record<UserRole, string> = {
-  customer: "Customer",
-  technician: "Technician",
-  admin: "Admin",
-};
 
 function formatJoined(value?: string) {
   if (!value) return "—";
@@ -46,7 +41,7 @@ function formatJoined(value?: string) {
 
   if (Number.isNaN(date.getTime())) return "—";
 
-  return date.toLocaleDateString("en-GB", {
+  return date.toLocaleDateString(DATE_LOCALE, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -95,7 +90,10 @@ export default function AdminUsersPage() {
         if (!cancelled) {
           setHasError(true);
           toast.error(
-            error instanceof Error ? error.message : "Could not load users."
+            translateMessage(
+              error instanceof Error ? error.message : undefined,
+              "ব্যবহারকারীদের তালিকা লোড করা যায়নি।"
+            )
           );
         }
       } finally {
@@ -132,7 +130,7 @@ export default function AdminUsersPage() {
     try {
       await updateUserRole(user._id, nextRole);
       toast.success(
-        `${user.name || user.email} is now ${roleLabels[nextRole]}.`
+        `${user.name || user.email}-এর রোল আপডেট হয়েছে — এখন ${roleLabel(nextRole)}।`
       );
     } catch (error) {
       setUsers((current) =>
@@ -141,7 +139,10 @@ export default function AdminUsersPage() {
         )
       );
       toast.error(
-        error instanceof Error ? error.message : "Could not update the role."
+        translateMessage(
+          error instanceof Error ? error.message : undefined,
+          "রোল আপডেট করা যায়নি।"
+        )
       );
     } finally {
       setSavingId(null);
@@ -162,9 +163,9 @@ export default function AdminUsersPage() {
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Admin · Users"
-        title="Manage users"
-        description="Change a user's role. Your own role cannot be changed here."
+        eyebrow="অ্যাডমিন · ব্যবহারকারী"
+        title="ব্যবহারকারী পরিচালনা করুন"
+        description="ব্যবহারকারীর রোল পরিবর্তন করুন। এখানে নিজের রোল পরিবর্তন করা যায় না।"
         icon={UsersRound}
       />
 
@@ -205,11 +206,11 @@ export default function AdminUsersPage() {
         <Table className="min-w-[820px]">
           <TableHeader>
             <TableRow className="border-brand-100 bg-brand-50/50 hover:bg-brand-50/50">
-              <TableHead className="pl-5 sm:pl-6">User</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead>Area</TableHead>
-              <TableHead>Joined</TableHead>
-              <TableHead className="pr-5 sm:pr-6">Role</TableHead>
+              <TableHead className="pl-5 sm:pl-6">ব্যবহারকারী</TableHead>
+              <TableHead>ইমেইল</TableHead>
+              <TableHead>এলাকা</TableHead>
+              <TableHead>যোগদানের তারিখ</TableHead>
+              <TableHead className="pr-5 sm:pr-6">রোল</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -219,7 +220,7 @@ export default function AdminUsersPage() {
                 <TableCell colSpan={5} className="py-12 text-center">
                   <Loader2 className="mx-auto size-5 animate-spin text-brand-500" />
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Loading users...
+                    ব্যবহারকারী লোড হচ্ছে...
                   </p>
                 </TableCell>
               </TableRow>
@@ -227,10 +228,10 @@ export default function AdminUsersPage() {
               <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={5} className="py-12 text-center">
                   <p className="text-sm font-semibold text-foreground">
-                    Could not load users
+                    ব্যবহারকারীদের তালিকা লোড করা যায়নি
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Please check your connection and try again.
+                    আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।
                   </p>
                   <Button
                     type="button"
@@ -240,7 +241,7 @@ export default function AdminUsersPage() {
                     className="mt-4 gap-1.5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                   >
                     <RefreshCw className="size-3.5" />
-                    Try again
+                    আবার চেষ্টা করুন
                   </Button>
                 </TableCell>
               </TableRow>
@@ -248,10 +249,12 @@ export default function AdminUsersPage() {
               <TableRow className="border-brand-100 hover:bg-transparent">
                 <TableCell colSpan={5} className="py-12 text-center">
                   <p className="text-sm font-semibold text-foreground">
-                    No {activeTab.label.toLowerCase()} found
+                    {filter === "all"
+                      ? "কোনো ব্যবহারকারী পাওয়া যায়নি"
+                      : `কোনো ${activeTab.label} পাওয়া যায়নি`}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Users with this role will appear here.
+                    এই রোলের ব্যবহারকারীরা এখানে দেখা যাবে।
                   </p>
                 </TableCell>
               </TableRow>
@@ -283,11 +286,11 @@ export default function AdminUsersPage() {
                         <div className="min-w-0">
                           <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                             <span className="truncate">
-                              {user.name || "Unnamed user"}
+                              {user.name || "নামহীন ব্যবহারকারী"}
                             </span>
                             {isSelf ? (
                               <span className="shrink-0 text-[11px] font-normal text-muted-foreground">
-                                (you)
+                                (আপনি)
                               </span>
                             ) : null}
                           </p>
@@ -318,12 +321,12 @@ export default function AdminUsersPage() {
                               event.target.value as UserRole
                             )
                           }
-                          aria-label={`Role for ${user.name || user.email}`}
+                          aria-label={`${user.name || user.email}-এর রোল`}
                           className="h-9 w-36 rounded-xl border-brand-200 bg-white text-sm"
                         >
-                          <option value="customer">Customer</option>
-                          <option value="technician">Technician</option>
-                          <option value="admin">Admin</option>
+                          <option value="customer">গ্রাহক</option>
+                          <option value="technician">টেকনিশিয়ান</option>
+                          <option value="admin">অ্যাডমিন</option>
                         </Select>
                         {isSaving ? (
                           <Loader2 className="size-4 animate-spin text-brand-500" />
@@ -339,9 +342,8 @@ export default function AdminUsersPage() {
       </div>
 
       <p className="mt-4 text-xs text-muted-foreground">
-        Showing {visibleUsers.length}{" "}
-        {visibleUsers.length === 1 ? "user" : "users"} · Role changes are saved
-        to the database immediately.
+        {visibleUsers.length} জন ব্যবহারকারী দেখানো হচ্ছে · রোল পরিবর্তন সঙ্গে
+        সঙ্গে ডেটাবেসে সংরক্ষিত হয়।
       </p>
     </div>
   );

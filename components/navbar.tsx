@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { authClient, useSession } from "@/lib/auth-client";
+import { BRAND_NAME, roleLabel as getRoleLabel } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -32,9 +33,9 @@ import {
 } from "@/components/ui/sheet";
 
 const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
+  { label: "হোম", href: "/" },
+  { label: "সার্ভিসসমূহ", href: "/services" },
+  { label: "আমাদের সম্পর্কে", href: "/about" },
 ];
 
 type NavbarUser = {
@@ -48,12 +49,6 @@ function getDashboardPath(role?: string) {
   if (role === "admin") return "/dashboard/admin";
   if (role === "technician") return "/dashboard/technician";
   return "/dashboard/customer";
-}
-
-function getRoleLabel(role?: string) {
-  if (role === "admin") return "Admin";
-  if (role === "technician") return "Technician";
-  return "Customer";
 }
 
 export function Navbar() {
@@ -87,7 +82,7 @@ export function Navbar() {
             <Wrench className="size-5" />
           </span>
           <span className="text-xl font-bold tracking-tight text-foreground">
-            Hater Kache
+            {BRAND_NAME}
           </span>
         </Link>
 
@@ -120,7 +115,7 @@ export function Navbar() {
                 openOnHover
                 delay={100}
                 className="flex items-center gap-2 rounded-xl border border-brand-100 bg-white py-1.5 pl-1.5 pr-2.5 shadow-sm transition-colors outline-none hover:border-brand-200 hover:bg-brand-50/50 focus-visible:ring-2 focus-visible:ring-brand-300"
-                aria-label="Open profile menu"
+                aria-label="প্রোফাইল মেনু খুলুন"
               >
                 <Avatar>
                   <AvatarImage src={user.image ?? undefined} alt={user.name} />
@@ -130,7 +125,7 @@ export function Navbar() {
                 </Avatar>
                 <span className="hidden min-w-0 text-left sm:block">
                   <span className="block max-w-32 truncate text-xs font-semibold text-foreground">
-                    {user.name || "My account"}
+                    {user.name || "আমার অ্যাকাউন্ট"}
                   </span>
                   <span className="block text-[10px] font-medium text-muted-foreground">
                     {roleLabel}
@@ -150,16 +145,16 @@ export function Navbar() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem render={<Link href={dashboardPath} />}>
                   <LayoutDashboard />
-                  Dashboard
+                  ড্যাশবোর্ড
                 </DropdownMenuItem>
                 <DropdownMenuItem render={<Link href="/dashboard" />}>
                   <UserRound />
-                  Update Profile
+                  প্রোফাইল আপডেট করুন
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleSignOut}>
                   <LogOut />
-                  Sign Out
+                  সাইন আউট
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -169,13 +164,13 @@ export function Navbar() {
                 href="/sign-in"
                 className={cn(buttonVariants({ variant: "outline" }), "px-4")}
               >
-                Sign In
+                সাইন ইন
               </Link>
               <Link
                 href="/sign-up"
                 className={cn(buttonVariants(), "px-4")}
               >
-                Sign Up
+                সাইন আপ
               </Link>
             </>
           )}
@@ -189,7 +184,7 @@ export function Navbar() {
                 variant="ghost"
                 size="icon"
                 className="ml-auto md:hidden"
-                aria-label="Open menu"
+                aria-label="মেনু খুলুন"
               />
             }
           >
@@ -201,7 +196,7 @@ export function Navbar() {
                 <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                   <Wrench className="size-4" />
                 </span>
-                Hater Kache
+                {BRAND_NAME}
               </SheetTitle>
             </SheetHeader>
 
@@ -252,7 +247,7 @@ export function Navbar() {
                       className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-accent/60"
                     >
                       <LayoutDashboard className="size-4" />
-                      Dashboard
+                      ড্যাশবোর্ড
                     </Link>
                     <Link
                       href="/dashboard"
@@ -260,7 +255,7 @@ export function Navbar() {
                       className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-accent/60"
                     >
                       <UserRound className="size-4" />
-                      Update Profile
+                      প্রোফাইল আপডেট করুন
                     </Link>
                     <button
                       type="button"
@@ -268,7 +263,7 @@ export function Navbar() {
                       className="flex items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-foreground hover:bg-accent/60"
                     >
                       <LogOut className="size-4" />
-                      Sign Out
+                      সাইন আউট
                     </button>
                   </div>
                 </div>
@@ -282,14 +277,14 @@ export function Navbar() {
                       "w-full"
                     )}
                   >
-                    Sign In
+                    সাইন ইন
                   </Link>
                   <Link
                     href="/sign-up"
                     onClick={() => setMobileOpen(false)}
                     className={cn(buttonVariants({ size: "lg" }), "w-full")}
                   >
-                    Sign Up
+                    সাইন আপ
                   </Link>
                 </div>
               )}

@@ -46,6 +46,13 @@ import {
 } from "@/components/ui/table";
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-ui";
 import { ServiceImage } from "@/components/services/service-image";
+import {
+  BOOKING_STATUS_LABELS,
+  DATE_LOCALE,
+  PAYMENT_STATUS_LABELS,
+  categoryLabel,
+  translateMessage,
+} from "@/lib/i18n";
 import { useSession } from "@/lib/auth-client";
 import {
   getBookingsByTechnician,
@@ -61,27 +68,27 @@ const statusStyles: Record<
   { label: string; className: string }
 > = {
   requested: {
-    label: "Requested",
+    label: BOOKING_STATUS_LABELS.requested,
     className: "border-brand-200 bg-brand-50 text-brand-700",
   },
   accepted: {
-    label: "Accepted",
+    label: BOOKING_STATUS_LABELS.accepted,
     className: "border-purple-200 bg-purple-50 text-purple-700",
   },
   "in-progress": {
-    label: "In Progress",
+    label: BOOKING_STATUS_LABELS["in-progress"],
     className: "border-amber-200 bg-amber-50 text-amber-700",
   },
   completed: {
-    label: "Completed",
+    label: BOOKING_STATUS_LABELS.completed,
     className: "border-emerald-200 bg-emerald-50 text-emerald-700",
   },
   rejected: {
-    label: "Rejected",
+    label: BOOKING_STATUS_LABELS.rejected,
     className: "border-rose-200 bg-rose-50 text-rose-700",
   },
   cancelled: {
-    label: "Cancelled",
+    label: BOOKING_STATUS_LABELS.cancelled,
     className: "border-cool-200 bg-cool-100 text-cool-600",
   },
 };
@@ -91,21 +98,21 @@ const paymentStyles: Record<
   { label: string; className: string }
 > = {
   unpaid: {
-    label: "Unpaid",
+    label: PAYMENT_STATUS_LABELS.unpaid,
     className: "border-rose-200 bg-rose-50 text-rose-700",
   },
   paid: {
-    label: "Paid",
+    label: PAYMENT_STATUS_LABELS.paid,
     className: "border-emerald-200 bg-emerald-50 text-emerald-700",
   },
 };
 
 const filterTabs = [
-  { id: "all", label: "All" },
-  { id: "requested", label: "Requested" },
-  { id: "accepted", label: "Accepted" },
-  { id: "in-progress", label: "In Progress" },
-  { id: "completed", label: "Completed" },
+  { id: "all", label: "সব" },
+  { id: "requested", label: "অপেক্ষমাণ" },
+  { id: "accepted", label: "গৃহীত" },
+  { id: "in-progress", label: "কাজ চলছে" },
+  { id: "completed", label: "সম্পন্ন" },
 ] as const;
 
 type FilterId = (typeof filterTabs)[number]["id"];
@@ -122,7 +129,7 @@ function formatDate(value: string) {
     return "—";
   }
 
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString(DATE_LOCALE, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -138,15 +145,15 @@ function formatMoney(value: number) {
 
 function getCustomerName(name: string) {
   const value = (name || "").trim();
-  if (!value) return "Customer";
+  if (!value) return "গ্রাহক";
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
 const successMessages: Partial<Record<BookingStatus, string>> = {
-  accepted: "Request accepted.",
-  rejected: "Request rejected.",
-  "in-progress": "Work started.",
-  completed: "Job marked as completed.",
+  accepted: "রিকোয়েস্ট গ্রহণ করা হয়েছে।",
+  rejected: "রিকোয়েস্ট প্রত্যাখ্যান করা হয়েছে।",
+  "in-progress": "কাজ শুরু করা হয়েছে।",
+  completed: "কাজ সম্পন্ন হিসেবে চিহ্নিত করা হয়েছে।",
 };
 
 export default function ServiceRequestsPage() {
@@ -186,9 +193,10 @@ export default function ServiceRequestsPage() {
       } catch (error) {
         if (!cancelled) {
           toast.error(
-            error instanceof Error
-              ? error.message
-              : "Could not load your requests."
+            translateMessage(
+              error instanceof Error ? error.message : undefined,
+              "আপনার রিকোয়েস্টগুলো লোড করা যায়নি।"
+            )
           );
         }
       } finally {
@@ -234,10 +242,13 @@ export default function ServiceRequestsPage() {
         )
       );
 
-      toast.success(successMessages[status] || "Request updated.");
+      toast.success(successMessages[status] || "রিকোয়েস্ট হালনাগাদ করা হয়েছে।");
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Could not update the request."
+        translateMessage(
+          error instanceof Error ? error.message : undefined,
+          "রিকোয়েস্টটি হালনাগাদ করা যায়নি।"
+        )
       );
     } finally {
       setWorkingId(null);
@@ -251,7 +262,7 @@ export default function ServiceRequestsPage() {
     const amount = Number(new FormData(event.currentTarget).get("finalAmount"));
 
     if (!amount || amount <= 0) {
-      toast.error("Final amount must be a positive number.");
+      toast.error("চূড়ান্ত মূল্য অবশ্যই একটি ধনাত্মক সংখ্যা হতে হবে।");
       return;
     }
 
@@ -280,9 +291,9 @@ export default function ServiceRequestsPage() {
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Technician · Requests"
-        title="Manage Requests"
-        description="Accept new customer requests, start the work, and close a job with its final amount."
+        eyebrow="টেকনিশিয়ান · রিকোয়েস্টসমূহ"
+        title="রিকোয়েস্টসমূহ পরিচালনা করুন"
+        description="নতুন গ্রাহকের রিকোয়েস্ট গ্রহণ করুন, কাজ শুরু করুন এবং চূড়ান্ত মূল্যসহ কাজ শেষ করুন।"
         icon={Inbox}
       />
 
@@ -331,21 +342,21 @@ export default function ServiceRequestsPage() {
           <RefreshCw
             className={cn("size-3.5", isLoading && "animate-spin")}
           />
-          Refresh
+          রিফ্রেশ
         </Button>
       </div>
 
       <Card className="mt-5 rounded-3xl border border-brand-100 bg-card shadow-sm ring-0">
         <CardHeader className="gap-1 border-b border-brand-100 pb-4">
-          <CardTitle className="text-lg">Incoming requests</CardTitle>
+          <CardTitle className="text-lg">আসন্ন রিকোয়েস্ট</CardTitle>
           <CardDescription>
             {pendingCount > 0
-              ? `${pendingCount} ${pendingCount === 1 ? "request is" : "requests are"} waiting for your response.`
-              : "Requests you have not answered yet will show here."}
+              ? `${pendingCount}টি রিকোয়েস্ট আপনার উত্তরের অপেক্ষায় আছে।`
+              : "আপনি যে রিকোয়েস্টগুলোর উত্তর দেননি সেগুলো এখানে দেখা যাবে।"}
           </CardDescription>
           <CardAction>
             <span className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600">
-              {isLoading ? "…" : `${visibleBookings.length} shown`}
+              {isLoading ? "…" : `${visibleBookings.length}টি দেখানো হচ্ছে`}
             </span>
           </CardAction>
         </CardHeader>
@@ -373,12 +384,12 @@ export default function ServiceRequestsPage() {
                 <Inbox className="size-6" />
               </span>
               <h2 className="mt-4 text-sm font-semibold text-foreground">
-                {technicianEmail ? "No requests yet" : "Sign in to see requests"}
+                {technicianEmail ? "এখনো কোনো রিকোয়েস্ট নেই" : "রিকোয়েস্ট দেখতে সাইন ইন করুন"}
               </h2>
               <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
                 {technicianEmail
-                  ? "When a customer requests one of your services, it will appear here."
-                  : "Sign in as a technician to manage customer requests."}
+                  ? "কোনো গ্রাহক আপনার সার্ভিসের রিকোয়েস্ট করলে তা এখানে দেখা যাবে।"
+                  : "গ্রাহকের রিকোয়েস্ট পরিচালনা করতে টেকনিশিয়ান হিসেবে সাইন ইন করুন।"}
               </p>
             </div>
           ) : visibleBookings.length === 0 ? (
@@ -387,10 +398,10 @@ export default function ServiceRequestsPage() {
                 <Clock className="size-6" />
               </span>
               <h2 className="mt-4 text-sm font-semibold text-foreground">
-                No {activeTab.label.toLowerCase()} requests
+                {activeTab.label} রিকোয়েস্ট নেই
               </h2>
               <p className="mt-1 max-w-md text-sm text-muted-foreground">
-                Try another filter to see the rest of your requests.
+                আপনার বাকি রিকোয়েস্টগুলো দেখতে অন্য ফিল্টার চেষ্টা করুন।
               </p>
             </div>
           ) : (
@@ -400,15 +411,15 @@ export default function ServiceRequestsPage() {
                 <Table className="min-w-[1000px]">
                   <TableHeader>
                     <TableRow className="border-brand-100 bg-brand-50/50 hover:bg-brand-50/50">
-                      <TableHead className="pl-4 sm:pl-6">Service</TableHead>
-                      <TableHead>Customer</TableHead>
-                      <TableHead>Address</TableHead>
-                      <TableHead>Preferred date</TableHead>
-                      <TableHead>Problem</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Payment</TableHead>
+                      <TableHead className="pl-4 sm:pl-6">সার্ভিস</TableHead>
+                      <TableHead>গ্রাহক</TableHead>
+                      <TableHead>ঠিকানা</TableHead>
+                      <TableHead>পছন্দের তারিখ</TableHead>
+                      <TableHead>সমস্যা</TableHead>
+                      <TableHead>অবস্থা</TableHead>
+                      <TableHead>পেমেন্ট</TableHead>
                       <TableHead className="pr-4 text-right sm:pr-6">
-                        Actions
+                        কাজ
                       </TableHead>
                     </TableRow>
                   </TableHeader>
@@ -432,7 +443,7 @@ export default function ServiceRequestsPage() {
                                 {booking.serviceTitle}
                               </p>
                               <p className="text-xs text-muted-foreground">
-                                {booking.category}
+                                {categoryLabel(booking.category)}
                               </p>
                             </div>
                           </div>
@@ -530,7 +541,7 @@ export default function ServiceRequestsPage() {
                     <dl className="mt-3 space-y-2 border-t border-brand-100 pt-3 text-xs">
                       <div className="flex gap-2">
                         <dt className="w-24 shrink-0 text-muted-foreground">
-                          Preferred date
+                          পছন্দের তারিখ
                         </dt>
                         <dd className="font-medium text-foreground">
                           {formatDate(booking.preferredDate)}
@@ -538,7 +549,7 @@ export default function ServiceRequestsPage() {
                       </div>
                       <div className="flex gap-2">
                         <dt className="w-24 shrink-0 text-muted-foreground">
-                          Address
+                          ঠিকানা
                         </dt>
                         <dd className="font-medium text-foreground">
                           {booking.address || "—"}
@@ -546,7 +557,7 @@ export default function ServiceRequestsPage() {
                       </div>
                       <div className="flex gap-2">
                         <dt className="w-24 shrink-0 text-muted-foreground">
-                          Problem
+                          সমস্যা
                         </dt>
                         <dd className="text-foreground">
                           {booking.problemDescription}
@@ -555,7 +566,7 @@ export default function ServiceRequestsPage() {
                       {booking.status === "completed" ? (
                         <div className="flex items-center gap-2">
                           <dt className="w-24 shrink-0 text-muted-foreground">
-                            Payment
+                            পেমেন্ট
                           </dt>
                           <dd>
                             <PaymentBadge status={booking.paymentStatus} />
@@ -583,11 +594,10 @@ export default function ServiceRequestsPage() {
 
         <CardFooter className="flex-col items-start justify-between gap-1 border-brand-100 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <span>
-            Showing {isLoading ? "…" : visibleBookings.length}{" "}
-            {visibleBookings.length === 1 ? "request" : "requests"}
+            {isLoading ? "…" : visibleBookings.length}টি রিকোয়েস্ট দেখানো হচ্ছে
           </span>
           <span className="hidden sm:inline">
-            Customers can cancel a request before you accept it.
+            আপনি গ্রহণ করার আগে গ্রাহকরা একটি রিকোয়েস্ট বাতিল করতে পারেন।
           </span>
         </CardFooter>
       </Card>
@@ -601,18 +611,17 @@ export default function ServiceRequestsPage() {
         <DialogContent className="max-w-md">
           <form onSubmit={handleCompleteSubmit}>
             <DialogHeader>
-              <DialogTitle>Mark job as completed</DialogTitle>
+              <DialogTitle>কাজ সম্পন্ন হিসেবে চিহ্নিত করুন</DialogTitle>
               <DialogDescription>
-                Enter the final amount for{" "}
                 <span className="font-semibold text-foreground">
                   {completeTarget?.serviceTitle}
-                </span>
-                . It is pre-filled with the base price.
+                </span>{" "}
+                সার্ভিসের চূড়ান্ত মূল্য লিখুন। এটি বেস মূল্য দিয়ে আগেই পূরণ করা আছে।
               </DialogDescription>
             </DialogHeader>
 
             <div className="mt-4 space-y-2">
-              <Label htmlFor="final-amount">Final amount (USD)</Label>
+              <Label htmlFor="final-amount">চূড়ান্ত মূল্য (USD)</Label>
               <Input
                 id="final-amount"
                 name="finalAmount"
@@ -625,8 +634,8 @@ export default function ServiceRequestsPage() {
                 className="h-11 rounded-xl border-brand-100 bg-brand-50/30 text-sm focus-visible:border-brand-300 focus-visible:ring-brand-200"
               />
               <p className="text-xs text-muted-foreground">
-                Base price was{" "}
-                {formatMoney(completeTarget?.basePrice ?? 0)}.
+                বেস মূল্য ছিল{" "}
+                {formatMoney(completeTarget?.basePrice ?? 0)}।
               </p>
             </div>
 
@@ -637,7 +646,7 @@ export default function ServiceRequestsPage() {
                 onClick={() => setCompleteTarget(null)}
                 disabled={isCompleting}
               >
-                Cancel
+                বাতিল
               </Button>
               <Button type="submit" disabled={isCompleting}>
                 {isCompleting ? (
@@ -645,7 +654,7 @@ export default function ServiceRequestsPage() {
                 ) : (
                   <CheckCircle2 className="size-4" />
                 )}
-                {isCompleting ? "Saving..." : "Complete job"}
+                {isCompleting ? "সংরক্ষণ করা হচ্ছে..." : "কাজ সম্পন্ন করুন"}
               </Button>
             </DialogFooter>
           </form>
@@ -701,7 +710,7 @@ function RequestActions({
           className="gap-1.5 rounded-lg"
         >
           <ThumbsUp className="size-3.5" />
-          Accept
+          গ্রহণ করুন
         </Button>
         <Button
           type="button"
@@ -712,7 +721,7 @@ function RequestActions({
           className="gap-1.5 rounded-lg border-rose-200 bg-rose-50/60 text-rose-700 hover:bg-rose-100 hover:text-rose-800"
         >
           <ThumbsDown className="size-3.5" />
-          Reject
+          প্রত্যাখ্যান করুন
         </Button>
       </div>
     );
@@ -728,7 +737,7 @@ function RequestActions({
         className="gap-1.5 rounded-lg"
       >
         <Play className="size-3.5" />
-        Start Work
+        কাজ শুরু করুন
       </Button>
     );
   }
@@ -743,7 +752,7 @@ function RequestActions({
         className="gap-1.5 rounded-lg"
       >
         <Pencil className="size-3.5" />
-        Mark Completed
+        কাজ সম্পন্ন করুন
       </Button>
     );
   }
@@ -752,7 +761,7 @@ function RequestActions({
     return (
       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
         <CheckCircle2 className="size-3.5" />
-        Done
+        সম্পন্ন
       </span>
     );
   }

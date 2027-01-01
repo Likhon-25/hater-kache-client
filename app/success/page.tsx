@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { auth } from "@/lib/auth";
 import { signAccessToken } from "@/lib/jwt";
 import { stripe } from "@/lib/stripe";
+import { BRAND_NAME, translateMessage } from "@/lib/i18n";
 
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
@@ -47,7 +48,7 @@ async function verifySession(
     if (!user) {
       return {
         kind: "error",
-        message: "Please sign in to record this payment.",
+        message: "এই পেমেন্টটি রেকর্ড করতে অনুগ্রহ করে সাইন ইন করুন।",
       };
     }
 
@@ -105,19 +106,25 @@ async function verifySession(
     if (!response.ok && !payload?.duplicate) {
       return {
         kind: "error",
-        message: payload?.message || "We could not record this payment.",
+        message: translateMessage(
+          payload?.message,
+          "আমরা এই পেমেন্টটি রেকর্ড করতে পারিনি।"
+        ),
       };
     }
 
     return {
       kind: "success",
-      serviceTitle: payload?.serviceTitle || "Repair service",
+      serviceTitle: payload?.serviceTitle || "মেরামত সেবা",
       amount: Number(payload?.amount ?? amount),
       transactionId,
     };
   } catch (err) {
-    const error = err instanceof Error ? err : new Error("Verification failed");
-    return { kind: "error", message: error.message };
+    const error = err instanceof Error ? err : new Error("যাচাই করা যায়নি");
+    return {
+      kind: "error",
+      message: translateMessage(error.message, "যাচাই করা যায়নি"),
+    };
   }
 }
 
@@ -136,9 +143,9 @@ export default async function PaymentSuccessPage({ searchParams }: PageProps) {
     return (
       <ResultShell
         icon={<XCircle className="size-14 text-rose-500" />}
-        title="Missing payment reference"
-        description="We could not find the payment session. Please pay again from My Bookings."
-        actionLabel="Back to My Bookings"
+        title="পেমেন্টের রেফারেন্স পাওয়া যায়নি"
+        description="পেমেন্টের সেশনটি আমরা খুঁজে পাইনি। অনুগ্রহ করে আমার বুকিং থেকে আবার পেমেন্ট করুন।"
+        actionLabel="আমার বুকিংয়ে ফিরে যান"
         actionHref="/dashboard/customer/bookings"
       />
     );
@@ -153,11 +160,11 @@ export default async function PaymentSuccessPage({ searchParams }: PageProps) {
     return (
       <ResultShell
         icon={<CheckCircle2 className="size-14 text-emerald-500" />}
-        title="Payment successful"
-        description={`Your payment for "${state.serviceTitle}" has been recorded. Thank you for using Hater Kache!`}
+        title="পেমেন্ট সফল হয়েছে"
+        description={`"${state.serviceTitle}"-এর জন্য আপনার পেমেন্ট রেকর্ড করা হয়েছে। ${BRAND_NAME} ব্যবহার করার জন্য ধন্যবাদ!`}
         amount={state.amount}
         transactionId={state.transactionId}
-        actionLabel="View My Bookings"
+        actionLabel="আমার বুকিং দেখুন"
         actionHref="/dashboard/customer/bookings"
       />
     );
@@ -167,9 +174,9 @@ export default async function PaymentSuccessPage({ searchParams }: PageProps) {
     return (
       <ResultShell
         icon={<XCircle className="size-14 text-amber-500" />}
-        title="Payment not completed"
-        description="Stripe has not confirmed this payment yet. If you completed checkout, wait a moment and refresh this page."
-        actionLabel="Back to My Bookings"
+        title="পেমেন্ট সম্পন্ন হয়নি"
+        description="Stripe এখনো এই পেমেন্ট নিশ্চিত করেনি। আপনি যদি চেকআউট সম্পন্ন করে থাকেন, একটু অপেক্ষা করে এই পৃষ্ঠাটি রিফ্রেশ করুন।"
+        actionLabel="আমার বুকিংয়ে ফিরে যান"
         actionHref="/dashboard/customer/bookings"
       />
     );
@@ -179,9 +186,9 @@ export default async function PaymentSuccessPage({ searchParams }: PageProps) {
     return (
       <ResultShell
         icon={<XCircle className="size-14 text-rose-500" />}
-        title="Unable to verify this payment"
-        description="This payment session is missing booking details. Please contact support."
-        actionLabel="Back to My Bookings"
+        title="এই পেমেন্টটি যাচাই করা যায়নি"
+        description="এই পেমেন্ট সেশনে বুকিংয়ের তথ্য নেই। অনুগ্রহ করে সাপোর্টের সাথে যোগাযোগ করুন।"
+        actionLabel="আমার বুকিংয়ে ফিরে যান"
         actionHref="/dashboard/customer/bookings"
       />
     );
@@ -190,9 +197,9 @@ export default async function PaymentSuccessPage({ searchParams }: PageProps) {
   return (
     <ResultShell
       icon={<XCircle className="size-14 text-rose-500" />}
-      title="Something went wrong"
+      title="কিছু একটা সমস্যা হয়েছে"
       description={state.message}
-      actionLabel="Back to My Bookings"
+      actionLabel="আমার বুকিংয়ে ফিরে যান"
       actionHref="/dashboard/customer/bookings"
     />
   );
@@ -231,7 +238,7 @@ function ResultShell({
       {typeof amount === "number" && (
         <div className="mt-6 w-full rounded-xl border bg-card p-5 text-left shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-muted-foreground">Amount paid</span>
+            <span className="text-sm text-muted-foreground">পরিশোধিত পরিমাণ</span>
             <span className="text-lg font-bold text-emerald-600">
               {formatMoney(amount)}
             </span>
@@ -240,7 +247,7 @@ function ResultShell({
             <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3">
               <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
                 <ReceiptText className="size-4" />
-                Transaction
+                ট্রানজ্যাকশন
               </span>
               <span className="truncate font-mono text-xs text-muted-foreground">
                 {transactionId}

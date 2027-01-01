@@ -11,7 +11,7 @@ export async function GET() {
 
   if (!session?.user) {
     return Response.json(
-      { message: "Authentication required. Please sign in." },
+      { message: "প্রমাণীকরণ প্রয়োজন। অনুগ্রহ করে সাইন ইন করুন।" },
       { status: 401 }
     );
   }

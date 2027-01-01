@@ -5,6 +5,7 @@ import { CheckCircle2, Clock, DollarSign, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 import { DashboardPageHeader, DashboardStatCard } from "@/components/dashboard/dashboard-ui";
+import { translateMessage } from "@/lib/i18n";
 import { useSession } from "@/lib/auth-client";
 import { getServicesByTechnician } from "@/lib/actions/services";
 import {
@@ -55,7 +56,10 @@ export default function TechnicianDashboard() {
       } catch (error) {
         if (!cancelled) {
           toast.error(
-            error instanceof Error ? error.message : "Could not load your services."
+            translateMessage(
+              error instanceof Error ? error.message : undefined,
+              "আপনার সার্ভিসগুলো লোড করা যায়নি।"
+            )
           );
         }
       } finally {
@@ -80,7 +84,10 @@ export default function TechnicianDashboard() {
       } catch (error) {
         if (!cancelled) {
           toast.error(
-            error instanceof Error ? error.message : "Could not load your requests."
+            translateMessage(
+              error instanceof Error ? error.message : undefined,
+              "আপনার রিকোয়েস্টগুলো লোড করা যায়নি।"
+            )
           );
         }
       } finally {
@@ -105,7 +112,10 @@ export default function TechnicianDashboard() {
       } catch (error) {
         if (!cancelled) {
           toast.error(
-            error instanceof Error ? error.message : "Could not load your earnings."
+            translateMessage(
+              error instanceof Error ? error.message : undefined,
+              "আপনার আয়ের তথ্য লোড করা যায়নি।"
+            )
           );
         }
       } finally {
@@ -134,28 +144,28 @@ export default function TechnicianDashboard() {
 
   const stats = [
     {
-      label: "Total services",
+      label: "মোট সার্ভিস",
       value: totalServices,
       icon: CheckCircle2,
-      hint: "All services you have created",
+      hint: "আপনার তৈরি করা সব সার্ভিস",
     },
     {
-      label: "Approved services",
+      label: "অনুমোদিত সার্ভিস",
       value: approvedServices,
       icon: ShieldCheck,
-      hint: "Services approved and visible to customers",
+      hint: "গ্রাহকদের কাছে দৃশ্যমান অনুমোদিত সার্ভিস",
     },
     {
-      label: "Pending requests",
+      label: "অপেক্ষমাণ রিকোয়েস্ট",
       value: pendingRequests,
       icon: Clock,
-      hint: "Customer requests awaiting your response",
+      hint: "আপনার উত্তরের অপেক্ষায় থাকা গ্রাহকের রিকোয়েস্ট",
     },
     {
-      label: "Total earning",
+      label: "মোট আয়",
       value: formatMoney(totalEarning),
       icon: DollarSign,
-      hint: "Sum of all payments received for your completed jobs",
+      hint: "সম্পন্ন কাজের জন্য পাওয়া সব পেমেন্টের যোগফল",
     },
   ];
 
@@ -165,9 +175,9 @@ export default function TechnicianDashboard() {
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Technician dashboard"
-        title="Manage your repair services."
-        description="A simple workspace for your services, requests, and profile."
+        eyebrow="টেকনিশিয়ান ড্যাশবোর্ড"
+        title="আপনার রিপেয়ার সার্ভিসগুলো পরিচালনা করুন।"
+        description="আপনার সার্ভিস, রিকোয়েস্ট ও প্রোফাইলের জন্য একটি সহজ জায়গা।"
         icon={ShieldCheck}
       />
 

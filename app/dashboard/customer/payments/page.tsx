@@ -21,6 +21,7 @@ import {
   type Payment,
 } from "@/lib/actions/bookings";
 import { cn } from "@/lib/utils";
+import { DATE_LOCALE, translateMessage } from "@/lib/i18n";
 
 function formatDate(value: string) {
   const date = new Date(value);
@@ -29,7 +30,7 @@ function formatDate(value: string) {
     return "—";
   }
 
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString(DATE_LOCALE, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -81,8 +82,11 @@ export default function CustomerPaymentsPage() {
         if (!cancelled) {
           setError(
             loadError instanceof Error
-              ? loadError.message
-              : "Could not load your payments."
+              ? translateMessage(
+                  loadError.message,
+                  "আপনার পেমেন্টসমূহ লোড করা যায়নি।"
+                )
+              : "আপনার পেমেন্টসমূহ লোড করা যায়নি।"
           );
         }
       } finally {
@@ -108,19 +112,19 @@ export default function CustomerPaymentsPage() {
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Customer · Payments"
-        title="Payment History"
-        description="Every payment you have made for completed repair jobs."
+        eyebrow="গ্রাহক · পেমেন্টসমূহ"
+        title="পেমেন্টের ইতিহাস"
+        description="সম্পন্ন মেরামতের কাজের জন্য আপনার করা প্রতিটি পেমেন্ট।"
         icon={CreditCard}
       />
 
       <div className="mb-6 mt-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-lg font-bold tracking-tight text-foreground">
-            Your payments
+            আপনার পেমেন্টসমূহ
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Payment records appear here after a completed job is paid.
+            সম্পন্ন কাজের পেমেন্ট করার পর পেমেন্টের রেকর্ড এখানে দেখা যাবে।
           </p>
         </div>
 
@@ -130,8 +134,7 @@ export default function CustomerPaymentsPage() {
               variant="outline"
               className="rounded-full border-brand-200 bg-card px-3 py-1 text-xs font-semibold text-primary"
             >
-              {payments.length}{" "}
-              {payments.length === 1 ? "payment" : "payments"}
+              {payments.length} টি পেমেন্ট
             </Badge>
           ) : null}
 
@@ -144,7 +147,7 @@ export default function CustomerPaymentsPage() {
             className="rounded-xl border-brand-200 bg-card text-brand-700 hover:bg-brand-50 hover:text-brand-800"
           >
             <RefreshCw className={cn("size-3.5", isLoading && "animate-spin")} />
-            Refresh
+            রিফ্রেশ
           </Button>
         </div>
       </div>
@@ -161,11 +164,11 @@ export default function CustomerPaymentsPage() {
             <Table className="min-w-[720px]">
               <TableHeader>
                 <TableRow className="bg-brand-50/50 hover:bg-brand-50/50">
-                  <TableHead className="px-4">Service</TableHead>
-                  <TableHead>Technician</TableHead>
-                  <TableHead>Amount</TableHead>
-                  <TableHead>Transaction ID</TableHead>
-                  <TableHead>Payment date</TableHead>
+                  <TableHead className="px-4">সার্ভিস</TableHead>
+                  <TableHead>টেকনিশিয়ান</TableHead>
+                  <TableHead>পরিমাণ</TableHead>
+                  <TableHead>ট্রানজেকশন আইডি</TableHead>
+                  <TableHead>পেমেন্টের তারিখ</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -180,7 +183,7 @@ export default function CustomerPaymentsPage() {
                           variant="outline"
                           className="border-emerald-200 bg-emerald-50 text-emerald-700"
                         >
-                          Paid
+                          পরিশোধিত
                         </Badge>
                       </span>
                     </TableCell>
@@ -239,11 +242,11 @@ function PaymentsEmptyState() {
         <CreditCard className="size-6" />
       </span>
       <h2 className="mt-4 text-sm font-semibold text-foreground">
-        No payments yet
+        এখনো কোনো পেমেন্ট নেই
       </h2>
       <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
-        Once you pay for a completed repair job, its payment record will appear
-        here.
+        সম্পন্ন মেরামতের কাজের পেমেন্ট করার পর তার পেমেন্টের রেকর্ড এখানে দেখা
+        যাবে।
       </p>
     </div>
   );
@@ -262,7 +265,7 @@ function ErrorState({
         <TriangleAlert className="size-6" />
       </span>
       <h2 className="mt-4 text-sm font-semibold text-foreground">
-        Could not load your payments
+        আপনার পেমেন্টসমূহ লোড করা যায়নি
       </h2>
       <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
         {message}
@@ -274,7 +277,7 @@ function ErrorState({
         className="mt-5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
       >
         <RefreshCw className="size-4" />
-        Try again
+        আবার চেষ্টা করুন
       </Button>
     </div>
   );

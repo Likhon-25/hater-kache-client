@@ -18,17 +18,18 @@ import {
 } from "@/components/dashboard/dashboard-ui";
 import { useSession } from "@/lib/auth-client";
 import { getBookingsByCustomer, type Booking } from "@/lib/actions/bookings";
+import { translateMessage } from "@/lib/i18n";
 
 const customerRoutes = [
   {
-    title: "My Bookings",
-    description: "View your upcoming and completed repair bookings.",
+    title: "আমার বুকিং",
+    description: "আপনার আসন্ন ও সম্পন্ন হওয়া মেরামতের বুকিংগুলো দেখুন।",
     href: "/dashboard/customer/bookings",
     icon: CalendarCheck,
   },
   {
-    title: "Payments",
-    description: "Review your payment history and service invoices.",
+    title: "পেমেন্টসমূহ",
+    description: "আপনার পেমেন্ট ইতিহাস ও সার্ভিসের ইনভয়েস দেখুন।",
     href: "/dashboard/customer/payments",
     icon: CreditCard,
   },
@@ -67,8 +68,8 @@ export default function CustomerDashboard() {
         if (!cancelled) {
           toast.error(
             error instanceof Error
-              ? error.message
-              : "Could not load your dashboard."
+              ? translateMessage(error.message, "আপনার ড্যাশবোর্ড লোড করা যায়নি।")
+              : "আপনার ড্যাশবোর্ড লোড করা যায়নি।"
           );
         }
       } finally {
@@ -93,17 +94,17 @@ export default function CustomerDashboard() {
 
   const stats = [
     {
-      label: "Total Requests",
+      label: "মোট রিকোয়েস্ট",
       value: totalRequests,
       icon: ClipboardList,
     },
     {
-      label: "Active Jobs",
+      label: "চলমান কাজ",
       value: activeJobs,
       icon: Wrench,
     },
     {
-      label: "Completed Jobs",
+      label: "সম্পন্ন কাজ",
       value: completedJobs,
       icon: CheckCircle2,
     },
@@ -112,9 +113,9 @@ export default function CustomerDashboard() {
   return (
     <div>
       <DashboardPageHeader
-        eyebrow="Customer dashboard"
-        title="Welcome to your repair hub."
-        description="Track your repair requests, see what is in progress, and review completed jobs."
+        eyebrow="গ্রাহক ড্যাশবোর্ড"
+        title="আপনার মেরামত হাবে স্বাগতম।"
+        description="আপনার মেরামতের রিকোয়েস্টগুলো ট্র্যাক করুন, কোনটি চলছে দেখুন এবং সম্পন্ন কাজগুলো দেখুন।"
         icon={Sparkles}
       />
 

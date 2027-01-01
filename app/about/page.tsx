@@ -12,48 +12,48 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const metadata = {
-  title: "About Hater Kache",
+  title: "হাতের কাছে সম্পর্কে",
   description:
-    "Hater Kache connects you with verified local technicians for device and home appliance repair — with transparent pricing and payment only after the job is done.",
+    "হাতের কাছে আপনাকে ডিভাইস ও ঘরের যন্ত্রপাতি মেরামতের জন্য যাচাইকৃত স্থানীয় টেকনিশিয়ানদের সাথে যুক্ত করে — স্বচ্ছ মূল্য এবং কাজ শেষ হওয়ার পরেই পেমেন্টের সুবিধাসহ।",
 };
 
 const steps = [
   {
-    title: "Book a service",
-    text: "Find an approved service, pick a date and send your repair request in a minute.",
+    title: "সার্ভিস বুক করুন",
+    text: "অনুমোদিত একটি সার্ভিস খুঁজে নিন, তারিখ বেছে নিন এবং এক মিনিটেই আপনার রিপেয়ার রিকোয়েস্ট পাঠান।",
     icon: Wrench,
   },
   {
-    title: "Get it fixed",
-    text: "A verified technician visits your home or you drop the device at the shop.",
+    title: "মেরামত করিয়ে নিন",
+    text: "একজন যাচাইকৃত টেকনিশিয়ান আপনার বাসায় আসবেন অথবা আপনি দোকানে ডিভাইসটি জমা দেবেন।",
     icon: Handshake,
   },
   {
-    title: "Pay after service",
-    text: "Pay only when the job is done. No upfront charges, no surprises.",
+    title: "সার্ভিসের পরে পেমেন্ট",
+    text: "কাজ শেষ হলেই পেমেন্ট করুন। কোনো অগ্রিম চার্জ নেই, কোনো অপ্রত্যাশিত খরচ নেই।",
     icon: Wallet,
   },
 ];
 
 const values = [
   {
-    title: "Verified technicians",
-    text: "Every technician's ID and skills are checked before they can offer services.",
+    title: "যাচাইকৃত টেকনিশিয়ান",
+    text: "সার্ভিস দেওয়ার আগে প্রতিটি টেকনিশিয়ানের আইডি ও দক্ষতা যাচাই করা হয়।",
     icon: BadgeCheck,
   },
   {
-    title: "Admin-approved listings",
-    text: "Each service is reviewed by our team before it appears on Hater Kache.",
+    title: "অ্যাডমিন-অনুমোদিত তালিকা",
+    text: "হাতের কাছে-এ প্রকাশের আগে প্রতিটি সার্ভিস আমাদের টিম পর্যালোচনা করে।",
     icon: ShieldCheck,
   },
   {
-    title: "Transparent pricing",
-    text: "You always see the starting price upfront, so you know what to expect.",
+    title: "স্বচ্ছ মূল্য",
+    text: "শুরুর মূল্য সবসময় আগে থেকেই দেখতে পাবেন, তাই কী আশা করবেন তা জানা থাকে।",
     icon: Wallet,
   },
   {
-    title: "Pay after service",
-    text: "Money only moves once the repair is complete and you are satisfied.",
+    title: "সার্ভিসের পরে পেমেন্ট",
+    text: "মেরামত সম্পন্ন হয়ে আপনি সন্তুষ্ট হওয়ার পরেই টাকা পরিশোধ হয়।",
     icon: Handshake,
   },
 ];
@@ -72,18 +72,18 @@ export default function AboutPage() {
       <section className="mx-auto max-w-3xl px-4 pb-4 pt-12 text-center sm:px-6 sm:pt-16">
         <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card/80 px-3 py-1.5 text-xs font-medium text-primary shadow-sm backdrop-blur">
           <BadgeCheck className="size-4" />
-          About us
+          আমাদের সম্পর্কে
         </span>
 
         <h1 className="mt-5 text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
-          Repair made simple, honest and{" "}
-          <span className="text-primary">close to home</span>
+          মেরামত এখন সহজ, সৎ এবং{" "}
+          <span className="text-primary">আপনার কাছাকাছি</span>
         </h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Hater Kache connects you with verified local technicians for smartphones,
-          laptops, ACs and home appliances — with transparent pricing and
-          payment only after the job is done.
+          হাতের কাছে আপনাকে স্মার্টফোন, ল্যাপটপ, এসি ও ঘরের যন্ত্রপাতি মেরামতের
+          জন্য যাচাইকৃত স্থানীয় টেকনিশিয়ানদের সাথে যুক্ত করে — স্বচ্ছ মূল্য এবং
+          কাজ শেষ হওয়ার পরেই পেমেন্টের সুবিধাসহ।
         </p>
       </section>
 
@@ -91,21 +91,21 @@ export default function AboutPage() {
       <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-12">
         <div className="rounded-3xl border border-brand-100 bg-card p-6 shadow-sm sm:p-8">
           <h2 className="text-xl font-bold text-foreground sm:text-2xl">
-            Our story
+            আমাদের গল্প
           </h2>
           <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
             <p>
-              Hater Kache started with a simple idea: getting a device repaired
-              should not be stressful. Too many people were overcharged,
-              left waiting, or handing their devices to strangers with no way
-              to check who they really were.
+              হাতের কাছে-এর শুরু হয়েছিল একটি সহজ ভাবনা থেকে: একটি ডিভাইস
+              মেরামত করানো কোনো চাপের বিষয় হওয়া উচিত নয়। অনেকেই বেশি টাকা
+              গুনেছেন, অপেক্ষায় পড়ে থেকেছেন, অথবা অপরিচিত মানুষের হাতে ডিভাইস
+              দিয়েছেন — তারা আসলে কে তা যাচাই করার কোনো উপায় ছাড়াই।
             </p>
             <p>
-              We built a platform where customers can book trusted technicians
-              with clear starting prices, technicians can grow their own small
-              business, and our admin team reviews every service before it goes
-              live. The result is a repair experience that is fast, fair and
-              fully transparent.
+              আমরা এমন একটি প্ল্যাটফর্ম তৈরি করেছি যেখানে গ্রাহকরা স্পষ্ট শুরুর
+              মূল্যসহ বিশ্বস্ত টেকনিশিয়ান বুক করতে পারেন, টেকনিশিয়ানরা নিজেদের
+              ছোট ব্যবসা গড়ে তুলতে পারেন, এবং আমাদের অ্যাডমিন টিম প্রতিটি
+              সার্ভিস প্রকাশের আগে পর্যালোচনা করে। ফলে মেরামতের অভিজ্ঞতা হয়ে
+              ওঠে দ্রুত, ন্যায্য ও সম্পূর্ণ স্বচ্ছ।
             </p>
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function AboutPage() {
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <h2 className="text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          How it works
+          এটি কীভাবে কাজ করে
         </h2>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-3">
@@ -143,7 +143,7 @@ export default function AboutPage() {
       {/* Why choose us */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <h2 className="text-center text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Why choose Hater Kache
+          কেন হাতের কাছে
         </h2>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -170,11 +170,11 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-gradient-to-br from-primary to-brand-600 px-6 py-10 text-center shadow-lg shadow-brand-200/50 sm:px-10">
           <h2 className="text-balance text-2xl font-bold text-primary-foreground sm:text-3xl">
-            Need something fixed?
+            কিছু মেরামত করাতে হবে?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-primary-foreground/90 sm:text-base">
-            Browse approved services, book a verified technician and pay only
-            after the job is done.
+            অনুমোদিত সার্ভিসগুলো দেখুন, একজন যাচাইকৃত টেকনিশিয়ান বুক করুন এবং
+            কাজ শেষ হওয়ার পরেই পেমেন্ট করুন।
           </p>
 
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -185,7 +185,7 @@ export default function AboutPage() {
                 "h-11 gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-brand-600 shadow-sm hover:bg-brand-50"
               )}
             >
-              Browse services
+              সার্ভিসসমূহ দেখুন
               <ArrowRight className="size-4" />
             </Link>
             <Link
@@ -195,7 +195,7 @@ export default function AboutPage() {
                 "h-11 rounded-xl border-white/70 bg-transparent px-6 text-sm font-semibold text-white hover:bg-white/10 hover:text-white"
               )}
             >
-              Create an account
+              অ্যাকাউন্ট তৈরি করুন
             </Link>
           </div>
         </div>

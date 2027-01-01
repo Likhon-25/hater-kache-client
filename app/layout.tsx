@@ -1,24 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { Toaster } from "@/components/ui/sonner";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
+import { anekBangla } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: "Hater Kache",
-  description: "On-demand device & home appliance repair service platform",
+  title: "হাতের কাছে — বিশ্বস্ত লোকাল সার্ভিস মার্কেটপ্লেস",
+  description:
+    "ঘরের যন্ত্রপাতি ও ডিভাইস মেরামতের জন্য যাচাইকৃত টেকনিশিয়ান খুঁজে নিন, কাজ শেষ হলে তবেই পেমেন্ট করুন।",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="bn" className={`${anekBangla.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <Suspense
           fallback={

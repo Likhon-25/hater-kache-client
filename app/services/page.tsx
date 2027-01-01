@@ -27,14 +27,19 @@ import { ServiceImage } from "@/components/services/service-image";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCategories } from "@/lib/actions/categories";
 import { getPublicServices, type Service } from "@/lib/actions/services";
+import {
+  BRAND_NAME,
+  SERVICE_MODES,
+  categoryLabel,
+  serviceModeLabel,
+  translateMessage,
+} from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const SERVICE_MODES = ["Home Visit", "Shop Drop-off"];
-
 const SORT_OPTIONS = [
-  { value: "newest", label: "Newest first" },
-  { value: "price-asc", label: "Price: Low to High" },
-  { value: "price-desc", label: "Price: High to Low" },
+  { value: "newest", label: "নতুন আগে" },
+  { value: "price-asc", label: "মূল্য: কম থেকে বেশি" },
+  { value: "price-desc", label: "মূল্য: বেশি থেকে কম" },
 ];
 
 function normalizeCategory(value: string) {
@@ -161,9 +166,10 @@ function ServicesContent() {
       } catch (loadError) {
         if (!cancelled) {
           setError(
-            loadError instanceof Error
-              ? loadError.message
-              : "Could not load services. Please try again."
+            translateMessage(
+              loadError instanceof Error ? loadError.message : undefined,
+              "সার্ভিস লোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+            )
           );
         }
       } finally {
@@ -222,11 +228,11 @@ function ServicesContent() {
 
         <div className="mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 sm:pb-10 sm:pt-12 lg:px-8">
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Repair services
+            মেরামত সার্ভিসসমূহ
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Every service here was reviewed by our team. Filter by device, visit
-            type or price.
+            এখানকার প্রতিটি সার্ভিসই আমাদের টিম পর্যালোচনা করেছে। ডিভাইস,
+            ভিজিটের ধরন বা মূল্য অনুযায়ী ফিল্টার করুন।
           </p>
 
           {/* Unified filter & sort toolbar */}
@@ -240,8 +246,8 @@ function ServicesContent() {
                 <Input
                   value={searchInput}
                   onChange={(event) => handleSearchChange(event.target.value)}
-                  placeholder="Search by title or category"
-                  aria-label="Search by title or category"
+                  placeholder="শিরোনাম বা ক্যাটাগরি দিয়ে খুঁজুন"
+                  aria-label="শিরোনাম বা ক্যাটাগরি দিয়ে খুঁজুন"
                   className="h-11 rounded-xl border-border bg-background/40 pl-10 pr-9 text-sm shadow-none focus-visible:border-primary"
                 />
                 {searchInput ? (
@@ -254,7 +260,7 @@ function ServicesContent() {
                       setSearchInput("");
                       updateQuery({ search: "" });
                     }}
-                    aria-label="Clear search"
+                    aria-label="সার্চ মুছুন"
                     className="absolute right-2.5 flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
                   >
                     <X className="size-3.5" />
@@ -263,39 +269,39 @@ function ServicesContent() {
               </div>
 
               <Select
-                aria-label="Filter by category"
+                aria-label="ক্যাটাগরি দিয়ে ফিল্টার করুন"
                 value={categorySelectValue}
                 onChange={(event) =>
                   updateQuery({ category: event.target.value })
                 }
                 className="border-border bg-background/40 focus-visible:border-primary"
               >
-                <option value="">All categories</option>
+                <option value="">সব ক্যাটাগরি</option>
                 {categories.map((category) => (
                   <option key={category} value={category}>
-                    {category}
+                    {categoryLabel(category)}
                   </option>
                 ))}
               </Select>
 
               <Select
-                aria-label="Filter by service mode"
+                aria-label="সার্ভিসের ধরন দিয়ে ফিল্টার করুন"
                 value={serviceModeParam}
                 onChange={(event) =>
                   updateQuery({ serviceMode: event.target.value })
                 }
                 className="border-border bg-background/40 focus-visible:border-primary"
               >
-                <option value="">Home visit or drop-off</option>
+                <option value="">বাসায় ভিজিট বা দোকানে জমা</option>
                 {SERVICE_MODES.map((mode) => (
-                  <option key={mode} value={mode}>
-                    {mode}
+                  <option key={mode.value} value={mode.value}>
+                    {mode.label}
                   </option>
                 ))}
               </Select>
 
               <Select
-                aria-label="Sort services"
+                aria-label="সার্ভিস সাজান"
                 value={sortParam}
                 onChange={(event) => updateQuery({ sort: event.target.value })}
                 className="border-border bg-background/40 focus-visible:border-primary"
@@ -320,8 +326,7 @@ function ServicesContent() {
                 variant="outline"
                 className="w-fit rounded-full border-border bg-card px-3 py-1 text-xs font-semibold text-primary"
               >
-                {services.length}{" "}
-                {services.length === 1 ? "service" : "services"} found
+                {services.length}টি সার্ভিস পাওয়া গেছে
               </Badge>
             ) : null}
 
@@ -334,7 +339,7 @@ function ServicesContent() {
                 className="h-8 gap-1.5 rounded-xl text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
               >
                 <RotateCcw className="size-3.5" />
-                Reset filters
+                ফিল্টার মুছুন
               </Button>
             ) : null}
           </div>
@@ -350,7 +355,7 @@ function ServicesContent() {
             <RefreshCw
               className={cn("size-3.5 text-primary", isLoading && "animate-spin")}
             />
-            Refresh
+            রিফ্রেশ
           </Button>
         </div>
 
@@ -406,12 +411,12 @@ function ServiceCard({ service }: { service: Service }) {
         />
 
         <Badge className="absolute left-3 top-3 border-white/70 bg-white/90 text-brand-700 shadow-sm backdrop-blur hover:bg-white/90">
-          {service.category}
+          {categoryLabel(service.category)}
         </Badge>
 
         <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
           <ServiceModeIcon mode={service.serviceMode} className="size-3.5" />
-          {service.serviceMode}
+          {serviceModeLabel(service.serviceMode)}
         </span>
 
         <div
@@ -449,7 +454,7 @@ function ServiceCard({ service }: { service: Service }) {
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-brand-100 pt-3">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-              Starting from
+              শুরু হচ্ছে
             </p>
             <p className="text-lg font-extrabold leading-tight text-primary">
               ${service.basePrice}
@@ -463,7 +468,7 @@ function ServiceCard({ service }: { service: Service }) {
               "group/btn gap-1.5 rounded-xl border-brand-200 bg-brand-50/70 text-brand-700 hover:bg-brand-100 hover:text-brand-800"
             )}
           >
-            View Details
+            বিস্তারিত দেখুন
             <ArrowRight className="size-3.5 transition-transform group-hover/btn:translate-x-0.5" />
           </Link>
         </div>
@@ -509,13 +514,13 @@ function EmptyState({
       </span>
       <h3 className="mt-4 text-base font-bold text-foreground">
         {hasFilters
-          ? "No matching services found"
-          : "No services available right now"}
+          ? "মিলে যাওয়া কোনো সার্ভিস নেই"
+          : "এই মুহূর্তে কোনো সার্ভিস উপলব্ধ নেই"}
       </h3>
       <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
         {hasFilters
-          ? "Try a different search term or reset your filters to see all available services."
-          : "Approved and available services will appear here. Please check back soon or refresh the page."}
+          ? "অন্য কিছু লিখে খুঁজুন অথবা সব সার্ভিস দেখতে ফিল্টার মুছে দিন।"
+          : "অনুমোদিত ও উপলব্ধ সার্ভিসগুলো এখানে দেখা যাবে। অনুগ্রহ করে কিছুক্ষণ পরে আবার দেখুন বা পেজটি রিফ্রেশ করুন।"}
       </p>
       {hasFilters ? (
         <Button
@@ -525,7 +530,7 @@ function EmptyState({
           className="mt-5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
         >
           <RotateCcw className="size-4" />
-          Reset filters
+          ফিল্টার মুছুন
         </Button>
       ) : (
         <Button
@@ -535,7 +540,7 @@ function EmptyState({
           className="mt-5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
         >
           <RefreshCw className="size-4" />
-          Refresh
+          রিফ্রেশ
         </Button>
       )}
     </div>
@@ -555,7 +560,7 @@ function ErrorState({
         <TriangleAlert className="size-7" />
       </span>
       <h3 className="mt-4 text-base font-bold text-foreground">
-        Could not load services
+        সার্ভিস লোড করা যায়নি
       </h3>
       <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
         {message}
@@ -567,7 +572,7 @@ function ErrorState({
         className="mt-5 rounded-xl border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
       >
         <RefreshCw className="size-4" />
-        Try again
+        আবার চেষ্টা করুন
       </Button>
     </div>
   );
@@ -588,7 +593,7 @@ function getTechnicianName(name: string) {
   const value = name.trim();
 
   if (!value) {
-    return "Hater Kache Technician";
+    return `${BRAND_NAME} টেকনিশিয়ান`;
   }
 
   // Stored names are sometimes all lowercase, so show them nicely.

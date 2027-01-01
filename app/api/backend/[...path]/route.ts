@@ -42,7 +42,7 @@ async function proxy(
     });
   } catch {
     return NextResponse.json(
-      { message: "Could not reach the backend server." },
+      { message: "সার্ভারের সাথে সংযোগ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।" },
       { status: 502 }
     );
   }

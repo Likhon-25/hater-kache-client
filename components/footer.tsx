@@ -4,19 +4,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Clock, Mail, MapPin, Wrench } from "lucide-react";
 
+import { BRAND_NAME } from "@/lib/i18n";
+
 const POPULAR_LINKS = [
-  { label: "AC servicing", href: "/services?category=AC" },
-  { label: "Refrigerator repair", href: "/services?category=Refrigerator" },
-  { label: "Washing machine repair", href: "/services?category=Washing%20Machine" },
-  { label: "Electrical work", href: "/services?category=Electrical" },
-  { label: "TV repair", href: "/services?search=TV" },
+  { label: "এসি সার্ভিসিং", href: "/services?category=AC" },
+  { label: "রেফ্রিজারেটর মেরামত", href: "/services?category=Refrigerator" },
+  { label: "ওয়াশিং মেশিন মেরামত", href: "/services?category=Washing%20Machine" },
+  { label: "বৈদ্যুতিক কাজ", href: "/services?category=Electrical" },
+  { label: "টিভি মেরামত", href: "/services?search=TV" },
 ];
 
 const COMPANY_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Browse services", href: "/services" },
-  { label: "About us", href: "/about" },
-  { label: "My dashboard", href: "/dashboard" },
+  { label: "হোম", href: "/" },
+  { label: "সার্ভিস ব্রাউজ করুন", href: "/services" },
+  { label: "আমাদের সম্পর্কে", href: "/about" },
+  { label: "আমার ড্যাশবোর্ড", href: "/dashboard" },
 ];
 
 // Simple brand icons (lucide no longer ships brand logos).
@@ -60,13 +62,13 @@ export function Footer() {
                 <Wrench className="size-5" />
               </span>
               <span className="text-xl font-bold tracking-tight text-white">
-                Hater Kache
+                {BRAND_NAME}
               </span>
             </Link>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
-              On-demand repairs for phones, laptops, ACs and home appliances —
-              by verified technicians, with payment only after the job is done.
+              ফোন, ল্যাপটপ, এসি ও ঘরের যন্ত্রপাতির চাহিদামতো মেরামত —
+              যাচাইকৃত টেকনিশিয়ানের মাধ্যমে, কাজ শেষ হলেই কেবল পেমেন্ট।
             </p>
 
 
@@ -74,13 +76,13 @@ export function Footer() {
               href="/services"
               className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-400 transition-colors hover:text-brand-300"
             >
-              Book a repair
+              মেরামতের জন্য বুক করুন
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
 
             <div className="mt-7">
               <p className="text-xs font-semibold uppercase tracking-wide text-white/50">
-                Follow us
+                আমাদের অনুসরণ করুন
               </p>
               <div className="mt-3 flex items-center gap-2">
                 {SOCIALS.map((social) => (
@@ -109,7 +111,7 @@ export function Footer() {
 
           {/* Popular services */}
           <div>
-            <h3 className="text-sm font-semibold text-white">Popular services</h3>
+            <h3 className="text-sm font-semibold text-white">জনপ্রিয় সার্ভিস</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {POPULAR_LINKS.map((link) => (
                 <li key={link.href}>
@@ -126,7 +128,7 @@ export function Footer() {
 
           {/* Company */}
           <div>
-            <h3 className="text-sm font-semibold text-white">Company</h3>
+            <h3 className="text-sm font-semibold text-white">কোম্পানি</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.href}>
@@ -143,7 +145,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-sm font-semibold text-white">Get in touch</h3>
+            <h3 className="text-sm font-semibold text-white">যোগাযোগ</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 size-4 shrink-0 text-brand-400" />
@@ -156,19 +158,19 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-brand-400" />
-                <span>Dhaka, Bangladesh</span>
+                <span>ঢাকা, বাংলাদেশ</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 size-4 shrink-0 text-brand-400" />
-                <span>Sat–Thu · 9:00am – 9:00pm</span>
+                <span>শনি–বৃহস্পতি · সকাল ৯:০০ – রাত ৯:০০</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
-          <p>© 2026 Hater Kache. All rights reserved.</p>
-          <p>Verified technicians · Pay after service</p>
+          <p>© {BRAND_NAME}। সর্বস্বত্ব সংরক্ষিত।</p>
+          <p>যাচাইকৃত টেকনিশিয়ান · সার্ভিসের পরে পেমেন্ট</p>
         </div>
       </div>
     </footer>

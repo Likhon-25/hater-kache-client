@@ -13,6 +13,11 @@ import {
 import { ServiceImage } from "@/components/services/service-image";
 import { buttonVariants } from "@/components/ui/button";
 import { getLatestServices, type Service } from "@/lib/actions/services";
+import {
+  BRAND_NAME,
+  categoryLabel,
+  serviceModeLabel,
+} from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 function formatMoney(value: number) {
@@ -28,7 +33,7 @@ function getTechnicianName(name: string) {
   const value = name.trim();
 
   if (!value) {
-    return "Hater Kache Technician";
+    return `${BRAND_NAME} টেকনিশিয়ান`;
   }
 
   // Stored names are sometimes all lowercase, so show them nicely.
@@ -84,14 +89,14 @@ export function FeaturedServices() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <span className="inline-flex items-center rounded-full border border-primary/15 bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
-              Featured services
+              নির্বাচিত সার্ভিসসমূহ
             </span>
             <h2 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Latest from our technicians
+              আমাদের টেকনিশিয়ানদের সর্বশেষ সার্ভিস
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              The newest approved services on Hater Kache — book one in a couple of
-              taps.
+              {BRAND_NAME}-এর সর্বশেষ অনুমোদিত সার্ভিসগুলো — মাত্র কয়েকটি ট্যাপে
+              বুক করে নিন।
             </p>
           </div>
 
@@ -99,7 +104,7 @@ export function FeaturedServices() {
             href="/services"
             className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-brand-700"
           >
-            Browse all services
+            সব সার্ভিস দেখুন
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
@@ -116,11 +121,11 @@ export function FeaturedServices() {
           </div>
         ) : hasError ? (
           <p className="mt-8 rounded-2xl border border-brand-100 bg-card p-6 text-center text-sm text-muted-foreground">
-            Could not load services right now. Please refresh the page.
+            এই মুহূর্তে সার্ভিস লোড করা যায়নি। অনুগ্রহ করে পেজটি রিফ্রেশ করুন।
           </p>
         ) : services.length === 0 ? (
           <p className="mt-8 rounded-2xl border border-brand-100 bg-card p-6 text-center text-sm text-muted-foreground">
-            No services available yet. Check back soon!
+            এখনো কোনো সার্ভিস নেই। কিছুক্ষণ পরে আবার দেখুন!
           </p>
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -138,7 +143,7 @@ export function FeaturedServices() {
                   />
 
                   <span className="absolute left-3 top-3 inline-flex items-center rounded-full border border-white/70 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-brand-700 shadow-sm backdrop-blur">
-                    {service.category}
+                    {categoryLabel(service.category)}
                   </span>
 
                   <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
@@ -146,7 +151,7 @@ export function FeaturedServices() {
                       mode={service.serviceMode}
                       className="size-3.5"
                     />
-                    {service.serviceMode}
+                    {serviceModeLabel(service.serviceMode)}
                   </span>
                 </div>
 
@@ -168,7 +173,7 @@ export function FeaturedServices() {
                   <div className="mt-auto flex items-end justify-between gap-3 border-t border-brand-100 pt-3">
                     <div>
                       <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                        Starting from
+                        শুরু হচ্ছে
                       </p>
                       <p className="text-lg font-extrabold leading-tight text-primary">
                         {formatMoney(service.basePrice)}
@@ -182,7 +187,7 @@ export function FeaturedServices() {
                         "group/btn gap-1.5 rounded-xl border-brand-200 bg-brand-50/70 text-brand-700 hover:bg-brand-100 hover:text-brand-800"
                       )}
                     >
-                      View Details
+                      বিস্তারিত দেখুন
                       <ArrowRight className="size-3.5 transition-transform group-hover/btn:translate-x-0.5" />
                     </Link>
                   </div>

@@ -27,6 +27,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useSession } from "@/lib/auth-client";
 import { updateProfile } from "@/lib/actions/profile";
 import { cn } from "@/lib/utils";
+import { ROLE_LABELS, translateMessage } from "@/lib/i18n";
 import { MAX_UPLOAD_LABEL, uploadImage } from "@/lib/upload-image";
 
 type ProfileUser = {
@@ -38,12 +39,6 @@ type ProfileUser = {
   area?: string | null;
   address?: string | null;
   bio?: string | null;
-};
-
-const roleLabels: Record<string, string> = {
-  customer: "Customer",
-  technician: "Technician",
-  admin: "Admin",
 };
 
 export default function ProfilePage() {
@@ -97,17 +92,17 @@ export default function ProfilePage() {
             <UserRound className="size-6" />
           </span>
           <h1 className="mt-4 text-lg font-bold text-foreground">
-            Sign in to view your profile
+            প্রোফাইল দেখতে সাইন ইন করুন
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Please sign in to manage your personal details and profile photo.
+            আপনার ব্যক্তিগত তথ্য ও প্রোফাইল ছবি পরিচালনা করতে অনুগ্রহ করে সাইন ইন করুন।
           </p>
           <div className="mt-5">
             <Link
               href="/sign-in"
               className={cn(buttonVariants(), "rounded-xl px-5 font-semibold")}
             >
-              Sign In
+              সাইন ইন
             </Link>
           </div>
         </Card>
@@ -115,7 +110,7 @@ export default function ProfilePage() {
     );
   }
 
-  const roleLabel = roleLabels[user.role || "customer"] || "Customer";
+  const roleLabel = ROLE_LABELS[user.role || "customer"] || ROLE_LABELS.customer;
   const profilePhotoSrc = imagePreview || imageUrl || user.image || undefined;
   const initials = (name || user.name || "F").trim().charAt(0).toUpperCase();
 
@@ -136,7 +131,7 @@ export default function ProfilePage() {
     if (!user?.email) return;
 
     if (!name.trim()) {
-      toast.error("Please enter your full name.");
+      toast.error("অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।");
       return;
     }
 
@@ -166,11 +161,13 @@ export default function ProfilePage() {
       }
 
       await refetch();
-      toast.success("Profile updated successfully.");
+      toast.success("প্রোফাইল আপডেট হয়েছে।");
     } catch (error) {
       console.error("Profile save error:", error);
       toast.error(
-        error instanceof Error ? error.message : "Could not update profile."
+        error instanceof Error
+          ? translateMessage(error.message, "প্রোফাইল আপডেট করা যায়নি।")
+          : "প্রোফাইল আপডেট করা যায়নি।"
       );
     } finally {
       setIsSaving(false);
@@ -194,7 +191,7 @@ export default function ProfilePage() {
           <div className="relative flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
               <UserRound className="size-3.5" />
-              Profile Settings
+              প্রোফাইল সেটিংস
             </span>
             <Badge className="border-0 bg-white/90 px-3 py-1 text-xs font-semibold text-foreground shadow-xs hover:bg-white">
               {roleLabel}
@@ -210,7 +207,7 @@ export default function ProfilePage() {
                 <Avatar className="size-24 border-4 border-card bg-accent shadow-md sm:size-28">
                   <AvatarImage
                     src={profilePhotoSrc}
-                    alt={name || user.name || "Profile photo"}
+                    alt={name || user.name || "প্রোফাইল ছবি"}
                   />
                   <AvatarFallback className="bg-accent text-2xl font-bold text-primary">
                     {initials}
@@ -221,7 +218,7 @@ export default function ProfilePage() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isSaving}
-                  aria-label="Change profile photo"
+                  aria-label="প্রোফাইল ছবি পরিবর্তন করুন"
                   className="absolute bottom-1 right-1 flex size-8 items-center justify-center rounded-full border-2 border-card bg-primary text-primary-foreground shadow-sm transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 >
                   <Camera className="size-4" />
@@ -230,7 +227,7 @@ export default function ProfilePage() {
 
               <div className="min-w-0 pb-1">
                 <h1 className="truncate text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                  {name.trim() || user.name || "Hater Kache User"}
+                  {name.trim() || user.name || "হাতের কাছে ব্যবহারকারী"}
                 </h1>
                 <p className="mt-0.5 truncate text-sm text-muted-foreground">
                   {user.email}
@@ -256,15 +253,15 @@ export default function ProfilePage() {
                 className="rounded-xl border-border bg-background/70 text-foreground hover:bg-accent"
               >
                 <Camera className="size-3.5 text-primary" />
-                {imagePreview ? "Choose another photo" : "Change photo"}
+                {imagePreview ? "অন্য ছবি বাছাই করুন" : "ছবি পরিবর্তন করুন"}
               </Button>
             </div>
           </div>
 
           <p className="mt-3 text-xs text-muted-foreground">
             {imagePreview
-              ? "New photo selected. Click Save Changes to upload and update your profile."
-              : `Supported formats: JPG, PNG, WebP (max ${MAX_UPLOAD_LABEL}; larger photos are compressed automatically).`}
+              ? "নতুন ছবি নির্বাচন করা হয়েছে। আপলোড করে প্রোফাইল আপডেট করতে পরিবর্তন সংরক্ষণ করুন-এ ক্লিক করুন।"
+              : `সমর্থিত ফরম্যাট: JPG, PNG বা WebP (সর্বোচ্চ ${MAX_UPLOAD_LABEL}; বড় ছবি স্বয়ংক্রিয়ভাবে ছোট করা হয়)।`}
           </p>
         </div>
 
@@ -277,13 +274,13 @@ export default function ProfilePage() {
               <div className="space-y-1.5">
                 <Label htmlFor="profile-name" className="text-sm font-medium">
                   <UserRound className="size-3.5 text-primary" />
-                  Full Name
+                  পূর্ণ নাম
                 </Label>
                 <Input
                   id="profile-name"
                   value={name}
                   onChange={(event) => setName(event.target.value)}
-                  placeholder="Your full name"
+                  placeholder="আপনার পূর্ণ নাম"
                   disabled={isSaving}
                   className="h-11 rounded-xl border-border bg-background/60 px-3 text-sm"
                 />
@@ -292,10 +289,10 @@ export default function ProfilePage() {
               <div className="space-y-1.5">
                 <Label htmlFor="profile-email" className="text-sm font-medium">
                   <Mail className="size-3.5 text-muted-foreground" />
-                  Email Address
+                  ইমেইল ঠিকানা
                   <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-normal text-muted-foreground">
                     <Lock className="size-3" />
-                    Read-only
+                    পরিবর্তন করা যায় না
                   </span>
                 </Label>
                 <Input
@@ -309,13 +306,13 @@ export default function ProfilePage() {
               <div className="space-y-1.5">
                 <Label htmlFor="profile-phone" className="text-sm font-medium">
                   <Phone className="size-3.5 text-primary" />
-                  Phone Number
+                  ফোন নম্বর
                 </Label>
                 <Input
                   id="profile-phone"
                   value={phone}
                   onChange={(event) => setPhone(event.target.value)}
-                  placeholder="e.g. 01712345678"
+                  placeholder="যেমন 01712345678"
                   disabled={isSaving}
                   className="h-11 rounded-xl border-border bg-background/60 px-3 text-sm"
                 />
@@ -324,13 +321,13 @@ export default function ProfilePage() {
               <div className="space-y-1.5">
                 <Label htmlFor="profile-area" className="text-sm font-medium">
                   <MapPin className="size-3.5 text-primary" />
-                  Area / Location
+                  এলাকা / অবস্থান
                 </Label>
                 <Input
                   id="profile-area"
                   value={area}
                   onChange={(event) => setArea(event.target.value)}
-                  placeholder="e.g. Dhanmondi, Dhaka"
+                  placeholder="যেমন ধানমন্ডি, ঢাকা"
                   disabled={isSaving}
                   className="h-11 rounded-xl border-border bg-background/60 px-3 text-sm"
                 />
@@ -338,13 +335,13 @@ export default function ProfilePage() {
 
               <div className="space-y-1.5 sm:col-span-2">
                 <Label htmlFor="profile-bio" className="text-sm font-medium">
-                  Bio
+                  পরিচিতি
                 </Label>
                 <Textarea
                   id="profile-bio"
                   value={bio}
                   onChange={(event) => setBio(event.target.value)}
-                  placeholder="Write a short bio about yourself or your repair skills..."
+                  placeholder="নিজের বা আপনার মেরামত দক্ষতা সম্পর্কে সংক্ষিপ্ত পরিচিতি লিখুন..."
                   rows={3}
                   disabled={isSaving}
                   className="min-h-24 resize-none rounded-xl border-border bg-background/60 px-3 py-2.5 text-sm"
@@ -355,14 +352,14 @@ export default function ProfilePage() {
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border bg-background/60 px-4 py-3 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                 <ShieldCheck className="size-4 text-primary" />
-                Account Role: <span className="text-primary">{roleLabel}</span>
+                অ্যাকাউন্টের ভূমিকা: <span className="text-primary">{roleLabel}</span>
               </span>
-              <span>Role and email are managed by your account and cannot be edited here.</span>
+              <span>ভূমিকা ও ইমেইল আপনার অ্যাকাউন্ট দ্বারা পরিচালিত হয় এবং এখানে পরিবর্তন করা যায় না।</span>
             </div>
 
             <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-muted-foreground">
-                Updated details appear across your navbar and dashboard.
+                আপডেট করা তথ্য আপনার নেভবার ও ড্যাশবোর্ডে দেখা যাবে।
               </p>
 
               <Button
@@ -373,12 +370,12 @@ export default function ProfilePage() {
                 {isSaving ? (
                   <>
                     <Loader2 className="size-4 animate-spin" />
-                    Saving...
+                    সংরক্ষণ করা হচ্ছে...
                   </>
                 ) : (
                   <>
                     <Save className="size-4" />
-                    Save Changes
+                    পরিবর্তন সংরক্ষণ করুন
                   </>
                 )}
               </Button>

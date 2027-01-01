@@ -15,8 +15,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { categoryLabel } from "@/lib/i18n";
+
 type PopularCategory = {
   name: string;
+  label: string;
   hint: string;
   icon: LucideIcon;
   // Each card links to the services page already filtered for that repair.
@@ -26,59 +29,66 @@ type PopularCategory = {
 const POPULAR_CATEGORIES: PopularCategory[] = [
   {
     name: "Smartphone",
-    hint: "Screen, battery & charging",
+    label: "স্মার্টফোন",
+    hint: "স্ক্রিন, ব্যাটারি ও চার্জিং",
     icon: Smartphone,
     href: "/services?search=smartphone",
   },
   {
     name: "Laptop & PC",
-    hint: "Slow, broken or not starting",
+    label: "ল্যাপটপ ও পিসি",
+    hint: "ধীর, নষ্ট বা চালু হচ্ছে না",
     icon: Laptop,
     href: "/services?search=computer",
   },
   {
     name: "AC",
-    hint: "Servicing & gas refill",
+    label: categoryLabel("AC"),
+    hint: "সার্ভিসিং ও গ্যাস রিফিল",
     icon: Wind,
     href: "/services?category=AC",
   },
   {
     name: "Refrigerator",
-    hint: "Cooling & leaking issues",
+    label: categoryLabel("Refrigerator"),
+    hint: "ঠান্ডা না হওয়া ও লিকের সমস্যা",
     icon: Refrigerator,
     href: "/services?category=Refrigerator",
   },
   {
     name: "TV",
-    hint: "Screen & sound repair",
+    label: "টিভি",
+    hint: "স্ক্রিন ও সাউন্ড মেরামত",
     icon: Tv,
     href: "/services?search=TV",
   },
   {
     name: "Washing Machine",
-    hint: "Spin, drain & noise",
+    label: categoryLabel("Washing Machine"),
+    hint: "স্পিন, ড্রেন ও শব্দের সমস্যা",
     icon: WashingMachine,
     href: "/services?category=Washing%20Machine",
   },
   {
     name: "Electrical",
-    hint: "Wiring, sockets & lights",
+    label: categoryLabel("Electrical"),
+    hint: "ওয়্যারিং, সকেট ও লাইট",
     icon: Plug,
     href: "/services?category=Electrical",
   },
 ];
 
 const STATS = [
-  { value: "1,200+", label: "Jobs completed" },
-  { value: "100%", label: "Verified technicians" },
-  { value: "4.9/5", label: "Customer rating" },
+  { value: "1,200+", label: "সম্পন্ন কাজ" },
+  { value: "100%", label: "যাচাইকৃত টেকনিশিয়ান" },
+  { value: "4.9/5", label: "গ্রাহকের রেটিং" },
 ];
 
 const TRUST_POINTS = [
-  "Every technician is ID-verified and skill-checked.",
-  "Clear, upfront pricing — no hidden charges.",
-  "You pay only after the job is finished.",
-  "Friendly support if anything needs a second look.",
+  "প্রতিটি টেকনিশিয়ানের আইডি যাচাইকৃত এবং দক্ষতা পরীক্ষিত।",
+  "স্পষ্ট ও আগে থেকে জানানো মূল্য — কোনো লুকানো খরচ নেই।",
+  "কাজ শেষ হওয়ার পরেই আপনি পেমেন্ট করবেন।",
+  "কিছু আবার দেখানোর প্রয়োজন হলে বন্ধুত্বপূর্ণ সহায়তা পাবেন।",
 ];
 
 export function PopularCategories() {
@@ -89,15 +99,16 @@ export function PopularCategories() {
           {/* Popular category cards */}
           <div>
             <span className="inline-flex items-center rounded-full border border-primary/15 bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
-              Popular categories
+              জনপ্রিয় ক্যাটাগরি
             </span>
             <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                  What can we fix for you?
+                  আপনার কী মেরামত করে দেব?
                 </h2>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Tap a category to see the services available near you.
+                  একটি ক্যাটাগরিতে ট্যাপ করে আপনার কাছাকাছি উপলব্ধ সার্ভিসগুলো
+                  দেখুন।
                 </p>
               </div>
 
@@ -115,7 +126,7 @@ export function PopularCategories() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-foreground">
-                      {category.name}
+                      {category.label}
                     </span>
                     <span className="mt-0.5 block truncate text-xs text-muted-foreground">
                       {category.hint}
@@ -134,10 +145,10 @@ export function PopularCategories() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold text-foreground">
-                    See all services
+                    সব সার্ভিস দেখুন
                   </span>
                   <span className="mt-0.5 block text-xs text-muted-foreground">
-                    Browse every repair we offer
+                    আমাদের সব মেরামত সার্ভিস দেখুন
                   </span>
                 </span>
               </Link>
@@ -158,10 +169,10 @@ export function PopularCategories() {
             <div className="relative">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white/90">
                 <BadgeCheck className="size-3.5" />
-                Why choose Hater Kache
+                কেন হাতের কাছে বেছে নেবেন
               </span>
               <h3 className="mt-4 text-xl font-bold tracking-tight sm:text-2xl">
-                Trusted by your neighbours. Built on trust.
+                আপনার প্রতিবেশীদের আস্থাভাজন। আস্থার ওপরই গড়া।
               </h3>
 
               <div className="mt-6 grid grid-cols-3 gap-3">
@@ -191,7 +202,7 @@ export function PopularCategories() {
 
               <div className="mt-7 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white">
                 <Wallet className="size-4" />
-                Pay after service, every time
+                প্রতিবারই সার্ভিসের পরে পেমেন্ট
               </div>
             </div>
           </div>

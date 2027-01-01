@@ -14,27 +14,27 @@ type Step = {
 
 const STEPS: Step[] = [
   {
-    title: "Find a service",
+    title: "সার্ভিস খুঁজে নিন",
     description:
-      "Browse a category or search for the device that needs fixing.",
+      "ক্যাটাগরি ব্রাউজ করুন বা যে ডিভাইসটি মেরামত করতে হবে তা খুঁজুন।",
     icon: Search,
   },
   {
-    title: "Send a request",
+    title: "রিকোয়েস্ট পাঠান",
     description:
-      "Choose your service type and area, then send the booking request.",
+      "আপনার সার্ভিসের ধরন ও এলাকা বেছে নিন, তারপর বুকিং রিকোয়েস্ট পাঠান।",
     icon: ClipboardList,
   },
   {
-    title: "Technician fixes it",
+    title: "টেকনিশিয়ান মেরামত করে দেবেন",
     description:
-      "A verified technician accepts the job and repairs it on the spot.",
+      "একজন যাচাইকৃত টেকনিশিয়ান কাজটি গ্রহণ করেন এবং ঘটনাস্থলেই মেরামত করে দেন।",
     icon: Wrench,
   },
   {
-    title: "Pay after completion",
+    title: "কাজ শেষে পেমেন্ট করুন",
     description:
-      "Check the work first — you only pay once the device is fixed.",
+      "আগে কাজটি দেখে নিন — ডিভাইসটি ঠিক হওয়ার পরেই আপনি পেমেন্ট করবেন।",
     icon: Wallet,
   },
 ];
@@ -45,14 +45,14 @@ export function HowItWorks() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center rounded-full border border-primary/15 bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
-            Simple process
+            সহজ প্রক্রিয়া
           </span>
           <h2 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            How Hater Kache works
+            হাতের কাছে কীভাবে কাজ করে
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            From broken to fixed in four simple steps — no phone calls and no
-            haggling over the price.
+            নষ্ট থেকে ঠিক — মাত্র চারটি সহজ ধাপে। কোনো ফোনকল নয়, দাম নিয়ে
+            দরকষাকষিও নয়।
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export function HowItWorks() {
               className="group relative rounded-3xl border border-brand-100 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-200/40"
             >
               <span className="absolute -top-3 left-6 rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary-foreground shadow-sm">
-                Step {index + 1}
+                ধাপ {index + 1}
               </span>
 
               <span className="relative flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">

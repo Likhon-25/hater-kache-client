@@ -8,6 +8,7 @@ import {
   type AuthFormData,
 } from "@/components/auth/sign-in-form";
 import { authClient } from "@/lib/auth-client";
+import { translateMessage } from "@/lib/i18n";
 
 // Only allow internal paths so the redirect param cannot send users off-site.
 function getRedirectTarget() {
@@ -36,11 +37,13 @@ export default function SignInPage() {
     console.log("signin response", signInResponse, error);
 
     if (error) {
-      toast.error(error.message || "Invalid email or password.");
+      toast.error(
+        translateMessage(error.message, "ইমেইল বা পাসওয়ার্ড সঠিক নয়।")
+      );
       return;
     }
 
-    toast.success("Welcome back!");
+    toast.success("আবারও স্বাগতম!");
     window.setTimeout(() => {
       router.push(redirectTo);
     }, 600);
